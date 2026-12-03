@@ -1,0 +1,107 @@
+{
+ "accession": "PXD066213",
+ "archive": "PRIDE",
+ "status": "completed by the curator from the PRIDE record and the paper; open questions listed per experiment",
+ "license": "CC0-1.0",
+ "citation": "Suresh S, Shaw AL, Akintola DK, et al., Burke JE. Development of an inhibitory TTC7B selective nanobody that blocks EFR3 recruitment of PI4KA. J Biol Chem (2025) 110886.",
+ "pmid": "41197736",
+ "doi": "10.1016/j.jbc.2025.110886",
+ "sources": {
+  "archive": "PRIDE PXD066213 project record (sampleProcessingProtocol, dataProcessingProtocol)",
+  "paper": "Suresh et al. 2025, J Biol Chem, methods (as quoted in the Prism HDX working document)"
+ },
+ "format": "hdexaminer",
+ "identification": {
+  "software": {"value": "FragPipe 18.0 (MSFragger)", "source": "archive"},
+  "criteria": {"value": "false-discovery-based search of purified proteins and known contaminants; precursor ±20 ppm, fragment 20 ppm; nonspecific digestion, 4–50 residues, 400–5000 Da", "source": "archive"}
+ },
+ "processing": {
+  "software": {"value": "HDExaminer (Sierra Analytics); version not stated", "source": "archive"},
+  "review": {"value": "all peptides inspected by hand (charge state, retention time, isotope distribution)", "source": "archive"},
+  "uptake": {"value": "centroid of the isotope cluster", "source": "archive"}
+ },
+ "back_exchange": {"value": "no fully deuterated control; values are relative, corrected only for the D2O fraction in the buffer", "source": "archive"},
+ "criteria": {"test": "student", "alpha": 0.01, "min_abs_da": 0.4, "min_abs_pct": 5.0, "source": "archive",
+              "text": "significant if all three hold: ≥5% change, ≥0.4 Da difference, p < 0.01 (two-tailed Student's t-test)"},
+ "experiments": [
+  {
+   "key": "PXD066213|SSHDX27",
+   "name": "TTC7B–FAM126A ± F3IN",
+   "title": "TTC7B–FAM126A(1–308) with and without the F3IN nanobody",
+   "files": ["SSHDX27_TTC7B_FAM126A_1-308_analysis.xlsx"],
+   "identification_file": "SS27_Peptides.csv",
+   "proteins": {
+    "TTC7B_GD80": {"uniprot": "Q86TV6", "name": "TTC7B", "fasta": "TTC7B_GD80.txt", "fasta_key": "TTC7B_GD80", "construct": "TTC7B full length (1–843)"},
+    "FAM126A_GD80": {"uniprot": "Q9BYI3", "name": "FAM126A", "fasta": "Fam126a.txt", "fasta_key": "FAM126A_GD80", "construct": "FAM126A 1–308 with N-terminal tag"}
+   },
+   "states": {
+    "T": {"label": "TTC7B–FAM126A", "ligand": null},
+    "TN": {"label": "TTC7B–FAM126A + F3IN", "ligand": "F3IN nanobody", "inferred": "state codes are not defined in the files; N = nanobody is inferred from the paper's design"}
+   },
+   "reference_state": "T",
+   "conditions": {
+    "d2o_percent": {"value": 78.9, "source": "archive"},
+    "pH": {"value": 7.0, "kind": "buffer pH (imidazole); pD or pH(read) of the labeling mix not stated", "source": "archive"},
+    "temperature_C": {"value": 18, "source": "archive"},
+    "buffer": {"value": "20 mM imidazole pH 7, 150 mM NaCl", "source": "archive"},
+    "protein_conc": {"value": "1.5 µM TTC7B–FAM126A; 3 µM F3IN in the bound state", "source": "archive"},
+    "times_s": {"value": [3, 30, 300, 3000, 10000], "source": "archive"},
+    "replicates": {"value": "independent triplicate (3 per state and time)", "source": "archive"},
+    "quench": {"value": "ice-cold acidic quench to 0.6 M guanidine HCl, 0.9% formic acid; quench pH not stated", "source": "archive"},
+    "digestion": {"value": "immobilized pepsin column (Trajan ProDx, 2.1 × 30 mm), 200 µL/min, 3 min, 10 °C", "source": "archive",
+                  "conflict": "the paper text gives an Affipro pepsin column, 200 µL/min, 4 min, 2 °C"},
+    "lc": {"value": "C18 trap (ACQUITY BEH C18 2.1 × 5 mm); ACQUITY C18 100 × 2.1 mm column; 3–35% acetonitrile over 11 min, then 35–80% over 5 min; chromatography at 2 °C", "source": "archive",
+           "conflict": "the paper text gives a 3–10–25–35–80% gradient over about 12 min"},
+    "ms": {"value": "Impact HD QTOF (Bruker), ESI 200 °C, 4.5 kV, m/z 150–2200", "source": "archive",
+           "conflict": "the PRIDE instrument field and the paper give an Orbitrap Exploris 120 (Thermo)"}
+   },
+   "open_questions": [
+    "Define state codes T and TN (N = nanobody is inferred).",
+    "Provide the F3IN nanobody sequence; it is in no deposited FASTA file, so its peptides were not searched.",
+    "Which mass spectrometer, pepsin column and gradient were used? The PRIDE protocol text and the paper differ.",
+    "Labeling pD or pH(read) and quench pH are not stated.",
+    "HDExaminer version is not stated."
+   ]
+  },
+  {
+   "key": "PXD066213|DAHDX1",
+   "name": "PI4KA complex ± F3IN",
+   "title": "PI4KA–TTC7B–FAM126A complex with and without the F3IN nanobody",
+   "files": ["DAHDX1_PI4KA_analysis.xlsx", "DAHDX1_TTC7B_analysis.xlsx", "DAHDX1_FAM126A.xlsx"],
+   "identification_file": "DA1_Peptides.csv",
+   "proteins": {
+    "PI4KA_GD80": {"uniprot": "P42356", "name": "PI4KA", "fasta": "PI4KA_TTC7B_FAM126A.txt", "fasta_key": "PI4KA", "construct": "PI4KA full length (1–2102) with N-terminal GS"},
+    "TTC7B_GD80": {"uniprot": "Q86TV6", "name": "TTC7B", "fasta": "PI4KA_TTC7B_FAM126A.txt", "fasta_key": "TTC7B", "construct": "TTC7B full length (1–843)"},
+    "FAM126A_GD80": {"uniprot": "Q9BYI3", "name": "FAM126A", "fasta": "PI4KA_TTC7B_FAM126A.txt", "fasta_key": "FAM126A", "construct": "FAM126A 1–308 with N-terminal tag"}
+   },
+   "states": {
+    "P": {"label": "PI4KA complex", "ligand": null},
+    "PN": {"label": "PI4KA complex + F3IN", "ligand": "F3IN nanobody", "inferred": "state codes are not defined in the files; N = nanobody is inferred from the paper's design"}
+   },
+   "reference_state": "P",
+   "conditions": {
+    "d2o_percent": {"value": 70.2, "source": "archive"},
+    "pH": {"value": 7.0, "kind": "buffer pH (imidazole); pD or pH(read) of the labeling mix not stated", "source": "archive"},
+    "temperature_C": {"value": 18, "source": "archive"},
+    "buffer": {"value": "20 mM imidazole pH 7, 150 mM NaCl", "source": "archive"},
+    "protein_conc": {"value": "1.5 µM PI4KA complex; 1.5 µM F3IN in the bound state", "source": "archive"},
+    "times_s": {"value": [3, 30, 300, 3000], "source": "archive"},
+    "replicates": {"value": "independent triplicate (3 per state and time)", "source": "archive"},
+    "quench": {"value": "ice-cold acidic quench to 0.6 M guanidine HCl, 0.9% formic acid; quench pH not stated", "source": "archive"},
+    "digestion": {"value": "immobilized pepsin column (Trajan ProDx, 2.1 × 30 mm), 200 µL/min, 3 min, 10 °C", "source": "archive",
+                  "conflict": "the paper text gives an Affipro pepsin column, 200 µL/min, 4 min, 2 °C"},
+    "lc": {"value": "C18 trap (ACQUITY BEH C18 2.1 × 5 mm); ACQUITY C18 100 × 2.1 mm column; 3–35% acetonitrile over 11 min, then 35–80% over 5 min; chromatography at 2 °C", "source": "archive",
+           "conflict": "the paper text gives a 3–10–25–35–80% gradient over about 12 min"},
+    "ms": {"value": "Impact HD QTOF (Bruker), ESI 200 °C, 4.5 kV, m/z 150–2200", "source": "archive",
+           "conflict": "the PRIDE instrument field and the paper give an Orbitrap Exploris 120 (Thermo)"}
+   },
+   "open_questions": [
+    "Define state codes P and PN (N = nanobody is inferred).",
+    "Provide the F3IN nanobody sequence; it is in no deposited FASTA file, so its peptides were not searched.",
+    "Which mass spectrometer, pepsin column and gradient were used? The PRIDE protocol text and the paper differ.",
+    "Labeling pD or pH(read) and quench pH are not stated.",
+    "HDExaminer version is not stated."
+   ]
+  }
+ ]
+}

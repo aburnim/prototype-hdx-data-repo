@@ -1,0 +1,35 @@
+{
+  "note": "Every revision of every entry, written by pipeline/revisions.py. Never edit or remove a line; a data change makes a new revision (HDX_REVISION_NOTE).",
+  "entries": {
+    "hdx_02vo199i": [
+      {
+        "revision_number": 1,
+        "published_at": "2026-12-03",
+        "change_summary": "Initial import from the published archives",
+        "content_sha256": "7ce4a2c4bb520c71c0679e055afcec6b6aaf3541aa1ddfcead41a3f7225cdf78",
+        "code_commit": "ea0cc78636dd02de4804f6531fe1c7f8770a349b",
+        "code_state": "clean"
+      }
+    ],
+    "hdx_c9bd7qb4": [
+      {
+        "revision_number": 1,
+        "published_at": "2026-12-03",
+        "change_summary": "Initial import from the published archives",
+        "content_sha256": "dff1231c3a49107c423e3d4ec3e9c73da6a56b37588b5f03a57adeec8b41b3ef",
+        "code_commit": "ea0cc78636dd02de4804f6531fe1c7f8770a349b",
+        "code_state": "clean"
+      }
+    ],
+    "hdx_93bp9inz": [
+      {
+        "revision_number": 1,
+        "published_at": "2026-12-03",
+        "change_summary": "Initial import from the published archives",
+        "content_sha256": "a9639c95b7597cdf8befc3b434c11d81153de5be917732241aac90cbcc7778b0",
+        "code_commit": "ea0cc78636dd02de4804f6531fe1c7f8770a349b",
+        "code_state": "clean"
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+.DS_Store
+data/raw
+web/node_modules/
+web/dist/
+__pycache__/
+.vscode/
+*.code-workspace
+
+# Local only: never pushed (see AGENTS.md)
+local-only-docs/
+docs/
+web/vite.grab.config.ts

@@ -1,0 +1,30 @@
+# Prism HDX-MS registry
+
+> Prototype registry of peptide-level hydrogen-deuterium exchange mass spectrometry (HDX-MS) data, organized by protein (UniProt accession). Raw data stay in their source archives (PRIDE, MassIVE, Zenodo) and are cited by link; every displayed value is traced to an archived file. The site pages are a JavaScript app; read the plain files below instead of the pages.
+
+## Definitions and calculations
+
+- [Data model (Markdown)](https://aburnim.github.io/prototype-hdx-data-repo/data-model.md): every term, its record field, unit, how it is computed, the code that computes it, and an example.
+- [Field reference (JSON)](https://aburnim.github.io/prototype-hdx-data-repo/schema-fields.json): every field of schema 0.3.0 with type, allowed values, description and how many current records fill it.
+- [Data model (JSON)](https://aburnim.github.io/prototype-hdx-data-repo/data-model.json): the same definitions, machine-readable; the source of the Markdown and of the site's Data model page.
+
+## Entry pages
+
+- One plain HTML page per entry and per protein, with schema.org metadata: https://aburnim.github.io/prototype-hdx-data-repo/entry/<entry id>/ and https://aburnim.github.io/prototype-hdx-data-repo/protein/<UniProt accession>/. These are the citable URLs. List: [sitemap.xml](https://aburnim.github.io/prototype-hdx-data-repo/sitemap.xml).
+
+## Data
+
+- [Protein index](https://aburnim.github.io/prototype-hdx-data-repo/index.json): all proteins and their entries (entry IDs, view IDs, summary counts).
+- Entry records: https://aburnim.github.io/prototype-hdx-data-repo/entries/<entry id>.json, latest revision (one experiment: constructs, samples, conditions with sources, files, runs, reporting checklist). Fixed earlier revisions: entries/<entry id>/r<N>.json. License: CC0-1.0.
+- Data views: https://aburnim.github.io/prototype-hdx-data-repo/views/<view id>.json (one protein of an entry: peptides, uptake, comparisons, provenance of each value).
+- Canonical tables: https://aburnim.github.io/prototype-hdx-data-repo/tables/<entry id>/<table>.csv (peptides, uptake, reproducibility, differential, projection; flat CSV, referenced from the entry's hdx.peptide_workflow).
+- [Source lock](https://aburnim.github.io/prototype-hdx-data-repo/sources.lock.json): URL, SHA-256, size and license of every pinned input.
+
+## Schemas
+
+- [Entry record JSON Schema](https://aburnim.github.io/prototype-hdx-data-repo/schema/hdx_entry.v0.3.json) (draft 0.3.0)
+- [Data view JSON Schema](https://aburnim.github.io/prototype-hdx-data-repo/schema/hdx_view.v0.3.json) (draft 0.3.0)
+
+## Code
+
+- [Source repository](https://github.com/aburnim/prototype-hdx-data-repo) (branch main): pipeline/ builds the records; web/src/hdx/diff.ts holds the in-browser significance test, classes and residue projection.

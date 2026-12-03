@@ -1,0 +1,52 @@
+{
+  "retrieved": "2026-10-20",
+  "files": [
+    {
+      "id": "uniprot_p42356",
+      "file": "uniprot_P42356.json",
+      "url": "https://rest.uniprot.org/uniprotkb/P42356.json",
+      "license": "CC-BY-4.0",
+      "level": "reference",
+      "title": "UniProtKB P42356 (PI4KA_HUMAN), phosphatidylinositol 4-kinase alpha, human",
+      "sha256": "53eb19fea6f01e38ca679bba80dc03030306e1f94880a0b83ffd18dad106eb83",
+      "bytes": 88283
+    },
+    {
+      "id": "uniprot_q86tv6",
+      "file": "uniprot_Q86TV6.json",
+      "url": "https://rest.uniprot.org/uniprotkb/Q86TV6.json",
+      "license": "CC-BY-4.0",
+      "level": "reference",
+      "title": "UniProtKB Q86TV6 (TTC7B_HUMAN), tetratricopeptide repeat protein 7B, human",
+      "sha256": "6f0d8bdec8458cc8809c437ba921600829427e14fbfd9c65358b764c0726021d",
+      "bytes": 40569
+    },
+    {
+      "id": "uniprot_q9byi3",
+      "file": "uniprot_Q9BYI3.json",
+      "url": "https://rest.uniprot.org/uniprotkb/Q9BYI3.json",
+      "license": "CC-BY-4.0",
+      "level": "reference",
+      "title": "UniProtKB Q9BYI3 (HYCCI_HUMAN), hyccin (FAM126A), human",
+      "sha256": "cd07a5b86ff19ecb44a3a9fb610924b0129336d097de3086738c15622e8924b3",
+      "bytes": 45381
+    },
+    {
+      "id": "uniprot_q92918",
+      "file": "uniprot_Q92918.json",
+      "url": "https://rest.uniprot.org/uniprotkb/Q92918.json",
+      "license": "CC-BY-4.0",
+      "level": "reference",
+      "title": "UniProtKB Q92918 (M4K1_HUMAN), mitogen-activated protein kinase kinase kinase kinase 1 (HPK1), human",
+      "sha256": "37b3f3a86e0ef785180fba30806430f4d8a82df44567427f6bcfd2da8fcd280c",
+      "bytes": 60016
+    }
+  ],
+  "repos": [
+    {
+      "repo": "https://github.com/rtviii/hetstar",
+      "commit": "fc08cdb",
+      "role": "viewer components copied into web/src/vendor/hetstar (with credit)"
+    }
+  ]
+}

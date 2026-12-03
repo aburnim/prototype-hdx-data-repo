@@ -1,0 +1,149 @@
+{
+ "accession": "MSV000094133",
+ "archive": "MassIVE",
+ "status": "completed by the curator from the MassIVE record and the paper; open questions listed per experiment",
+ "license": "CC0-1.0",
+ "citation": "Chitre AS, Wu P, Walters BT, et al., Wang W. HPK1 citron homology domain regulates phosphorylation of SLP76 and modulates kinase domain interaction dynamics. Nat Commun 15 (2024).",
+ "pmid": "38697971",
+ "doi": "10.1038/s41467-024-48014-9",
+ "sources": {
+  "archive": "MassIVE MSV000094133 dataset record (description) and submission parameters (params.xml)",
+  "paper": "Chitre et al. 2024, Nat Commun, Methods, 'HDX-MS experiments' (Europe PMC PMC11066036)"
+ },
+ "format": "exms2",
+ "identification": {
+  "software": {
+   "value": "Byonic 3.2, filtered with Byologic 3.2 (Protein Metrics)",
+   "source": "paper"
+  },
+  "criteria": {
+   "value": "precursor and fragment tolerance 6 ppm; PEP2D cutoff > 0.001; no PTMs; no missed-cleavage limit",
+   "source": "paper"
+  }
+ },
+ "processing": {
+  "software": {
+   "value": "msconvert 3.0.19256 (mzXML); ExMS2 (extracted ion chromatograms and centroids)",
+   "source": "paper"
+  },
+  "review": {
+   "value": "the authors discarded noisy peptides after manual inspection, but their kept list is published only as plot images (KinaseDomain_UptakePlots.pdf); this entry shows all peptides in the ExMS2 tables (unfiltered program output)",
+   "source": "archive"
+  },
+  "uptake": {
+   "value": "ExMS2 'Delta Mass' (centroid shift, Da); charge states averaged",
+   "source": "paper"
+  }
+ },
+ "back_exchange": {
+  "value": "77% recovery estimated from controls; data not corrected (control files not deposited)",
+  "source": "archive"
+ },
+ "criteria": {
+  "test": "hybrid",
+  "alpha": 0.01,
+  "min_abs_da": null,
+  "min_abs_pct": null,
+  "source": "computed here",
+  "text": "the authors compared states by peptide-averaged protection factors, not a per-peptide test; the default test here is the repository's hybrid test (Welch p < 0.01 and |ΔD| above a pooled-SD limit)"
+ },
+ "experiments": [
+  {
+   "key": "MSV000094133|KD-FL",
+   "name": "HPK1 kinase domain vs full length",
+   "title": "HPK1 kinase domain alone and in full-length HPK1",
+   "identification_file": "search/HPK_Kinasedomain_shapedGradient_TABdelimited.txt",
+   "proteins": {
+    "2019_DMHPK": {
+     "uniprot": "Q92918",
+     "name": "HPK1 (MAP4K1)",
+     "fasta": "sequence/2019_DMHPK.fasta",
+     "fasta_key": "2019_DMHPK",
+     "construct": "kinase domain: GS + HPK1 1–285 (deposited FASTA); full length: M1–E821 (paper). Only kinase-domain peptides were tracked."
+    }
+   },
+   "states": {
+    "Kinase": {
+     "label": "kinase domain (KD)",
+     "ligand": null
+    },
+    "FullLength": {
+     "label": "full-length HPK1 (M1–E821)",
+     "ligand": null
+    }
+   },
+   "reference_state": "Kinase",
+   "file_pattern": "201125_(?P<state>Kinase|FullLength)_HX7_(?P<time>\\d+)(?P<unit>sec|min)R(?P<rep>\\d)",
+   "conditions": {
+    "d2o_percent": {
+     "value": null,
+     "note": "sample diluted 3:60 into deuterated buffer; the buffer's D2O content is not stated (at most 95% if it is pure D2O)",
+     "source": "paper",
+     "reason": "The paper gives the dilution (3:60 into deuterated buffer) but not the buffer's D2O content.",
+     "author_query": "What was the final D2O percentage during labeling?"
+    },
+    "pH": {
+     "value": 7.1,
+     "kind": "pD(read)",
+     "source": "paper"
+    },
+    "temperature_C": {
+     "value": null,
+     "source": "not reported",
+     "reason": "Neither the MassIVE record nor the paper states the labeling temperature.",
+     "author_query": "At what temperature was the exchange reaction run?"
+    },
+    "buffer": {
+     "value": "10 mM HEPES, 150 mM NaCl",
+     "source": "paper"
+    },
+    "protein_conc": {
+     "value": "KD 20 µM; full length 40 µM (before dilution)",
+     "source": "paper"
+    },
+    "times_s": {
+     "value": [
+      30,
+      80,
+      420,
+      2280,
+      12180,
+      64800
+     ],
+     "source": "archive",
+     "note": "from the file names (30 s, 80 s, 7, 38, 203, 1080 min); the summary table lists 1.37 min for the second time"
+    },
+    "replicates": {
+     "value": "3 per state and time (R1–R3 in the file names)",
+     "source": "archive"
+    },
+    "quench": {
+     "value": "1:1 addition of 4 M GdmCl, 1 M glycine, pH 2.5",
+     "source": "paper"
+    },
+    "digestion": {
+     "value": "pepsin and fungal protease XIII 1:1 column (NovaBioassays), online at 1 °C",
+     "source": "paper"
+    },
+    "lc": {
+     "value": "BEH C8 Vanguard trap (3 min wash); BEH C18 column; acetonitrile gradient (not detailed); 1 °C",
+     "source": "paper"
+    },
+    "ms": {
+     "value": "Q-Exactive HF-X (Thermo)",
+     "source": "paper",
+     "conflict": "the MassIVE record lists an Orbitrap Exploris 480"
+    }
+   },
+   "open_questions": [
+    "Provide the kept (curated) peptide list as a table; it exists only as plot images, so this entry shows the unfiltered ExMS2 output.",
+    "Labeling temperature and final D2O percentage are not stated.",
+    "The MassIVE record lists an Orbitrap Exploris 480; the paper says Q-Exactive HF-X.",
+    "The full-length pool file has no ExMS2 table.",
+    "The CHD vs full-length experiment (32 peptides, 2 replicates, pH 8) is deposited only as plots; no tables or raw files.",
+    "The MassIVE record is not linked to the paper."
+   ],
+   "protection_factors": "search/File_HX_TABLES.xlsx"
+  }
+ ]
+}

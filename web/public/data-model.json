@@ -1,0 +1,852 @@
+{
+  "title": "Prism HDX-MS registry: data model",
+  "schema_version": "0.3.0",
+  "updated": "2026-12-03",
+  "summary": "Definitions of the terms, fields and calculations in the Prism HDX-MS registry (peptide-level HDX-MS), schema 0.3.0. Start with the worked example: one peptide followed from the deposited file to a residue class. Each term then gives its definition, the record field that stores it, its unit, how it is computed (for values computed here), the code, and an example from entry hdx_02vo199i (HPK1 kinase domain vs full-length HPK1, MassIVE MSV000094133). The full field list of schema 0.3.0 follows the terms.",
+  "how_to_read": {
+    "field": "JSON path. 'entry:' is the entry record (entries/<entry id>.json); 'view:' is the data view for one protein (views/<view id>.json). [] marks an array.",
+    "tier": "copied: read verbatim from an archived file. computed here: produced by this repository's code from archived files. curated: entered by the curator from the paper or archive text. identifier: assigned by this registry.",
+    "code": "Path in the repository https://github.com/aburnim/prototype-hdx-data-repo (branch main), with the function name.",
+    "status": "Calculations marked 'computed here' are exploratory: they are not validated against a reference analysis.",
+    "dictionary": "This page is the only data dictionary. It is generated from data-model.json (terms) and schema-fields.json (every field); earlier dictionary drafts are superseded."
+  },
+  "records": [
+    {
+      "name": "Entry record",
+      "path": "entries/<entry id>.json",
+      "schema": "schema/hdx_entry.v0.3.json",
+      "holds": "One experiment: constructs, samples, labeling conditions with sources, files, software runs, the peptide workflow with a reporting status per stage, and the reporting checklist."
+    },
+    {
+      "name": "Data view",
+      "path": "views/<view id>.json",
+      "schema": "schema/hdx_view.v0.3.json",
+      "holds": "Every value drawn on the entry's Explore tab for one protein, and the provenance of each value; mirrors the entry's peptide workflow."
+    },
+    {
+      "name": "Canonical tables",
+      "path": "tables/<entry id>/<table>.csv",
+      "schema": null,
+      "holds": "Peptides, uptake, reproducibility, differential results and residue projection as flat CSV files, referenced from the entry's workflow with a column mapping."
+    },
+    {
+      "name": "Field reference",
+      "path": "schema-fields.json",
+      "schema": null,
+      "holds": "Every field of schema 0.3.0 with type, allowed values, description and how many current records fill it."
+    },
+    {
+      "name": "Protein index",
+      "path": "index.json",
+      "schema": null,
+      "holds": "All proteins (UniProt accession) and their entries, with summary counts."
+    },
+    {
+      "name": "Source lock",
+      "path": "sources.lock.json",
+      "schema": null,
+      "holds": "URL, SHA-256, size and license of every pinned input."
+    }
+  ],
+  "sections": [
+    {
+      "id": "conventions",
+      "title": "Conventions",
+      "terms": [
+        {
+          "term": "Residue numbering",
+          "definition": "Positions are given in UniProt numbering of the protein's canonical sequence unless marked 'construct'. Construct position = UniProt position + offset.",
+          "field": "view: numbering.offset",
+          "unit": "residues",
+          "example": "offset 2 (two tag residues, GS, precede UniProt residue 1)"
+        },
+        {
+          "term": "Not reported",
+          "definition": "A value the archive record and the paper do not give. Stored as null with the reason and the question put to the authors; shown as 'not reported'. Never stored as 0.",
+          "field": "experiment_conditions.<key> (value null, reason, author_query)",
+          "example": "Labeling temperature (HPK1): null; reason: not stated in the MassIVE record or the paper"
+        },
+        {
+          "term": "Null, absent and zero",
+          "definition": "null: the field exists and the value is not known (not reported or not measured). Absent: an optional field that does not apply to this record. 0: a measured zero. A required field is never absent; a core condition is never null without a reason.",
+          "field": "any field",
+          "example": "uptake_corrected = null (no correction applied); fd = {} (no control deposited); ΔD = 0.0 would be a measured value"
+        },
+        {
+          "term": "Source of a condition",
+          "definition": "Where a stated value was read: archive (deposited record or file names), paper, or curator (stated by the registrant). Computed values are marked 'computed here'.",
+          "field": "entry: experiment_conditions.<key>.source",
+          "example": "pH: paper"
+        },
+        {
+          "term": "Units",
+          "definition": "Uptake and ΔD in Da (daltons); labeling time in s; temperature in °C (experiment_conditions) or K (hdx.samples); D₂O as percent of the labeling solution.",
+          "field": "unit given per term"
+        },
+        {
+          "term": "Schema version",
+          "definition": "Version of the record format (MAJOR.MINOR.PATCH). It describes the file layout, not the data, and changes only when the schema changes: a minor version adds fields, a major version removes or redefines them. Field names follow the Dynamic PDB schema v0.2.0 where an equivalent exists; HDX-MS additions are listed per record.",
+          "field": "entry: schema_version; entry: extensions[]",
+          "example": "0.3.0 (since 2026-12-03; previously 0.2.0)"
+        },
+        {
+          "term": "Fields not in the schema",
+          "definition": "Some objects accept extra keys. An extra key is not a defined field: it is not validated, not documented here, and not shown on the site. Only fields listed in the field reference are part of schema 0.3.0.",
+          "field": "schema-fields.json"
+        }
+      ]
+    },
+    {
+      "id": "entry",
+      "title": "Entry",
+      "terms": [
+        {
+          "term": "Entry",
+          "definition": "One HDX-MS labeling experiment: the states measured together under one protocol. States are compared only within an entry. One archive project can yield several entries (PXD066213 holds two experiments, so two entries).",
+          "field": "entry (whole record)",
+          "example": "hdx_02vo199i"
+        },
+        {
+          "term": "Entry kind",
+          "definition": "hdx: an HDX-MS experiment. structure: a reference structure, kept as its own entry so it can be updated without changing the HDX entry. An HDX entry does not require a structure.",
+          "field": "entry: kind",
+          "example": "hdx (all current entries)"
+        },
+        {
+          "term": "Entry ID",
+          "definition": "Registry identifier of the entry: 'hdx_' plus 8 characters (0–9, a–z). Minted once at registration and stored in the ID ledger; never re-derived. It stays the same through new revisions and changes to data or metadata; only a new experiment receives a new ID. It identifies the experiment, not a revision or a file.",
+          "field": "entry: id; pipeline/ids.json",
+          "tier": "identifier",
+          "example": "hdx_02vo199i",
+          "code": "pipeline/build_entries.py: mint_id"
+        },
+        {
+          "term": "Entry state",
+          "definition": "Lifecycle of the entry ID. new: registered, no active revision yet. active: has an active revision, shown on the site. deleted: withdrawn; the ID is kept and never reused.",
+          "field": "entry: state",
+          "example": "active"
+        },
+        {
+          "term": "Method",
+          "definition": "Experimental technique, from a controlled list. HDX entries: HDX-MS (peptide level) or HDX-MS (intact protein). Structure entries: the PDBx/mmCIF _exptl.method value (X-RAY DIFFRACTION, ELECTRON MICROSCOPY, SOLUTION NMR).",
+          "field": "entry: method",
+          "example": "HDX-MS (peptide level)"
+        },
+        {
+          "term": "Method source",
+          "definition": "Where the method was read: archive record (PRIDE, MassIVE, Zenodo), paper, PDB (_exptl.method), or curator.",
+          "field": "entry: method_source",
+          "example": "archive record"
+        },
+        {
+          "term": "Revision",
+          "definition": "Version of the entry's content. A new revision is made when any stored value, condition, file or analysis parameter changes; changes to site wording do not make one. Each revision is written once as a fixed file and never rewritten; the entry ID stays the same.",
+          "field": "entry: revision; revisions[]; pipeline/revisions.json",
+          "example": "revision 1 (2026-12-03): Initial import from the published archives",
+          "code": "pipeline/revisions.py: assign"
+        },
+        {
+          "term": "Revision state",
+          "definition": "active: the revision shown on the site (one per entry). archived (shown as 'superseded'): an earlier revision, kept as a fixed file entries/<id>/r<N>.json and listed on the Overview tab. pending, in_review and rejected are for revisions under review.",
+          "field": "entry: revision.state; revisions[].state, .file",
+          "example": "active"
+        },
+        {
+          "term": "External references",
+          "definition": "Archive accession of the deposited data (PRIDE, MassIVE or Zenodo), a dataset DOI when the archive mints one, and the DOI and PubMed ID of the associated paper.",
+          "field": "entry: external_refs (pride, massive, zenodo, data_doi, doi, pmid)",
+          "tier": "copied",
+          "example": "massive MSV000094133; doi 10.1038/s41467-024-48014-9; pmid 38697971"
+        },
+        {
+          "term": "Citation",
+          "definition": "Citation text of the associated publication; its DOI is external_refs.doi. The Overview tab shows two copyable citations: the dataset (archive record) and the paper (with DOI).",
+          "field": "entry: citation; external_refs.doi",
+          "example": "Chitre AS et al. Nat Commun 15 (2024). https://doi.org/10.1038/s41467-024-48014-9"
+        },
+        {
+          "term": "Registry entry citation",
+          "definition": "How to cite the entry itself, for its curated conditions and values computed here: publisher, year, title, entry ID, revision, date and the entry's page URL, as text, BibTeX or RIS on the Overview tab.",
+          "field": "entry: id, revision, publisher; page entry/<id>/",
+          "example": "Prism project, Astera Institute (2026). HPK1 kinase domain alone and in full-length HPK1. Prism HDX-MS registry, entry hdx_02vo199i, revision 1 (2026-12-03). https://aburnim.github.io/prototype-hdx-data-repo/entry/hdx_02vo199i/"
+        },
+        {
+          "term": "Contributors and publisher",
+          "definition": "People named on the archive record (role 'archive submitter') and the organization publishing the entry. ORCID and ROR iDs are recorded when supplied; the archive records do not hold them, so they are empty today.",
+          "field": "entry: contributors[] (name, role, orcid); publisher (name, ror)",
+          "example": "Benjamin Walters, archive submitter, ORCID not recorded"
+        },
+        {
+          "term": "Entry page",
+          "definition": "A plain HTML page per entry (and per protein) with its own title, description and schema.org Dataset metadata, so search engines and dataset indexes can find it. It is the URL to cite; a button opens the interactive view.",
+          "field": "entry/<id>/index.html; protein/<accession>/index.html; sitemap.xml",
+          "code": "web/scripts/static-pages.mjs",
+          "example": "https://aburnim.github.io/prototype-hdx-data-repo/entry/hdx_02vo199i/"
+        },
+        {
+          "term": "License",
+          "definition": "Registry metadata and values computed here are CC0-1.0 (public domain dedication). Deposited files keep their archive's license; UniProt-derived fields keep UniProt's CC-BY-4.0. Every record and file carries an SPDX license ID.",
+          "field": "entry: license, license_note; artifacts[].license",
+          "example": "CC0-1.0"
+        },
+        {
+          "term": "Registration",
+          "definition": "The archive link the entry was registered from, when it was read, and the archive record's title and submitters as deposited.",
+          "field": "entry: registration",
+          "tier": "copied",
+          "code": "pipeline/intake.py; pipeline/build_registered.py: build_experiment",
+          "example": "MassIVE MSV000094133, read 2026-12-03"
+        },
+        {
+          "term": "Data view",
+          "definition": "Derived record for one protein of an entry: the values the site displays and the provenance of each. An entry on a complex has one view per protein.",
+          "field": "entry: views[]; view: id",
+          "example": "view_b4phbzlp"
+        }
+      ]
+    },
+    {
+      "id": "registration",
+      "title": "Registration",
+      "terms": [
+        {
+          "term": "Archive",
+          "definition": "Where the deposited files stay: PRIDE or MassIVE (raw and processed mass spectrometry data), or Zenodo (processed files; 50 GB per record by default, more on request). The registry cites files by URL and does not mirror them.",
+          "field": "entry: registration.archive",
+          "code": "pipeline/intake.py",
+          "example": "MassIVE"
+        },
+        {
+          "term": "Registration by link",
+          "definition": "The submitter gives an archive link. Metadata and the file list are read from the archive, processed files are downloaded and checksummed, and a curator completes what the archive does not state.",
+          "field": "entry: registration",
+          "code": "pipeline/intake.py; pipeline/build_registered.py",
+          "example": "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000094133"
+        },
+        {
+          "term": "Core conditions",
+          "definition": "Required at registration: D₂O percentage, labeling pH or pD, labeling temperature, labeling times, replicates, quench, a construct description per protein, and the significance criteria. Each holds a value, or null with a reason and an author query; otherwise registration fails.",
+          "field": "entry: experiment_conditions (required keys)",
+          "code": "pipeline/build_registered.py: check_core",
+          "example": "HPK1: 4 of 6 conditions stated; D₂O % and temperature null with reasons and author queries"
+        },
+        {
+          "term": "Author query",
+          "definition": "The question put to the authors for a null core condition; listed in the follow-up notes and resolved by a new revision when answered.",
+          "field": "experiment_conditions.<key>.author_query",
+          "example": "At what temperature was the exchange reaction run?"
+        }
+      ]
+    },
+    {
+      "id": "protein",
+      "title": "Protein and construct",
+      "terms": [
+        {
+          "term": "Polymer entity",
+          "definition": "One measured polypeptide chain, with its sequence as measured.",
+          "field": "entry: polymer_entities[]",
+          "example": "pe_1"
+        },
+        {
+          "term": "Construct",
+          "definition": "The sequence that was measured, including tags and substitutions, with the curator's description of where each part was read (deposited FASTA or paper).",
+          "field": "entry: polymer_entities[].sequence; .construct",
+          "tier": "copied (sequence); curated (description)",
+          "example": "GS + HPK1 1–285 (deposited FASTA), 287 residues"
+        },
+        {
+          "term": "UniProt mapping",
+          "definition": "Correspondence between construct positions and UniProt positions.",
+          "field": "entry: polymer_entities[].uniprot_mappings[]",
+          "tier": "computed here",
+          "computed_as": "Align the construct to the pinned UniProt sequence (difflib SequenceMatcher; matching blocks longer than 5 residues). Equal-length gaps between blocks are mapped position by position.",
+          "code": "pipeline/build_entries.py: align, uniprot_record",
+          "example": "Q92918 1–285 = construct 3–287"
+        },
+        {
+          "term": "Substitution",
+          "definition": "A mapped position where the measured residue differs from UniProt, written UniProt residue, UniProt position, measured residue. Positions use UniProt numbering.",
+          "field": "entry: polymer_entities[].mutations; .uniprot_mappings[].mismatches[]",
+          "tier": "computed here",
+          "computed_as": "Mapped positions with construct residue ≠ UniProt residue.",
+          "code": "pipeline/build_entries.py: align",
+          "example": "T165E, S171E"
+        },
+        {
+          "term": "Tag residues",
+          "definition": "Construct residues with no UniProt counterpart (affinity tags, cloning scars).",
+          "field": "derived from polymer_entities[].uniprot_mappings[].construct_begin, construct_end",
+          "tier": "computed here",
+          "computed_as": "Construct residues before construct_begin or after construct_end.",
+          "code": "web/src/pages/Entry.tsx: ProteinTable",
+          "example": "N-terminal GS"
+        }
+      ]
+    },
+    {
+      "id": "structures",
+      "title": "Reference structures",
+      "terms": [
+        {
+          "term": "Reference structure",
+          "definition": "A deposited model (PDB) used for residue numbering and comparison, not treated as the true structure. Optional: an HDX entry without one draws its values on the sequence. Stored as its own entry (kind structure), linked from the HDX entry, and updated independently.",
+          "field": "entry: linked_entries[]; kind structure",
+          "example": "none for the current entries"
+        },
+        {
+          "term": "Structure ligands",
+          "definition": "Small molecules in a reference structure (CCD codes, water excluded). They need not be present in the HDX sample; a structure ligand absent from the HDX sample is flagged on the site.",
+          "field": "entry: ligands (structure entries)",
+          "example": "NDP in PDB 6XG5 vs an HDX sample without NADPH (v0.2 ecDHFR)"
+        },
+        {
+          "term": "Mapping to structural models",
+          "definition": "L3: projecting residue values onto a reference structure with a recorded residue mapping, mismatches and unmapped positions. Not 'agreement': the structure is a reference, not ground truth.",
+          "field": "entry: hdx.peptide_workflow.structural_mapping",
+          "example": "not applicable (no reference structure)"
+        }
+      ]
+    },
+    {
+      "id": "samples",
+      "title": "Samples and states",
+      "terms": [
+        {
+          "term": "State",
+          "definition": "A sample condition compared within the entry; states differ in construct, ligand or binding partner.",
+          "field": "view: states[]; entry: hdx.samples[]",
+          "tier": "curated",
+          "example": "kinase domain (KD); full-length HPK1 (M1–E821)"
+        },
+        {
+          "term": "Replicate",
+          "definition": "Repeated measurement of the same state at the same labeling time under the same conditions.",
+          "field": "view: states[].replicates; uptake row column 'replicate'",
+          "tier": "copied",
+          "example": "1, 2, 3 (R1–R3 in the file names)"
+        },
+        {
+          "term": "Ligand or partner",
+          "definition": "Small molecule or protein present in a state's sample; null if none.",
+          "field": "entry: hdx.samples[].ligand; view: states[].ligand",
+          "tier": "curated",
+          "example": "none (HPK1); F3IN nanobody (PXD066213 entries)"
+        }
+      ]
+    },
+    {
+      "id": "labeling",
+      "title": "Labeling conditions",
+      "intro": "Each condition is stored as { value, source, note, kind, conflict } under entry: experiment_conditions.",
+      "terms": [
+        {
+          "term": "D₂O percentage",
+          "definition": "Final D₂O content of the labeling solution.",
+          "field": "entry: experiment_conditions.d2o_percent",
+          "unit": "%",
+          "tier": "copied",
+          "example": "not reported (sample diluted 3:60 into deuterated buffer of unstated D₂O content)"
+        },
+        {
+          "term": "Labeling pH or pD",
+          "definition": "Acidity of the labeling reaction. 'pD(read)' is the glass-electrode reading in D₂O without the isotope correction; 'pH(read)' is the same convention for a pH reading.",
+          "field": "entry: experiment_conditions.pH (value, kind)",
+          "tier": "copied",
+          "example": "7.1, pD(read), source paper"
+        },
+        {
+          "term": "Labeling temperature",
+          "definition": "Temperature of the exchange reaction.",
+          "field": "entry: experiment_conditions.temperature_C",
+          "unit": "°C",
+          "tier": "copied",
+          "example": "not reported"
+        },
+        {
+          "term": "Labeling buffer",
+          "definition": "Buffer composition during labeling.",
+          "field": "entry: experiment_conditions.buffer",
+          "tier": "copied",
+          "example": "10 mM HEPES, 150 mM NaCl"
+        },
+        {
+          "term": "Labeling time",
+          "definition": "Time the protein is exposed to D₂O before quench.",
+          "field": "entry: experiment_conditions.times_s; uptake row column 'time_s'",
+          "unit": "s",
+          "tier": "copied",
+          "example": "30, 80, 420, 2280, 12180, 64800"
+        },
+        {
+          "term": "Time bin",
+          "definition": "A labeling time with its display label; replicate measurements at the same nominal time share a bin.",
+          "field": "view: time_bins[] (id, label, t_s)",
+          "example": "t3 = 7 min (420 s)"
+        },
+        {
+          "term": "Quench",
+          "definition": "Conditions that stop exchange (low pH, low temperature).",
+          "field": "entry: experiment_conditions.quench",
+          "tier": "copied",
+          "example": "1:1 addition of 4 M GdmCl, 1 M glycine, pH 2.5"
+        },
+        {
+          "term": "Digestion",
+          "definition": "Protease, column format and temperature used to produce peptides.",
+          "field": "entry: experiment_conditions.digestion",
+          "tier": "copied",
+          "example": "pepsin and fungal protease XIII 1:1 column, online at 1 °C"
+        },
+        {
+          "term": "Chromatography",
+          "definition": "Trap, analytical column, gradient and temperature.",
+          "field": "entry: experiment_conditions.lc",
+          "tier": "copied",
+          "example": "BEH C8 trap; BEH C18 column; 1 °C"
+        },
+        {
+          "term": "Mass spectrometer",
+          "definition": "Instrument used for the deuterated samples.",
+          "field": "entry: experiment_conditions.ms",
+          "tier": "copied",
+          "example": "Q-Exactive HF-X (paper); conflict: archive lists Orbitrap Exploris 480"
+        },
+        {
+          "term": "Conflict",
+          "definition": "The archive record and the paper state different values; both are kept and shown.",
+          "field": "entry: experiment_conditions.<key>.conflict",
+          "example": "mass spectrometer (HPK1)"
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "title": "Peptide workflow (schema 0.3.0)",
+      "intro": "Each entry records ten stages, each with a reporting status. 'recorded' requires the stage's typed details and its runs and sources; any other status requires a reason.",
+      "terms": [
+        {
+          "term": "Peptide workflow",
+          "definition": "The ordered stages of a peptide-level HDX-MS analysis: identification, envelope processing, uptake, controls, calibration, reproducibility, validity, differential, projection, structural mapping.",
+          "field": "entry: hdx.peptide_workflow",
+          "code": "pipeline/workflow_v03.py"
+        },
+        {
+          "term": "Reporting status",
+          "definition": "recorded: the stage's details are available and filled. not recorded: the stage may have been performed, but its details are not deposited or not normalized here. not performed: the stage was not done. not applicable: the stage does not apply (e.g. structural mapping without a structure). 'Not recorded' does not mean 'not performed'.",
+          "field": "hdx.peptide_workflow.<stage>.status, .reason",
+          "example": "HPK1: identification, uptake, reproducibility, differential, projection recorded; envelope processing, controls, calibration, validity not recorded; structural mapping not applicable"
+        },
+        {
+          "term": "Data level",
+          "definition": "L0 raw instrument files. L1a peptide identification; L1b uptake per state, time and replicate; L1c fully deuterated controls or maximum-uptake estimates; L1d calibrated values (separate runs; uncorrected values kept); L1 technical reproducibility. L2 validity, statistical tests, classes and residue projection. L3 mapping to structural models.",
+          "field": "entry: artifacts[].level; workflow stages"
+        },
+        {
+          "term": "Identification (L1a)",
+          "definition": "How peptides were identified before uptake analysis: software, sequence database, search parameters, acceptance criteria and curation, with the peptide map.",
+          "field": "hdx.peptide_workflow.identification",
+          "example": "Byonic 3.2 / Byologic 3.2; deposited FASTA; 237 peptides"
+        },
+        {
+          "term": "Envelope processing (L1b)",
+          "definition": "How deuterated isotope envelopes were extracted and evaluated: software, method, quality criteria and manual validation, with per-charge evidence. Separate from identification.",
+          "field": "hdx.peptide_workflow.envelope_processing",
+          "example": "not recorded: per-charge evidence is in the deposited ExMS2 tables but not yet normalized"
+        },
+        {
+          "term": "Canonical table",
+          "definition": "A flat CSV written by the registry with one column per field of the stage's row definition, referenced from the record with a column mapping. Arrays are joined with ';', booleans are true/false, null is an empty cell.",
+          "field": "hdx.peptide_workflow.<stage>.details.<table> (source, columns)",
+          "code": "pipeline/workflow_v03.py",
+          "example": "tables/hdx_02vo199i/differential.csv"
+        }
+      ]
+    },
+    {
+      "id": "measurements",
+      "title": "Peptides and uptake",
+      "terms": [
+        {
+          "term": "Peptide",
+          "definition": "A proteolytic peptide identified and tracked across states and times, with start and end in construct numbering.",
+          "field": "view: peptides[] (id, start, end, seq)",
+          "tier": "copied",
+          "example": "p001 VVDPDIF, construct 5–11"
+        },
+        {
+          "term": "Deuterium uptake",
+          "definition": "Mass increase of a peptide after labeling, relative to the undeuterated peptide, for one state, replicate and time. Not corrected for back-exchange.",
+          "field": "view: uptake[state][peptide][] = [time_bin, replicate, time_s, uptake_da_uncorrected, uptake_corrected]",
+          "unit": "Da",
+          "tier": "copied, then charge states merged here",
+          "computed_as": "Uptake per charge state is read from the processed tables (ExMS2 'Delta Mass', centroid shift), then charge states are merged (see Charge-state merging).",
+          "code": "pipeline/build_registered.py: parse_exms2, parse_hdexaminer, merge",
+          "example": "p001, KD, 30 s, replicate 1: 2.8865 Da"
+        },
+        {
+          "term": "Charge-state merging",
+          "definition": "Combination of the uptake values of one peptide's charge states into one value per state, replicate and time.",
+          "field": "view: parameters.merge",
+          "tier": "computed here",
+          "computed_as": "Weighted mean over charge states; weight = summed isotope-envelope amplitudes (ExMS2). Equal weights when the export has no intensities.",
+          "code": "pipeline/build_registered.py: merge"
+        },
+        {
+          "term": "Exchangeable amides (N_ex)",
+          "definition": "Theoretical maximum number of backbone amide deuterons a peptide can retain.",
+          "field": "view: peptides[].n_ex",
+          "tier": "computed here",
+          "computed_as": "N_ex = length − 2 − (prolines after position 2). The first two residues are assumed to back-exchange completely; proline has no amide hydrogen.",
+          "code": "pipeline/build_registered.py: n_exchangeable",
+          "example": "VVDPDIF: 7 − 2 − 1 = 4"
+        },
+        {
+          "term": "% of theoretical maximum",
+          "definition": "Uptake as a percent of N_ex; puts peptides of different length on one scale. Not corrected for back-exchange.",
+          "tier": "computed here",
+          "computed_as": "uptake / N_ex × 100",
+          "code": "web/src/hdx/PeptideExplorer.tsx: UptakePlot"
+        },
+        {
+          "term": "Fully deuterated control",
+          "definition": "Uptake of a maximally labeled sample, used to correct for back-exchange.",
+          "field": "view: fd[state][peptide]",
+          "unit": "Da",
+          "tier": "copied",
+          "example": "none deposited (HPK1)"
+        },
+        {
+          "term": "Back-exchange",
+          "definition": "Deuterium lost to solvent during quench, digestion and chromatography. Uptake values in this registry are not corrected for it unless a corrected value is stored separately.",
+          "field": "uptake row column 'uptake_corrected' (null when not corrected)"
+        },
+        {
+          "term": "Sequence coverage",
+          "definition": "Fraction of construct residues contained in at least one peptide.",
+          "field": "view: summary.coverage",
+          "tier": "computed here",
+          "computed_as": "residues covered / construct length",
+          "code": "pipeline/build_registered.py: build_experiment",
+          "example": "0.969"
+        },
+        {
+          "term": "Redundancy",
+          "definition": "Mean number of peptides covering each covered residue.",
+          "field": "view: summary.redundancy",
+          "tier": "computed here",
+          "computed_as": "sum of peptide lengths / residues covered",
+          "code": "pipeline/build_registered.py: build_experiment",
+          "example": "11.66"
+        },
+        {
+          "term": "Per-residue coverage",
+          "definition": "Number of peptides with data in both compared states that contain a residue, at the selected time.",
+          "tier": "computed here",
+          "computed_as": "Count of peptides with start ≤ residue ≤ end and uptake in both states at the selected time (any time for 'largest |ΔD|').",
+          "code": "web/src/hdx/diff.ts: coverageAt",
+          "example": "up to 26 peptides (HPK1)"
+        },
+        {
+          "term": "Replicate SD",
+          "definition": "Spread of replicate uptake values for one peptide, state and time.",
+          "field": "view: reproducibility[state] (median_sd_da, p95_sd_da, pooled_sd_da)",
+          "unit": "Da",
+          "tier": "computed here",
+          "computed_as": "Sample SD over replicates (≥ 2) per peptide, state and time; summarized as median, 95th percentile and pooled SD = √(mean SD²).",
+          "code": "pipeline/build_registered.py: build_experiment",
+          "example": "KD median 0.0499 Da"
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Comparisons and classes",
+      "terms": [
+        {
+          "term": "Comparison",
+          "definition": "Two states A and B of the same entry. All differences are B minus A.",
+          "field": "view: comparisons[] (a, b)",
+          "example": "A = kinase domain (KD); B = full-length HPK1"
+        },
+        {
+          "term": "ΔD",
+          "definition": "Difference in mean uptake between the two states for one peptide and time.",
+          "field": "view: comparisons[].results[peptide][] = [time_bin, ΔD, p, significant]",
+          "unit": "Da",
+          "tier": "computed here",
+          "computed_as": "ΔD = mean uptake(B) − mean uptake(A), over the replicates at that time.",
+          "code": "web/src/hdx/diff.ts: compute; pipeline/build_registered.py: test_cell"
+        },
+        {
+          "term": "ΔD per amide",
+          "definition": "ΔD divided by the peptide's exchangeable amides.",
+          "unit": "Da per amide",
+          "tier": "computed here",
+          "computed_as": "ΔD / N_ex",
+          "code": "web/src/hdx/diff.ts: project"
+        },
+        {
+          "term": "Δ%D",
+          "definition": "ΔD as a percent of the theoretical maximum. Not corrected for back-exchange.",
+          "unit": "%",
+          "tier": "computed here",
+          "computed_as": "ΔD / N_ex × 100",
+          "code": "web/src/hdx/PeptideExplorer.tsx (display); web/src/hdx/diff.ts: compute (threshold)"
+        },
+        {
+          "term": "Testable cell",
+          "definition": "A peptide and time with at least 2 replicates in both states. Other cells are not tested. A cell whose replicate values are identical in both states has no p value and is not significant.",
+          "tier": "computed here",
+          "code": "web/src/hdx/diff.ts: compute"
+        },
+        {
+          "term": "Significance test",
+          "definition": "Two-sided two-sample t-test on replicate uptake, B vs A: Student (equal variance), Welch (unequal variance), or hybrid (Welch plus a global ΔD limit). Readers can change the test and thresholds on the Explore tab.",
+          "field": "view: comparisons[].criteria (test, alpha, min_abs_da, min_abs_pct)",
+          "tier": "computed here",
+          "code": "web/src/hdx/diff.ts: ttest, compute",
+          "example": "hybrid, α = 0.01"
+        },
+        {
+          "term": "Hybrid test",
+          "definition": "A cell is significant if the Welch p < α and |ΔD| exceeds a limit set by the pooled replicate variance of the whole comparison.",
+          "field": "view: comparisons[] (s_pooled_da, df, limit_da)",
+          "unit": "Da (limit)",
+          "tier": "computed here",
+          "computed_as": "limit = t(1 − α/2, df = 2n − 2) × s_pooled × √(2/n); s_pooled = √(mean replicate variance over all testable cells and both states); n = replicates per state.",
+          "code": "web/src/hdx/diff.ts: compute; pipeline/build_registered.py: build_experiment",
+          "example": "n = 3, df = 4, s_pooled = 0.3058 Da, limit = 1.1497 Da"
+        },
+        {
+          "term": "ΔD and Δ%D thresholds",
+          "definition": "Optional minimum effect sizes applied after the test.",
+          "field": "view: comparisons[].criteria.min_abs_da, min_abs_pct",
+          "computed_as": "significant only if |ΔD| ≥ min_abs_da and |ΔD| / N_ex × 100 ≥ min_abs_pct (each when set)",
+          "code": "web/src/hdx/diff.ts: compute",
+          "example": "off (HPK1 default)"
+        },
+        {
+          "term": "Peptide class",
+          "definition": "Summary of a peptide's significant cells over all tested times. Protected: lower uptake in B. Deprotected: higher uptake in B. Mixed: both directions at different times. No significant difference: no significant cell. Not tested: no testable cell. Classes depend on the chosen test and thresholds and are exploratory. Colors: protected blue, deprotected red, mixed purple, no significant difference grey; not tested is hatched or dotted, never a flat fill.",
+          "field": "view: comparisons[].classes; .counts",
+          "tier": "computed here",
+          "computed_as": "protected if some significant ΔD < 0 and none > 0; deprotected if some > 0 and none < 0; mixed if both; otherwise no significant difference.",
+          "code": "web/src/hdx/diff.ts: classify; pipeline/build_registered.py: classify",
+          "example": "HPK1 default: protected 29, deprotected 5, mixed 0, no significant difference 197, not tested 6"
+        },
+        {
+          "term": "Largest |ΔD| over time",
+          "definition": "For each peptide, the time with the largest absolute ΔD; used by plots when no single time is chosen.",
+          "tier": "computed here",
+          "code": "web/src/hdx/diff.ts: pick"
+        },
+        {
+          "term": "Residue projection",
+          "definition": "Assignment of peptide results to residues. Only a peptide's exchangeable span (residue 3 to its end) is used.",
+          "field": "view: parameters.projection; view: comparisons[].residue",
+          "tier": "computed here",
+          "computed_as": "Average of overlapping peptides (default): class = the single significant class among covering peptides, mixed if they disagree, otherwise no significant difference; value = Σ(w·ΔD/N_ex) / Σw with w = 1/peptide length. Alternatives: shortest covering peptide, or covering peptide with the lowest p.",
+          "code": "web/src/hdx/diff.ts: project; pipeline/build_registered.py: project"
+        },
+        {
+          "term": "Reproduction of the authors' calls",
+          "definition": "Number of peptide-time cells where this repository's significance call equals the authors' own call, with the authors' criteria.",
+          "field": "view: comparisons[].authors_agreement (agree, total)",
+          "tier": "computed here",
+          "code": "pipeline/build_registered.py: build_experiment",
+          "example": "PI4KA (PXD066213): 2002 of 2002"
+        },
+        {
+          "term": "Settings in the link",
+          "definition": "The Explore tab keeps its settings (comparison, time, test, thresholds, projection, coloring) in the page link, so a shared link opens the same view. Every CSV download adds the same settings as columns.",
+          "field": "#/entry/<id>/explore?comp=…&t=…&test=…&p=…&da=…&pct=…&proj=…&color=…&units=…",
+          "code": "web/src/hdx/PeptideExplorer.tsx: readSettings, writeSettings",
+          "example": "#/entry/hdx_02vo199i/explore?t=t3&test=welch&p=0.01"
+        }
+      ]
+    },
+    {
+      "id": "provenance",
+      "title": "Files and provenance",
+      "terms": [
+        {
+          "term": "Artifact",
+          "definition": "A file in the source archive that the entry uses or cites. Files stay in the archive; the record holds a pointer.",
+          "field": "entry: artifacts[] (name, level, role, uri, size_bytes, sha256, license)",
+          "tier": "copied",
+          "example": "search/HPK_Kinasedomain_shapedGradient_TABdelimited.txt (identification)"
+        },
+        {
+          "term": "Data level",
+          "definition": "L0 raw instrument files; L1 processed data (peptide identification, uptake per state, time and replicate, fully deuterated controls, calibrated values); L2 statistical tests, classes and residue projection; L3 mapping to structural models.",
+          "field": "entry: artifacts[].level",
+          "example": "L0 (mzXML), L1 (ExMS2 tables)"
+        },
+        {
+          "term": "Federated raw data",
+          "definition": "L0 files are referenced by archive URL and size and are not mirrored by the registry.",
+          "field": "entry: artifacts[] with level L0",
+          "example": "40 files, 57.96 GB, held at MassIVE MSV000094133"
+        },
+        {
+          "term": "SHA-256",
+          "definition": "Checksum of a file, computed when the registry downloads it; null when the file was not downloaded.",
+          "field": "entry: artifacts[].sha256; sources.lock.json",
+          "tier": "computed here"
+        },
+        {
+          "term": "Run",
+          "definition": "One software step, with its inputs, outputs, version and parameters.",
+          "field": "entry: runs[]; view: runs[]",
+          "example": "msconvert 3.0.19256 (mzXML); ExMS2 (extracted ion chromatograms and centroids)"
+        },
+        {
+          "term": "Derivation",
+          "definition": "Provenance record of one displayed value or plot: input files and fields, runs, operation, code location, check command, tier and raw-data status.",
+          "field": "view: derivations[]",
+          "example": "plot:uptake"
+        },
+        {
+          "term": "Copied",
+          "definition": "Tier of a value read verbatim from an archived file; verify by checksum and field.",
+          "field": "view: derivations[].tier = 'copied'"
+        },
+        {
+          "term": "Computed here",
+          "definition": "Tier of a value produced by this repository's code from archived files; rerun the build to reproduce.",
+          "field": "view: derivations[].tier = 'computed'"
+        },
+        {
+          "term": "Rerun possible from raw data",
+          "definition": "Whether the processing chain behind a value could be rerun from the raw instrument files: yes (raw files archived and every step recorded; the rerun has not been done here), raw input not found (an input has no known location), or deposited file (the authors' file; rerunning it is outside this registry). Distinct from reproducibility, which here means replicate spread (L1).",
+          "field": "view: derivations[].raw = 'pipelines' | 'blocked' | 'deposited'"
+        },
+        {
+          "term": "Source lock",
+          "definition": "Pinned list of every external input with URL, SHA-256, size and license.",
+          "field": "sources.lock.json",
+          "code": "pipeline/fetch.py"
+        }
+      ]
+    },
+    {
+      "id": "checklist",
+      "title": "Reporting checklist",
+      "terms": [
+        {
+          "term": "Checklist item",
+          "definition": "One reporting item after the HDX-MS summary table recommended by Masson et al. 2019 (Nat. Methods 16, 595), plus identity and provenance items, with its value, status and source.",
+          "field": "entry: checklist[] (key, label, status, value, source, note)",
+          "code": "pipeline/build_registered.py: checklist",
+          "example": "ph: Labeling pH, reported, 7.1, paper"
+        },
+        {
+          "term": "Status: reported",
+          "definition": "Stated in the archive record or the paper; copied with its source.",
+          "field": "entry: checklist[].status"
+        },
+        {
+          "term": "Status: computed here",
+          "definition": "Calculated by this repository from the deposited files.",
+          "field": "entry: checklist[].status"
+        },
+        {
+          "term": "Status: inferred",
+          "definition": "Not stated by the authors; inferred by the curator and awaiting confirmation.",
+          "field": "entry: checklist[].status"
+        },
+        {
+          "term": "Status: conflict",
+          "definition": "Sources disagree; both values are shown.",
+          "field": "entry: checklist[].status"
+        },
+        {
+          "term": "Status: not reported",
+          "definition": "Not stated in the archive record or the paper.",
+          "field": "entry: checklist[].status"
+        }
+      ]
+    }
+  ],
+  "display_fields": "Fields used only to draw the site and not defined here: view: chain, tracks, grouping, members, structures (empty in v0.3), author_lanes (copied values shown as an extra lane), uptake_columns, metrics.",
+  "worked_example": {
+    "title": "Worked example: one peptide from file to residue class",
+    "intro": "Peptide p001 (VVDPDIF) of entry hdx_02vo199i, kinase domain (A) vs full-length HPK1 (B), at 30 s labeling. Each step names the term defined below and the field that stores it.",
+    "steps": [
+      {
+        "step": "Peptide",
+        "what": "VVDPDIF, construct residues 5–11 = UniProt Q92918 residues 3–9 (offset 2: the GS tag precedes residue 1).",
+        "field": "view: peptides[] (id p001)"
+      },
+      {
+        "step": "Exchangeable amides",
+        "what": "N_ex = 7 − 2 − 1 proline = 4.",
+        "field": "view: peptides[].n_ex"
+      },
+      {
+        "step": "Uptake (copied)",
+        "what": "Kinase domain, 3 replicates: 2.8865, 2.8434, 2.8564 Da (mean 2.8621). Full length: 2.4664, 2.6864, 2.5748 Da (mean 2.5759). Charge states merged; not corrected for back-exchange.",
+        "field": "view: uptake; tables/hdx_02vo199i/uptake.csv"
+      },
+      {
+        "step": "ΔD (computed here)",
+        "what": "ΔD = 2.5759 − 2.8621 = −0.2862 Da (lower uptake in full length). Per amide −0.072 Da; Δ%D −7.2%.",
+        "field": "view: comparisons[].results; tables/hdx_02vo199i/differential.csv"
+      },
+      {
+        "step": "Significance (hybrid test)",
+        "what": "Welch p = 0.041, not below α = 0.01: not significant. At 80 s p = 0.0045 passes, but |ΔD| = 0.29 Da is below the pooled-SD limit of 1.15 Da: not significant.",
+        "field": "view: comparisons[] (criteria, limit_da)"
+      },
+      {
+        "step": "Peptide class",
+        "what": "No time is significant: no significant difference.",
+        "field": "view: comparisons[].classes"
+      },
+      {
+        "step": "Residue projection",
+        "what": "Residue 8 of the construct (UniProt 6) is covered by 7 tested peptides; the significant ones are all protected, so the residue is protected (value −0.175 Da per amide). p001 contributes, but its own class is no significant difference.",
+        "field": "view: comparisons[].residue; tables/hdx_02vo199i/projection.csv"
+      }
+    ]
+  },
+  "planned": [
+    {
+      "item": "Per-step condition blocks (labeling, quench, digestion, LC, MS) with typed fields",
+      "status": "planned",
+      "note": "Conditions are stored as value + source today."
+    },
+    {
+      "item": "Envelope rows and EX1-like (bimodal) envelope flags",
+      "status": "planned",
+      "note": "Needs per-charge evidence normalized from ExMS2 and HDExaminer exports."
+    },
+    {
+      "item": "PRIDE-linked submission record (upload, file associations, import runs, review)",
+      "status": "planned",
+      "note": "A separate record type, not part of entry or view records."
+    },
+    {
+      "item": "Term identifiers (ontology terms for methods, software, units)",
+      "status": "planned",
+      "note": "Methods use a controlled list today."
+    },
+    {
+      "item": "LICENSE file for the code and CITATION.cff",
+      "status": "planned",
+      "note": "Deferred until the copyright holder and author line are decided."
+    },
+    {
+      "item": "ORCID iDs for contributors and a ROR iD for the publisher",
+      "status": "planned",
+      "note": "Fields exist; values to be supplied."
+    }
+  ],
+  "open_questions": [
+    {
+      "question": "Replicate type (technical or biological) for the current datasets is not stated by the authors.",
+      "for": "authors"
+    }
+  ]
+}

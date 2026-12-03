@@ -1,0 +1,14 @@
+{
+  "note": "Permanent entry and view IDs, minted once at registration (pipeline/build_entries.py: mint_id). Never edit an existing line: an ID does not change when an entry is revised. Remove nothing.",
+  "ids": {
+    "MSV000094133|KD-FL|HDX-MS peptide": "hdx_02vo199i",
+    "MSV000094133|KD-FL|Q92918|view": "view_b4phbzlp",
+    "PXD066213|DAHDX1|HDX-MS peptide": "hdx_93bp9inz",
+    "PXD066213|DAHDX1|P42356|view": "view_1hc9c13c",
+    "PXD066213|DAHDX1|Q86TV6|view": "view_07m6eqj7",
+    "PXD066213|DAHDX1|Q9BYI3|view": "view_7e8qhn41",
+    "PXD066213|SSHDX27|HDX-MS peptide": "hdx_c9bd7qb4",
+    "PXD066213|SSHDX27|Q86TV6|view": "view_haibhntu",
+    "PXD066213|SSHDX27|Q9BYI3|view": "view_xhue2vtx"
+  }
+}

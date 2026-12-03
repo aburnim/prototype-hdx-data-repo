@@ -1,0 +1,15 @@
+name: hdx-data-repo
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - nodejs=20
+  - pandas
+  - numpy
+  - scipy
+  - ijson
+  - gemmi
+  - jsonschema
+  - requests
+  - openpyxl   # HDExaminer exports (xlsx)
+  - xlrd       # ExMS2 tables (xls)

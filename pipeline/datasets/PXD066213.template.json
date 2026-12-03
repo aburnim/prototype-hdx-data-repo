@@ -1,0 +1,88 @@
+{
+ "accession": "PXD066213",
+ "archive": "PRIDE",
+ "status": "template written by intake.py; complete the fields marked NOT REPORTED",
+ "license": "Creative Commons Public Domain (CC0)",
+ "citation": "NOT REPORTED",
+ "pmid": null,
+ "doi": null,
+ "sequences": {
+  "FAM126A_GD80": {
+   "uniprot": "NOT REPORTED"
+  },
+  "TTC7B_GD80": {
+   "uniprot": "NOT REPORTED"
+  },
+  "PI4KA": {
+   "uniprot": "NOT REPORTED"
+  },
+  "TTC7B": {
+   "uniprot": "NOT REPORTED"
+  },
+  "FAM126A": {
+   "uniprot": "NOT REPORTED"
+  }
+ },
+ "experiments": [
+  {
+   "key": "PXD066213|DAHDX1_PI4KA_analysis.xlsx",
+   "files": [
+    "DAHDX1_PI4KA_analysis.xlsx"
+   ],
+   "format": "HDExaminer state data export (xlsx)",
+   "states": {
+    "P": {
+     "label": "NOT REPORTED"
+    },
+    "PN": {
+     "label": "NOT REPORTED"
+    }
+   }
+  },
+  {
+   "key": "PXD066213|DAHDX1_TTC7B_analysis.xlsx",
+   "files": [
+    "DAHDX1_TTC7B_analysis.xlsx"
+   ],
+   "format": "HDExaminer state data export (xlsx)",
+   "states": {
+    "P": {
+     "label": "NOT REPORTED"
+    },
+    "PN": {
+     "label": "NOT REPORTED"
+    }
+   }
+  },
+  {
+   "key": "PXD066213|SSHDX27_TTC7B_FAM126A_1-308_analysis.xlsx",
+   "files": [
+    "SSHDX27_TTC7B_FAM126A_1-308_analysis.xlsx"
+   ],
+   "format": "HDExaminer state data export (xlsx)",
+   "states": {
+    "T": {
+     "label": "NOT REPORTED"
+    },
+    "TN": {
+     "label": "NOT REPORTED"
+    }
+   }
+  },
+  {
+   "key": "PXD066213|DAHDX1_FAM126A.xlsx",
+   "files": [
+    "DAHDX1_FAM126A.xlsx"
+   ],
+   "format": "HDExaminer state data export (xlsx)",
+   "states": {
+    "P": {
+     "label": "NOT REPORTED"
+    },
+    "PN": {
+     "label": "NOT REPORTED"
+    }
+   }
+  }
+ ]
+}

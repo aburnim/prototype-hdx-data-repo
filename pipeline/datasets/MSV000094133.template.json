@@ -1,0 +1,15 @@
+{
+ "accession": "MSV000094133",
+ "archive": "MassIVE",
+ "status": "template written by intake.py; complete the fields marked NOT REPORTED",
+ "license": "CC0-1.0 (MassIVE standard license; params.xml default.license = on)",
+ "citation": "NOT REPORTED",
+ "pmid": null,
+ "doi": null,
+ "sequences": {
+  "2019_DMHPK": {
+   "uniprot": "NOT REPORTED"
+  }
+ },
+ "experiments": []
+}

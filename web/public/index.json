@@ -1,0 +1,298 @@
+{
+  "schema_version": "0.3.0",
+  "proteins": [
+    {
+      "uniprot": "P42356",
+      "uniprot_id": "PI4KA_HUMAN",
+      "reviewed": true,
+      "name": "Phosphatidylinositol 4-kinase alpha",
+      "gene": "PI4KA",
+      "organism": "Homo sapiens",
+      "taxon_id": 9606,
+      "length": 2102,
+      "entry_version": 218,
+      "source": {
+        "url": "https://rest.uniprot.org/uniprotkb/P42356.json",
+        "sha256": "53eb19fea6f01e38ca679bba80dc03030306e1f94880a0b83ffd18dad106eb83",
+        "license": "CC-BY-4.0"
+      },
+      "entries": [
+        {
+          "id": "hdx_93bp9inz",
+          "name": "PI4KA complex \u00b1 F3IN",
+          "title": "PI4KA\u2013TTC7B\u2013FAM126A complex with and without the F3IN nanobody",
+          "method": "HDX-MS (peptide)",
+          "samples": 2,
+          "constructs": [
+            "PI4KA complex",
+            "PI4KA complex + F3IN"
+          ],
+          "structures": [],
+          "raw": "PRIDE PXD066213",
+          "view": "view_1hc9c13c",
+          "conditions": {
+            "d2o_percent": 70.2,
+            "pH": 7.0,
+            "pH_kind": "buffer pH (imidazole); pD or pH(read) of the labeling mix not stated",
+            "temperature_C": 18,
+            "times_s": [
+              3,
+              30,
+              300,
+              3000
+            ],
+            "replicates": 3,
+            "partners": [
+              "TTC7B",
+              "FAM126A"
+            ]
+          },
+          "summary": {
+            "n_peptides": 505,
+            "coverage": 0.949,
+            "mean_length": 16.1,
+            "redundancy": 4.08
+          }
+        }
+      ]
+    },
+    {
+      "uniprot": "Q86TV6",
+      "uniprot_id": "TTC7B_HUMAN",
+      "reviewed": true,
+      "name": "Tetratricopeptide repeat protein 7B",
+      "gene": "TTC7B",
+      "organism": "Homo sapiens",
+      "taxon_id": 9606,
+      "length": 843,
+      "entry_version": 184,
+      "source": {
+        "url": "https://rest.uniprot.org/uniprotkb/Q86TV6.json",
+        "sha256": "6f0d8bdec8458cc8809c437ba921600829427e14fbfd9c65358b764c0726021d",
+        "license": "CC-BY-4.0"
+      },
+      "entries": [
+        {
+          "id": "hdx_c9bd7qb4",
+          "name": "TTC7B\u2013FAM126A \u00b1 F3IN",
+          "title": "TTC7B\u2013FAM126A(1\u2013308) with and without the F3IN nanobody",
+          "method": "HDX-MS (peptide)",
+          "samples": 2,
+          "constructs": [
+            "TTC7B\u2013FAM126A",
+            "TTC7B\u2013FAM126A + F3IN"
+          ],
+          "structures": [],
+          "raw": "PRIDE PXD066213",
+          "view": "view_haibhntu",
+          "conditions": {
+            "d2o_percent": 78.9,
+            "pH": 7.0,
+            "pH_kind": "buffer pH (imidazole); pD or pH(read) of the labeling mix not stated",
+            "temperature_C": 18,
+            "times_s": [
+              3,
+              30,
+              300,
+              3000,
+              10000
+            ],
+            "replicates": 3,
+            "partners": [
+              "FAM126A"
+            ]
+          },
+          "summary": {
+            "n_peptides": 381,
+            "coverage": 0.982,
+            "mean_length": 16.0,
+            "redundancy": 7.38
+          }
+        },
+        {
+          "id": "hdx_93bp9inz",
+          "name": "PI4KA complex \u00b1 F3IN",
+          "title": "PI4KA\u2013TTC7B\u2013FAM126A complex with and without the F3IN nanobody",
+          "method": "HDX-MS (peptide)",
+          "samples": 2,
+          "constructs": [
+            "PI4KA complex",
+            "PI4KA complex + F3IN"
+          ],
+          "structures": [],
+          "raw": "PRIDE PXD066213",
+          "view": "view_07m6eqj7",
+          "conditions": {
+            "d2o_percent": 70.2,
+            "pH": 7.0,
+            "pH_kind": "buffer pH (imidazole); pD or pH(read) of the labeling mix not stated",
+            "temperature_C": 18,
+            "times_s": [
+              3,
+              30,
+              300,
+              3000
+            ],
+            "replicates": 3,
+            "partners": [
+              "PI4KA",
+              "FAM126A"
+            ]
+          },
+          "summary": {
+            "n_peptides": 304,
+            "coverage": 0.982,
+            "mean_length": 15.8,
+            "redundancy": 5.8
+          }
+        }
+      ]
+    },
+    {
+      "uniprot": "Q92918",
+      "uniprot_id": "M4K1_HUMAN",
+      "reviewed": true,
+      "name": "Mitogen-activated protein kinase kinase kinase kinase 1",
+      "gene": "MAP4K1",
+      "organism": "Homo sapiens",
+      "taxon_id": 9606,
+      "length": 833,
+      "entry_version": 220,
+      "source": {
+        "url": "https://rest.uniprot.org/uniprotkb/Q92918.json",
+        "sha256": "37b3f3a86e0ef785180fba30806430f4d8a82df44567427f6bcfd2da8fcd280c",
+        "license": "CC-BY-4.0"
+      },
+      "entries": [
+        {
+          "id": "hdx_02vo199i",
+          "name": "HPK1 kinase domain vs full length",
+          "title": "HPK1 kinase domain alone and in full-length HPK1",
+          "method": "HDX-MS (peptide)",
+          "samples": 2,
+          "constructs": [
+            "kinase domain (KD)",
+            "full-length HPK1 (M1\u2013E821)"
+          ],
+          "structures": [],
+          "raw": "MassIVE MSV000094133",
+          "view": "view_b4phbzlp",
+          "conditions": {
+            "d2o_percent": null,
+            "pH": 7.1,
+            "pH_kind": "pD(read)",
+            "temperature_C": null,
+            "times_s": [
+              30,
+              80,
+              420,
+              2280,
+              12180,
+              64800
+            ],
+            "replicates": 3,
+            "partners": []
+          },
+          "summary": {
+            "n_peptides": 237,
+            "coverage": 0.969,
+            "mean_length": 13.7,
+            "redundancy": 11.66
+          }
+        }
+      ]
+    },
+    {
+      "uniprot": "Q9BYI3",
+      "uniprot_id": "HYCCI_HUMAN",
+      "reviewed": true,
+      "name": "Hyccin",
+      "gene": "HYCC1",
+      "organism": "Homo sapiens",
+      "taxon_id": 9606,
+      "length": 521,
+      "entry_version": 162,
+      "source": {
+        "url": "https://rest.uniprot.org/uniprotkb/Q9BYI3.json",
+        "sha256": "cd07a5b86ff19ecb44a3a9fb610924b0129336d097de3086738c15622e8924b3",
+        "license": "CC-BY-4.0"
+      },
+      "entries": [
+        {
+          "id": "hdx_c9bd7qb4",
+          "name": "TTC7B\u2013FAM126A \u00b1 F3IN",
+          "title": "TTC7B\u2013FAM126A(1\u2013308) with and without the F3IN nanobody",
+          "method": "HDX-MS (peptide)",
+          "samples": 2,
+          "constructs": [
+            "TTC7B\u2013FAM126A",
+            "TTC7B\u2013FAM126A + F3IN"
+          ],
+          "structures": [],
+          "raw": "PRIDE PXD066213",
+          "view": "view_xhue2vtx",
+          "conditions": {
+            "d2o_percent": 78.9,
+            "pH": 7.0,
+            "pH_kind": "buffer pH (imidazole); pD or pH(read) of the labeling mix not stated",
+            "temperature_C": 18,
+            "times_s": [
+              3,
+              30,
+              300,
+              3000,
+              10000
+            ],
+            "replicates": 3,
+            "partners": [
+              "TTC7B"
+            ]
+          },
+          "summary": {
+            "n_peptides": 117,
+            "coverage": 0.987,
+            "mean_length": 13.5,
+            "redundancy": 5.14
+          }
+        },
+        {
+          "id": "hdx_93bp9inz",
+          "name": "PI4KA complex \u00b1 F3IN",
+          "title": "PI4KA\u2013TTC7B\u2013FAM126A complex with and without the F3IN nanobody",
+          "method": "HDX-MS (peptide)",
+          "samples": 2,
+          "constructs": [
+            "PI4KA complex",
+            "PI4KA complex + F3IN"
+          ],
+          "structures": [],
+          "raw": "PRIDE PXD066213",
+          "view": "view_7e8qhn41",
+          "conditions": {
+            "d2o_percent": 70.2,
+            "pH": 7.0,
+            "pH_kind": "buffer pH (imidazole); pD or pH(read) of the labeling mix not stated",
+            "temperature_C": 18,
+            "times_s": [
+              3,
+              30,
+              300,
+              3000
+            ],
+            "replicates": 3,
+            "partners": [
+              "PI4KA",
+              "TTC7B"
+            ]
+          },
+          "summary": {
+            "n_peptides": 80,
+            "coverage": 0.971,
+            "mean_length": 14.0,
+            "redundancy": 3.71
+          }
+        }
+      ]
+    }
+  ]
+}
