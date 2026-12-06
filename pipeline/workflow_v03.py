@@ -25,13 +25,16 @@ COLS = {
     "reproducibility": ["peptide", "sample", "state", "time_s", "replicate_ids", "n", "mean", "sd", "unit", "input_observations"],
     "differential": ["peptide", "state_a", "state_b", "time_s", "time_bin", "delta", "unit", "n_a", "n_b", "p_value", "significant", "class", "input_observations", "reason"],
     "projection": ["polymer_entity", "construct_position", "class", "value", "unit", "peptides", "time_scope"],
+    "mapping": ["polymer_entity", "construct_position", "reference_entry", "reference_model", "label_asym_id", "label_seq_id",
+                "auth_asym_id", "auth_seq_id", "insertion_code", "status", "reason"],
 }
 TITLES = {
     "peptides": "Peptide map (canonical table)", "uptake": "Merged uptake by state, time and replicate (canonical table)",
     "reproducibility": "Replicate mean and SD per peptide, state and time (canonical table)",
     "differential": "Differential test results per peptide and time (canonical table)", "projection": "Residue projection (canonical table)",
+    "mapping": "Construct residues mapped to reference structures (canonical table)",
 }
-LEVEL = {"peptides": "L1", "uptake": "L1", "reproducibility": "L1", "differential": "L2", "projection": "L2"}
+LEVEL = {"peptides": "L1", "uptake": "L1", "reproducibility": "L1", "differential": "L2", "projection": "L2", "mapping": "L3"}
 
 
 def _cell(v) -> str:
@@ -127,11 +130,30 @@ def build(entry: dict, views: list[dict], out: Path) -> None:
                                            "unit": "Da per exchangeable amide", "peptides": cover,
                                            "time_scope": f"{c['a']} vs {c['b']}: time of largest |ΔD| per peptide"})
 
+    # L3: construct residues mapped to each reference structure (every construct position)
+    for v in views:
+        pe = pe_of_view[v["id"]]
+        for x in v.get("structures", []):
+            unmodeled = {c for a, b in x["unmodeled_ranges"] for c in range(a, b + 1)}
+            for pos in range(1, len(v["construct"]["sequence"]) + 1):
+                lab = x["label_of"].get(str(pos))
+                base = {"polymer_entity": pe, "construct_position": pos, "reference_entry": x["entry"], "reference_model": f"{x['entry']}_m_001",
+                        "label_asym_id": x["label_asym_id"], "auth_asym_id": x["chain"]["id"], "insertion_code": None}
+                if lab is None:
+                    rows["mapping"].append({**base, "label_seq_id": None, "auth_seq_id": None, "status": "not mapped",
+                                            "reason": "construct residue outside the aligned region (e.g. a tag)"})
+                else:
+                    rows["mapping"].append({**base, "label_seq_id": lab, "auth_seq_id": x["auth_of"].get(str(pos)),
+                                            "status": "not modeled" if pos in unmodeled else "mapped",
+                                            "reason": "residue in the deposited sequence without coordinates" if pos in unmodeled else None})
+
     # tables -> files and registry artifacts
     tdir = out / "tables" / eid
     tdir.mkdir(parents=True, exist_ok=True)
     tid = {}
     for k, cols in COLS.items():
+        if k == "mapping" and not rows[k]:
+            continue  # no reference structure: no mapping table
         data = _csv(cols, rows[k])
         (tdir / f"{k}.csv").write_bytes(data)
         tid[k] = f"a_tbl_{k}"
@@ -147,6 +169,9 @@ def build(entry: dict, views: list[dict], out: Path) -> None:
         runs["r_id"]["inputs"], runs["r_id"]["outputs"] = out_ref(raw), out_ref(ident or seqs)
     if "r_process" in runs:
         runs["r_process"]["inputs"], runs["r_process"]["outputs"] = out_ref(raw), out_ref(uptake_files)
+    if "r_map" in runs and "mapping" in tid:
+        runs["r_map"]["inputs"] = out_ref([a["id"] for a in arts if a.get("role") == "reference structure"] + [tid["projection"]])
+        runs["r_map"]["outputs"] = out_ref([tid["mapping"]])
     if "r_build" in runs:
         runs["r_build"]["inputs"] = out_ref(uptake_files + ident + seqs)
         runs["r_build"]["outputs"] = [*runs["r_build"].get("outputs", []), *out_ref(tid.values())]
@@ -227,7 +252,17 @@ def build(entry: dict, views: list[dict], out: Path) -> None:
                 "results": table("projection"), "limitations": "Exploratory. Residue values are averages of peptide values, not measured per residue.",
             },
         },
-        "structural_mapping": no("not applicable", "No reference structure is linked to this entry; values are drawn on the sequence in UniProt numbering."),
+        "structural_mapping": {
+            "status": "recorded", "reason": None, "runs": ["r_map"],
+            "sources": [*[{"artifact": a["id"]} for a in arts if a.get("role") == "reference structure"], ref("projection")],
+            "details": {
+                "level": "L3", "purpose": "mapping to structural models",
+                "method": "construct aligned to the chain of the entity mapped to each protein's UniProt accession (_struct_ref); difflib, blocks > 5 residues",
+                "projection_runs": ["r_build"], "mappings": table("mapping"),
+                "limitations": "Exploratory. A reference structure is used for comparison and numbering, not as ground truth. "
+                               "Residues without coordinates have no 3D color. Contacts are computed here and are not HDX observations.",
+            },
+        } if "mapping" in tid else no("not applicable", "No reference structure is linked to this entry; values are drawn on the sequence in UniProt numbering."),
     }
     entry.setdefault("hdx", {})["peptide_workflow"] = wf
     for v in views:

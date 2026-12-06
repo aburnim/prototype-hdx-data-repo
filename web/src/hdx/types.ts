@@ -340,15 +340,27 @@ export interface PeptideStructure {
   label_of: Record<string, number>;
   auth_of: Record<string, number>;
   mismatches: { construct_pos: number; label_seq_id: number; construct: string; structure: string }[];
-  /** residues in contact with each ligand (CCD code), in construct positions; computed here */
+  /** residues in contact with each ligand (CCD code) or other chain, in construct positions; computed here */
   ligand_contacts: LigandContact[];
   notes: string[];
+  /** author chain IDs of every copy of the mapped entity (all are colored) */
+  copies?: string[];
+  /** every polymer chain of the structure, with its role relative to the HDX sample */
+  chains?: { id: string; entity: string; description: string | null; name: string; role: ContactRole | "mapped" }[];
+  unmodeled_ranges?: [number, number][];
+  source?: string;
 }
+
+export type ContactRole = "HDX state ligand" | "in both HDX states" | "not in the HDX sample" | "other copy in the structure";
 
 export interface LigandContact {
   ccd: string;
   name: string | null;
-  role: "HDX state ligand" | "not in the HDX sample";
+  role: ContactRole;
+  /** display name (polymer partners); CCD code for ligands */
+  label?: string;
+  kind?: "ligand" | "polymer";
+  chains?: string[];
   instances: number;
   contacts: number[];
   unmapped_label_seq_ids: number[];

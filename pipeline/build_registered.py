@@ -33,6 +33,11 @@ DATASETS = be.ROOT / "pipeline" / "datasets"
 N_FAST = 2  # N-terminal residues assumed to back-exchange completely (not measurable)
 
 CLASSES = ["protected", "deprotected", "mixed", "no significant difference", "not tested"]
+CONTACT_CUTOFF = 4.0  # Å, heavy atoms; contacts with ligands and other chains in a reference structure
+
+# Reference structures met while building, for their own entries (build_entries.main):
+# pdb -> {"entry": id, "struct": read_structure(), "linked": [linked entry rows], "view": first view id, "citation": str}
+STRUCTURES: dict[str, dict] = {}
 
 
 def three(letter: str) -> str:
@@ -272,6 +277,86 @@ def check_core(cfg: dict, exp: dict) -> None:
         raise SystemExit(f"{exp['key']}: registration incomplete:\n  " + "\n  ".join(problems))
 
 
+def ranges(xs: list[int]) -> list[list[int]]:
+    out: list[list[int]] = []
+    for x in sorted(xs):
+        if out and x == out[-1][1] + 1:
+            out[-1][1] = x
+        else:
+            out.append([x, x])
+    return out
+
+
+def reference_structure(ref: dict, exp: dict, prot: dict, construct: str, unp_off: int) -> dict:
+    """One reference structure mapped to one protein of an experiment (L3: mapping to
+    structural models). The construct is aligned to the chain of the entity that maps to the
+    protein's UniProt accession; contacts with every other component are computed here."""
+    pdb = ref["pdb"]
+    st = be.read_structure(pdb, prot["uniprot"])
+    mapping, mism = be.align(construct, st["sequence"])
+    by_label = {p["pos"]: p for p in st["positions"]}
+    modeled = {c for c, s in mapping.items() if by_label.get(s, {}).get("modeled")}
+    in_sample = {p["uniprot"] for p in exp["proteins"].values()}
+    state_ligands = {s["ligand"] for s in exp["states"].values() if s.get("ligand")}
+    partners = ref.get("partners", {})  # structure entity id -> state ligand it represents
+
+    def role_of(kind: str, key: str, ent: dict | None) -> str:
+        if kind == "copy":
+            return "other copy in the structure"
+        if kind == "ligand":
+            return "HDX state ligand" if key in state_ligands else "not in the HDX sample"
+        if ent and ent["uniprot"] in in_sample:
+            return "in both HDX states"
+        return "HDX state ligand" if partners.get(key) in state_ligands else "not in the HDX sample"
+
+    names = {p["uniprot"]: p["name"] for p in exp["proteins"].values()}
+
+    def short(e: dict) -> str:
+        """protein name as the experiment uses it, the state ligand it represents, the UniProt gene name, or the PDB description"""
+        if e["uniprot"] in names:
+            return names[e["uniprot"]]
+        if e["id"] in partners:
+            return partners[e["id"]]
+        if e["uniprot"] and f"uniprot_{e['uniprot'].lower()}" in be.LOCK:
+            gene = json.loads((be.RAW / be.LOCK[f"uniprot_{e['uniprot'].lower()}"]["file"]).read_text()).get("genes", [{}])[0]
+            if "geneName" in gene:
+                return gene["geneName"]["value"]
+        return e["description"] or f"entity {e['id']}"
+
+    ents = {e["id"]: e for e in st["entities"]}
+    found = be.contacts(pdb, st["chain"]["id"], {s: c for c, s in mapping.items()}, role_of, CONTACT_CUTOFF)
+    for c in found:
+        if c["kind"] == "polymer":
+            e = ents[c["ccd"].removeprefix("entity_")]
+            copy = c["role"] == "other copy in the structure"
+            c["label"] = f"{short(e)} (other copy)" if copy else short(e)
+            c["name"] = f"{e['description']} (other copy in the structure)" if copy else e["description"]
+    chains = [{"id": c, "entity": e["id"], "description": e["description"], "name": short(e),
+               "role": "mapped" if e["id"] == st["entity"] else role_of("polymer", e["id"], e)}
+              for e in st["entities"] for c in e["chains"]]
+    absent = [e for e in st["entities"] if e["id"] != st["entity"] and role_of("polymer", e["id"], e) == "not in the HDX sample"]
+    span = lambda a, b: f"{a}" if a == b else f"{a} to {b}" if a < 0 else f"{a}–{b}"
+    gaps = [span(a - unp_off, b - unp_off) for a, b in ranges([c for c in mapping if c not in modeled])]
+    notes = [f"sequence differs from the HDX construct at UniProt position {m['construct_pos'] - unp_off}: "
+             f"{m['construct']} (construct) vs {m['structure']} (structure)" for m in mism]
+    notes.append(f"{len(modeled)} of {len(construct)} construct residues are modeled in chain {st['chain']['id']}"
+                 + (f"; residues {', '.join(gaps[:6])}{' and others' if len(gaps) > 6 else ''} are not modeled and have no 3D color" if gaps else ""))
+    if len(st["copies"]) > 1:
+        notes.append(f"the structure holds {len(st['copies'])} copies of {prot['name']} (chains {', '.join(st['copies'])}); "
+                     f"all are colored, and the lanes and contacts use chain {st['chain']['id']}")
+    notes += [f"contains {short(e)} (chains {', '.join(e['chains'])}), which is not in this HDX sample" for e in absent]
+    return {
+        "pdb": pdb, "entry": be.mint_id(f"{pdb}|structure"), "state": ref["state"], "title": st["title"], "method": st["method"],
+        "resolution": st["resolution"], "ligands": st["ligands"], "chain": st["chain"], "copies": st["copies"], "chains": chains,
+        "label_asym_id": st["label_asym_id"],
+        "label_of": {str(k): v for k, v in mapping.items()},
+        "auth_of": {str(k): by_label[v]["seq"] for k, v in mapping.items() if v in by_label},
+        "unmodeled_ranges": ranges([c for c in mapping if c not in modeled]),
+        "mismatches": mism, "ligand_contacts": found, "notes": notes, "source": ref["source"],
+        "_struct": st,
+    }
+
+
 def build_experiment(cfg: dict, exp: dict, intake: dict, revision: dict):
     check_core(cfg, exp)
     acc, archive = cfg["accession"], cfg["archive"]
@@ -302,6 +387,7 @@ def build_experiment(cfg: dict, exp: dict, intake: dict, revision: dict):
     a_state = exp["reference_state"]
     b_state = next(s for s in state_ids if s != a_state)
     views, index_rows, entities = [], [], []
+    all_structs: dict[str, dict] = {}  # pdb -> first mapped structure record, for the entry
     checks = []
 
     for label, prot in exp["proteins"].items():
@@ -419,6 +505,14 @@ def build_experiment(cfg: dict, exp: dict, intake: dict, revision: dict):
             "authors_agreement": {"agree": agree, "total": total} if total else None,
         }
         view_id = be.mint_id(f"{exp['key']}|{prot['uniprot']}|view", prefix="view")
+        structures = [reference_structure(r, exp, prot, construct, unp_off) for r in exp.get("structures", [])]
+        for x in structures:
+            reg = STRUCTURES.setdefault(x["pdb"], {"entry": x["entry"], "struct": x["_struct"], "linked": [], "view": view_id,
+                                                   "citation": cfg["citation"]})
+            if not any(l["entry"] == entry_id for l in reg["linked"]):
+                reg["linked"].append({"entry": entry_id, "method": "HDX-MS (peptide level)",
+                                      "basis": f"reference structure for {exp['title']}"})
+            all_structs.setdefault(x["pdb"], x)
         cond = exp["conditions"]
         chain = {"id": "A", "entity_description": protein["name"],
                  "positions": [{"pos": i + 1, "compId": three(ch), "letter": ch, "seq": i + 1 - unp_off} for i, ch in enumerate(construct)],
@@ -440,6 +534,10 @@ def build_experiment(cfg: dict, exp: dict, intake: dict, revision: dict):
             {"id": "a_view", "kind": "artifact", "entry": None, "short": "view record", "level": "L2",
              "title": "Merged uptake, replicate statistics, significance test and residue projection (computed here)",
              "format": "json", "uri": f"views/{view_id}.json", "sha256": None, "license": REGISTRY_LICENSE, "held": True},
+            *[{"id": f"a_pdb_{x['pdb'].lower()}", "kind": "artifact", "entry": x["entry"], "short": f"PDB {x['pdb']}", "level": "L2",
+               "title": f"PDB {x['pdb']}: {x['method'].lower()}, {x['resolution']} Å (reference structure, copied from RCSB)",
+               "format": "mmcif", "uri": be.lock_uri(f"pdb_{x['pdb'].lower()}"), "sha256": be.LOCK[f"pdb_{x['pdb'].lower()}"]["sha256"],
+               "license": "CC0-1.0", "held": True} for x in structures],
         ]
         runs = [
             {"id": "r_process", "software": cfg["processing"]["software"]["value"], "version": None,
@@ -448,6 +546,10 @@ def build_experiment(cfg: dict, exp: dict, intake: dict, revision: dict):
             {"id": "r_build", "software": "hdx-data-repo pipeline/build_registered.py", "version": be.VERSION,
              "description": "merge charge states; replicate SD; significance test; residue projection",
              "inputs": [a["id"] for a in artifacts if a["id"].startswith("a_up_")], "outputs": ["a_view"], "parsed_from": "this repository"},
+            *([{"id": "r_map", "software": "hdx-data-repo pipeline/build_registered.py", "version": be.VERSION,
+                "description": f"Map residue values onto reference structures by sequence alignment; contacts within {CONTACT_CUTOFF:g} Å",
+                "inputs": [f"a_pdb_{x['pdb'].lower()}" for x in structures], "outputs": ["a_view"], "parsed_from": "this repository"}]
+              if structures else []),
         ]
         params = {
             "merge": {"method": "weighted mean of uptake across charge states" + (
@@ -459,7 +561,11 @@ def build_experiment(cfg: dict, exp: dict, intake: dict, revision: dict):
                            "value": "1/length-weighted mean of ΔD / N_ex of the covering peptides"},
             "max_uptake": {"n_term_excluded": N_FAST, "theoretical": "N_ex = length - 2 - prolines after position 2",
                            "fully_deuterated": "not available (no control deposited)"},
-            "ligand_contacts": {"cutoff_angstrom": 4.0, "excluded_components": []},
+            "ligand_contacts": {"cutoff_angstrom": CONTACT_CUTOFF, "excluded_components": [],
+                                **({"method": "residues of the mapped chain with a heavy atom within the cutoff of a heavy atom of a ligand or of another chain (same model, no symmetry mates)",
+                                    "status": "a contact marks proximity in a deposited model; it is not an HDX observation"} if structures else {})},
+            **({"mapping": {"method": "construct aligned to the chain of the entity mapped to the protein's UniProt accession (_struct_ref); difflib, blocks > 5 residues",
+                            "coloring": "every copy of that entity is colored; other chains are drawn in light gray"}} if structures else {}),
             "time_bins": {"relative_tolerance": 0},
         }
         d = lambda id_, label_, tier, inputs, op=None: {
@@ -478,6 +584,21 @@ def build_experiment(cfg: dict, exp: dict, intake: dict, revision: dict):
             d("color:value", "ΔD per amide", "computed", up_in, params["projection"]["value"]),
             d("color:coverage", "Coverage", "computed", up_in, "Peptides with data covering each residue."),
         ]
+        if structures:
+            for x in derivations:
+                if x["id"].startswith("color:"):
+                    x["runs"] = x["runs"] + ["r_map"]
+        for x in structures:
+            pin = f"a_pdb_{x['pdb'].lower()}"
+            derivations.append({**d(f"structure:coords:{x['pdb']}", f"Structure coordinates ({x['pdb']})", "copied",
+                                    [{"artifact": pin, "fields": ["whole file"], "rows": []}], f"Copied from RCSB ({x['source']})."),
+                                "entry": x["entry"], "runs": [], "raw": "deposited", "check": f"shasum -a 256 web/public/structures/{x['pdb']}.cif"})
+            for c in x["ligand_contacts"]:
+                derivations.append({**d(f"lane:contacts:{x['pdb']}:{c['ccd']}", f"{c['label']} contacts in {x['pdb']} (L3)", "computed",
+                                        [{"artifact": pin, "fields": ["_atom_site"], "rows": c["chains"] or [c["ccd"]]}],
+                                        params["ligand_contacts"]["method"] + f"; cutoff {CONTACT_CUTOFF:g} Å"),
+                                    "runs": ["r_map"],
+                                    "check": f"jq '.structures[] | select(.pdb==\"{x['pdb']}\") | .ligand_contacts[] | select(.ccd==\"{c['ccd']}\")' web/public/views/{view_id}.json"})
         if author_lane:
             derivations.append(d("lane:authors_pf", author_lane["label"], "copied",
                                  [{"artifact": "a_archive", "fields": ["Significant log10(PF)"], "rows": []}], author_lane["source"]))
@@ -492,9 +613,10 @@ def build_experiment(cfg: dict, exp: dict, intake: dict, revision: dict):
                                     "pH_read": cond["pH"]["value"], "d2o_saturation": (cond["d2o_percent"]["value"] / 100) if cond["d2o_percent"]["value"] else None},
             "experiment_conditions": cond,
             "states": [{"id": s, "label": exp["states"][s]["label"], "ligand": exp["states"][s].get("ligand"),
-                        "replicates": repro[s]["replicates"], "n_peptides": len(uptake[s]), "pdb": None,
+                        "replicates": repro[s]["replicates"], "n_peptides": len(uptake[s]),
+                        "pdb": next((x["pdb"] for x in structures if x["state"] == s), None),
                         "inferred": exp["states"][s].get("inferred")} for s in state_ids],
-            "chain": chain, "structures": [], "time_bins": bins, "peptides": peptides,
+            "chain": chain, "structures": [{k: v for k, v in x.items() if k != "_struct"} for x in structures], "time_bins": bins, "peptides": peptides,
             "uptake": {s: dict(uptake[s]) for s in state_ids},
             "uptake_columns": ["time_bin", "replicate", "time_s", "uptake_da_uncorrected", "uptake_corrected"],
             "fd": {s: {} for s in state_ids}, "reproducibility": repro, "comparisons": [comparison],
@@ -515,7 +637,7 @@ def build_experiment(cfg: dict, exp: dict, intake: dict, revision: dict):
         index_rows.append((protein, {
             "id": entry_id, "name": exp["name"], "title": exp["title"], "method": "HDX-MS (peptide)",
             "samples": len(state_ids), "constructs": [exp["states"][s]["label"] for s in state_ids],
-            "structures": [], "raw": f"{archive} {acc}", "view": view_id,
+            "structures": [{"pdb": x["pdb"], "entry": x["entry"], "state": x["state"]} for x in structures], "raw": f"{archive} {acc}", "view": view_id,
             "conditions": {"d2o_percent": cond["d2o_percent"]["value"], "pH": cond["pH"]["value"], "pH_kind": cond["pH"].get("kind"),
                            "temperature_C": cond["temperature_C"]["value"], "times_s": cond["times_s"]["value"],
                            "replicates": n, "partners": [p["name"] for k, p in exp["proteins"].items() if k != label]},
@@ -538,7 +660,11 @@ def build_experiment(cfg: dict, exp: dict, intake: dict, revision: dict):
             "d2o_saturation": views[0]["labeling_conditions"]["d2o_saturation"],
             "buffer": exp["conditions"]["buffer"]["value"], "labeling_times_s": exp["conditions"]["times_s"]["value"],
             "source": {"artifact": "a_archive", "rows": [s]}} for s in state_ids]},
-        "artifacts": artifact_records(intake, cfg),
+        "artifacts": artifact_records(intake, cfg) + [
+            {"id": f"a_pdb_{p.lower()}", "name": f"{p}.cif", "level": "L2", "type": "model", "format": "mmcif",
+             "uri": be.lock_uri(f"pdb_{p.lower()}"), "size_bytes": be.LOCK[f"pdb_{p.lower()}"]["bytes"],
+             "sha256": be.LOCK[f"pdb_{p.lower()}"]["sha256"], "license": "CC0-1.0", "stored": True, "role": "reference structure"}
+            for p in all_structs],
         "runs": [
             {"id": "r_id", "software_name": cfg["identification"]["software"]["value"], "software_version": None, "command": None,
              "parameters": {"criteria": cfg["identification"]["criteria"]["value"]}, "inputs": [], "outputs": []},
@@ -547,6 +673,9 @@ def build_experiment(cfg: dict, exp: dict, intake: dict, revision: dict):
             {"id": "r_build", "software_name": "hdx-data-repo pipeline/build_registered.py", "software_version": be.VERSION,
              "command": "python pipeline/build_entries.py", "parameters": views[0]["parameters"]["differential"], "inputs": [],
              "outputs": [{"model": f"{entry_id}_m_001"}]},
+            *([{"id": "r_map", "software_name": "hdx-data-repo pipeline/build_registered.py", "software_version": be.VERSION,
+                "command": "python pipeline/build_entries.py", "parameters": {k: views[0]["parameters"][k] for k in ("mapping", "ligand_contacts")},
+                "inputs": [], "outputs": []}] if all_structs else []),
         ],
         "models": [{
             "id": f"{entry_id}_m_001", "revision_number": 1, "title": f"Differential classes, {exp['states'][a_state]['label']} vs {exp['states'][b_state]['label']}",
@@ -556,7 +685,8 @@ def build_experiment(cfg: dict, exp: dict, intake: dict, revision: dict):
             **({"zenodo": acc.split(".", 1)[1]} if archive == "Zenodo" else {archive.lower(): acc}),
             "data_doi": intake["metadata"].get("dataset_doi"), "doi": cfg["doi"], "pmid": cfg["pmid"]}.items() if v},
         "view": views[0]["id"], "views": [{"view": v["id"], "protein": v["protein"]["name"], "uniprot": v["protein"]["uniprot"]} for v in views],
-        "linked_entries": [],
+        "linked_entries": [{"entry": x["entry"], "method": x["method"], "basis": f"reference structure PDB {p} ({x['source']})"}
+                           for p, x in all_structs.items()],
         "registration": {"link": intake["link"], "archive": archive, "accession": acc, "retrieved": intake["retrieved"],
                          # archive record metadata, for the dataset citation (as deposited; not curated)
                          "title": intake["metadata"].get("title"),
@@ -571,6 +701,8 @@ def build_experiment(cfg: dict, exp: dict, intake: dict, revision: dict):
             "one view per protein (views); residue numbering is UniProt",
             "checklist: reporting items after Masson et al. 2019 with their status",
             "differential classes: protected / deprotected / no significant difference",
+            *(["reference structures (views[].structures): mapping to structural models by sequence alignment, with contacts computed here"]
+              if all_structs else []),
         ],
         "citation": cfg["citation"],
     }

@@ -136,34 +136,36 @@ export default function PeptideExplorer({ view }: { view: PeptideView }) {
   const cif = useText(pdb ? `structures/${pdb}.cif` : null);
   const pepById = useMemo(() => new Map(view.peptides.map((p) => [p.id, p])), [view]);
 
-  const keyOf = useCallback((pos: number) => {
-    const a = frame.auth_of[String(pos)];
-    return a == null ? null : `${chainId}|${a}|`;
-  }, [frame, chainId]);
-
+  // every copy of the mapped protein is colored (copies share the author numbering)
+  const copies = useMemo(() => structure?.copies ?? [chainId], [structure, chainId]);
   const colors = useMemo(() => {
     const t = new Map<string, number>();
     for (let pos = 1; pos <= view.construct.sequence.length; pos++) {
-      const k = keyOf(pos);
-      if (!k) continue;
+      const a = frame.auth_of[String(pos)];
+      if (a == null) continue;
+      let c: number | undefined;
       if (mode === "coverage") {
-        const c = coverage.get(pos);
-        if (c) t.set(k, toInt(rampColor(STABILITY_RAMP, c / maxCov)));
-        continue;
+        const n = coverage.get(pos);
+        if (n) c = toInt(rampColor(STABILITY_RAMP, n / maxCov));
+      } else {
+        const r = residues.get(pos);
+        if (r && mode === "class") c = CLASS_COLOR[r.class];
+        else if (r?.value != null) c = toInt(rampColor(DEUTERATION_RAMP, 0.5 + r.value / (2 * maxVal)));
       }
-      const r = residues.get(pos);
-      if (!r) continue;
-      if (mode === "class") t.set(k, CLASS_COLOR[r.class]);
-      else if (r.value != null) t.set(k, toInt(rampColor(DEUTERATION_RAMP, 0.5 + r.value / (2 * maxVal))));
+      if (c != null) for (const ch of copies) t.set(`${ch}|${a}|`, c);
     }
     return t;
-  }, [view, residues, mode, coverage, maxCov, maxVal, keyOf]);
+  }, [view, residues, mode, coverage, maxCov, maxVal, frame, copies]);
+  // other chains of a complex: light colors of their own, distinct from "no value"
+  const chainColors = useMemo(() => new Map((structure?.chains ?? [])
+    .filter((c) => c.role !== "mapped")
+    .map((c) => [c.id, c.role === "HDX state ligand" ? PARTNER_LIGAND_COLOR : OTHER_CHAIN_COLOR] as [string, number])), [structure]);
 
   const structView = useMemo<StructureView>(() => ({ representation: "cartoon", colorTheme: "hdx-value" }), []);
   useEffect(() => {
-    setResidueColors(colors);
+    setResidueColors(colors, chainColors);
     if (viewer && loaded) viewer.recolor();
-  }, [colors, viewer, loaded]);
+  }, [colors, chainColors, viewer, loaded]);
   const onLoaded = useCallback(() => setLoaded((n) => n + 1), []);
 
   useEffect(() => {
@@ -329,7 +331,7 @@ export default function PeptideExplorer({ view }: { view: PeptideView }) {
           <div className="relative h-[380px] overflow-hidden rounded-lg border border-line bg-white sm:h-[440px] lg:col-span-8">
             <MolstarViewer data={cif} binary={false} view={structView} onReady={setViewer} onLoaded={onLoaded} />
             <div className="pointer-events-none absolute left-2 top-2 rounded bg-white/85 px-2 py-1 font-mono text-[12px] text-ink-secondary">
-              {pdb} · {structure.ligands.filter((l) => !excluded.includes(l)).join(", ") || "no ligand"}
+              {pdb} · {structure.chains ? `${view.protein.name} (chain${copies.length > 1 ? "s" : ""} ${copies.join(", ")})` : structure.ligands.filter((l) => !excluded.includes(l)).join(", ") || "no ligand"}
               {hover.ref && <> · {hover.ref.chain}/{hover.ref.seq}</>}
             </div>
           </div>
@@ -338,6 +340,9 @@ export default function PeptideExplorer({ view }: { view: PeptideView }) {
               <select id="pe-structure" value={pdb ?? ""} onChange={(e) => setPdb(e.target.value)} className="w-full rounded border border-line-strong bg-white px-2 py-1">
                 {view.structures.map((s) => <option key={s.pdb} value={s.pdb}>{s.pdb} · {label(s.state)} · {s.method.toLowerCase()} {s.resolution ? `${s.resolution} Å` : ""}</option>)}
               </select>
+              {structure.chains && <ChainKey structure={structure} protein={view.protein.name} copies={copies}
+                swatch={mode === "class" ? `linear-gradient(to right, ${CLASS_HEX.protected}, ${CLASS_HEX["no significant difference"]}, ${CLASS_HEX.deprotected})`
+                  : rampGradient(mode === "coverage" ? STABILITY_RAMP : DEUTERATION_RAMP)} />}
               {structure.notes.map((n) => <Note key={n}>Note: {n}.</Note>)}
             </Field>
             {colorPanel}
@@ -368,7 +373,7 @@ export default function PeptideExplorer({ view }: { view: PeptideView }) {
           onSelect={onLaneSelect}
           leading={<span className="inline-flex items-center gap-1 text-[12.5px] font-semibold uppercase tracking-wide text-ink-secondary">
             Sequence ({structure ? pdb : view.numbering.label} numbering)
-            <Info>Class, ΔD and coverage at {binLabel}. {structure ? `Ligand lanes mark residues within ${contactCutoff} Å of a ligand in a reference structure (computed here); a contact is not an HDX observation.` : ""}</Info>
+            <Info>Class, ΔD and coverage at {binLabel}. {structure ? `Contact lanes mark residues within ${contactCutoff} Å of a ligand or another chain in the reference structure (computed here). A contact is not an HDX observation.` : ""}</Info>
           </span>}
         />
       </div>
@@ -440,9 +445,38 @@ function classLane(residues: Map<number, { class: DiffClass }>, frame: Frame): L
   };
 }
 
-/** one ligand's contact residues in one reference structure, drawn on the shown frame */
+// light colors for the chains of a complex that are not the mapped protein
+const PARTNER_LIGAND_COLOR = 0xe6cf9c; // the partner that differs between the HDX states (e.g. a nanobody)
+const OTHER_CHAIN_COLOR = 0xeeeeee;
+
+/** which chains of the reference structure are colored, and how the others are drawn */
+function ChainKey({ structure, protein, copies, swatch: mapped }: { structure: PeptideView["structures"][number]; protein: string; copies: string[]; swatch: string }) {
+  const groups = new Map<string, { name: string; role: string; ids: string[] }>();
+  for (const c of structure.chains ?? []) {
+    if (c.role === "mapped") continue;
+    const g = groups.get(c.entity) ?? { name: c.name, role: c.role, ids: [] };
+    g.ids.push(c.id);
+    groups.set(c.entity, g);
+  }
+  const swatch = (bg: string) => <span className="inline-block h-3 w-3 shrink-0 rounded-sm border border-ink-muted/60" style={{ background: bg }} aria-hidden="true" />;
+  const hex = (c: number) => `#${c.toString(16).padStart(6, "0")}`;
+  return (
+    <ul className="mt-1 flex flex-col gap-0.5 text-[12.5px] text-ink-muted">
+      <li className="flex items-center gap-1.5">{swatch(mapped)}{protein} (chain{copies.length > 1 ? "s" : ""} {copies.join(", ")}): colored by the setting below</li>
+      {[...groups.values()].map((g) => (
+        <li key={g.name + g.ids.join()} className="flex items-center gap-1.5">
+          {swatch(hex(g.role === "HDX state ligand" ? PARTNER_LIGAND_COLOR : OTHER_CHAIN_COLOR))}
+          {g.name} (chain{g.ids.length > 1 ? "s" : ""} {g.ids.join(", ")}): {g.role === "HDX state ligand" ? "present in one HDX state" : g.role}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** one ligand's or chain's contact residues in one reference structure, drawn on the shown frame */
 function contactLane(source: PeptideView["structures"][number], c: LigandContact, frame: Frame, shownPdb: string, cutoff: number): LaneModule {
-  const color = c.role === "HDX state ligand" ? "#3f3f46" : "#a1a1aa";
+  const color = c.role === "HDX state ligand" ? "#3f3f46" : c.role === "in both HDX states" ? "#71717a" : "#a1a1aa";
+  const name = c.label ?? c.ccd;
   const byAuth = new Set<number>();
   for (const pos of c.contacts) {
     const a = frame.auth_of[String(pos)];
@@ -455,7 +489,7 @@ function contactLane(source: PeptideView["structures"][number], c: LigandContact
         {ctx.chain.positions.map((p) => {
           if (!p.ref || !byAuth.has(p.ref.seq)) return null;
           return (
-            <button key={p.pos} type="button" title={`${c.ccd} contact (${source.pdb})`} onClick={() => onSelectSpan({ start: p.pos, end: p.pos }, { additive: true })}
+            <button key={p.pos} type="button" title={`${name} contact (${source.pdb})`} onClick={() => onSelectSpan({ start: p.pos, end: p.pos }, { additive: true })}
               className="absolute inset-y-0" style={{ left: `${((p.pos - 1) / n) * 100}%`, width: `${100 / n}%`, background: color }} />
           );
         })}
@@ -463,13 +497,13 @@ function contactLane(source: PeptideView["structures"][number], c: LigandContact
     );
   });
   return {
-    id: `contacts:${source.pdb}:${c.ccd}`, label: `${c.ccd} · ${source.pdb}`,
-    description: `${c.name ?? c.ccd}: residues within ${cutoff} Å in ${source.pdb} (${c.role}; computed here)`,
+    id: `contacts:${source.pdb}:${c.ccd}`, label: `${name} · ${source.pdb}`,
+    description: `${c.name ?? name}: residues within ${cutoff} Å in ${source.pdb} (${c.role}; computed here)`,
     defaultOn: c.role === "HDX state ligand", height: 8,
-    unavailable: () => (byAuth.size ? null : `no ${c.ccd} contact residue maps to ${shownPdb}`), Component: View,
+    unavailable: () => (byAuth.size ? null : `no ${name} contact residue maps to ${shownPdb}`), Component: View,
     readout: (ctx, pos) => {
       const p = ctx.chain.positions[pos - 1];
-      return p?.ref && byAuth.has(p.ref.seq) ? `${c.ccd} contact in ${source.pdb}` : null;
+      return p?.ref && byAuth.has(p.ref.seq) ? `${name} contact in ${source.pdb}` : null;
     },
   };
 }

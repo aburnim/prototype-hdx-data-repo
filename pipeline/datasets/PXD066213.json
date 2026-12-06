@@ -39,6 +39,15 @@
     "TN": {"label": "TTC7B–FAM126A + F3IN", "ligand": "F3IN nanobody", "inferred": "state codes are not defined in the files; N = nanobody is inferred from the paper's design"}
    },
    "reference_state": "T",
+   "structures": [
+    {
+     "pdb": "9OT6",
+     "state": "TN",
+     "source": "Suresh et al. 2025, J Biol Chem (the same study); cryo-EM, EMD-70826",
+     "partners": {"2": "F3IN nanobody"},
+     "note": "PI4KA–TTC7B–FAM126A(1–308) dimer bound to F3IN; entity 2 is F3IN, the nanobody of the N states"
+    }
+   ],
    "conditions": {
     "d2o_percent": {"value": 78.9, "source": "archive"},
     "pH": {"value": 7.0, "kind": "buffer pH (imidazole); pD or pH(read) of the labeling mix not stated", "source": "archive"},
@@ -79,6 +88,15 @@
     "PN": {"label": "PI4KA complex + F3IN", "ligand": "F3IN nanobody", "inferred": "state codes are not defined in the files; N = nanobody is inferred from the paper's design"}
    },
    "reference_state": "P",
+   "structures": [
+    {
+     "pdb": "9OT6",
+     "state": "PN",
+     "source": "Suresh et al. 2025, J Biol Chem (the same study); cryo-EM, EMD-70826",
+     "partners": {"2": "F3IN nanobody"},
+     "note": "PI4KA–TTC7B–FAM126A(1–308) dimer bound to F3IN; entity 2 is F3IN, the nanobody of the N states"
+    }
+   ],
    "conditions": {
     "d2o_percent": {"value": 70.2, "source": "archive"},
     "pH": {"value": 7.0, "kind": "buffer pH (imidazole); pD or pH(read) of the labeling mix not stated", "source": "archive"},

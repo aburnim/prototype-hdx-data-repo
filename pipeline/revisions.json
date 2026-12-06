@@ -19,6 +19,14 @@
         "content_sha256": "dff1231c3a49107c423e3d4ec3e9c73da6a56b37588b5f03a57adeec8b41b3ef",
         "code_commit": "ea0cc78636dd02de4804f6531fe1c7f8770a349b",
         "code_state": "clean"
+      },
+      {
+        "revision_number": 2,
+        "published_at": "2026-12-06",
+        "change_summary": "Linked reference structure PDB 9OT6 (L3 mapping to structural models)",
+        "content_sha256": "e70af4d439a7847d9dfa1b2e03f1697156d1f9492fd915e49008a096c8b7e941",
+        "code_commit": "a32f59efa6d2405992d5be7a2b06439895308958",
+        "code_state": "uncommitted changes"
       }
     ],
     "hdx_93bp9inz": [
@@ -29,6 +37,24 @@
         "content_sha256": "a9639c95b7597cdf8befc3b434c11d81153de5be917732241aac90cbcc7778b0",
         "code_commit": "ea0cc78636dd02de4804f6531fe1c7f8770a349b",
         "code_state": "clean"
+      },
+      {
+        "revision_number": 2,
+        "published_at": "2026-12-06",
+        "change_summary": "Linked reference structure PDB 9OT6 (L3 mapping to structural models)",
+        "content_sha256": "0c4933102c97620f4be8111bf0c95006aa4acb2266fa20f69323fed0ed551d9a",
+        "code_commit": "a32f59efa6d2405992d5be7a2b06439895308958",
+        "code_state": "uncommitted changes"
+      }
+    ],
+    "hdx_zopo1y6x": [
+      {
+        "revision_number": 1,
+        "published_at": "2026-12-06",
+        "change_summary": "Initial import from the published archives",
+        "content_sha256": "2c0e70747b3abb77bb3b1c4995f55851e6ac25e1fc4cff1de93768fc04fe3001",
+        "code_commit": "a32f59efa6d2405992d5be7a2b06439895308958",
+        "code_state": "uncommitted changes"
       }
     ]
   }

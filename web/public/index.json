@@ -27,7 +27,13 @@
             "PI4KA complex",
             "PI4KA complex + F3IN"
           ],
-          "structures": [],
+          "structures": [
+            {
+              "pdb": "9OT6",
+              "entry": "hdx_zopo1y6x",
+              "state": "PN"
+            }
+          ],
           "raw": "PRIDE PXD066213",
           "view": "view_1hc9c13c",
           "conditions": {
@@ -82,7 +88,13 @@
             "TTC7B\u2013FAM126A",
             "TTC7B\u2013FAM126A + F3IN"
           ],
-          "structures": [],
+          "structures": [
+            {
+              "pdb": "9OT6",
+              "entry": "hdx_zopo1y6x",
+              "state": "TN"
+            }
+          ],
           "raw": "PRIDE PXD066213",
           "view": "view_haibhntu",
           "conditions": {
@@ -119,7 +131,13 @@
             "PI4KA complex",
             "PI4KA complex + F3IN"
           ],
-          "structures": [],
+          "structures": [
+            {
+              "pdb": "9OT6",
+              "entry": "hdx_zopo1y6x",
+              "state": "PN"
+            }
+          ],
           "raw": "PRIDE PXD066213",
           "view": "view_07m6eqj7",
           "conditions": {
@@ -228,7 +246,13 @@
             "TTC7B\u2013FAM126A",
             "TTC7B\u2013FAM126A + F3IN"
           ],
-          "structures": [],
+          "structures": [
+            {
+              "pdb": "9OT6",
+              "entry": "hdx_zopo1y6x",
+              "state": "TN"
+            }
+          ],
           "raw": "PRIDE PXD066213",
           "view": "view_xhue2vtx",
           "conditions": {
@@ -265,7 +289,13 @@
             "PI4KA complex",
             "PI4KA complex + F3IN"
           ],
-          "structures": [],
+          "structures": [
+            {
+              "pdb": "9OT6",
+              "entry": "hdx_zopo1y6x",
+              "state": "PN"
+            }
+          ],
           "raw": "PRIDE PXD066213",
           "view": "view_7e8qhn41",
           "conditions": {
