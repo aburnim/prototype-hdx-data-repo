@@ -149,14 +149,13 @@ function ReferenceLinks({ rec, view, tab }: { rec: EntryRecord; view: View; tab:
       </div>
     );
   }
-  const hdx = view.members.find((m) => m.kind === "hdx");
-  const own = view.structures.find((s) => s.entry === rec.id);
-  if (!hdx) return null;
+  // a structure can be the reference for several HDX entries (linked_entries)
+  const linked = rec.linked_entries?.length ? rec.linked_entries : view.members.filter((m) => m.kind === "hdx").map((m) => ({ entry: m.id, basis: m.title }));
+  if (!linked.length) return null;
   return (
     <div className="flex flex-wrap items-center gap-1.5 text-[13px]">
       <span className="text-ink-muted">Reference structure for</span>
-      <a href={`#/entry/${hdx.id}/${tab}`} className={chip}>{hdx.title}</a>
-      {own && <span className="text-ink-muted">({stateLabel(own.state)} state)</span>}
+      {linked.map((l) => <a key={l.entry} href={`#/entry/${l.entry}/${tab}`} className={chip}>{l.basis.replace(/^reference structure for /, "")}</a>)}
     </div>
   );
 }

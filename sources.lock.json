@@ -40,6 +40,16 @@
       "title": "UniProtKB Q92918 (M4K1_HUMAN), mitogen-activated protein kinase kinase kinase kinase 1 (HPK1), human",
       "sha256": "37b3f3a86e0ef785180fba30806430f4d8a82df44567427f6bcfd2da8fcd280c",
       "bytes": 60016
+    },
+    {
+      "id": "pdb_9ot6",
+      "file": "9OT6.cif",
+      "url": "https://files.rcsb.org/download/9OT6.cif",
+      "license": "CC0-1.0",
+      "level": "reference",
+      "title": "PDB 9OT6, cryo-EM structure of the PI4KA complex (PI4KA, TTC7B, FAM126A) bound to the F3IN nanobody",
+      "sha256": "cdc1f0bb349bfe5f28745c1df780aa6710fdea5d27246ea3387cbc4aaf9289ff",
+      "bytes": 4342997
     }
   ],
   "repos": [

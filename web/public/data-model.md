@@ -826,841 +826,841 @@ Every field of the entry and view schemas. Filled: number of current records tha
 
 | Field | Type | Allowed values | Required | Filled | Description |
 | --- | --- | --- | --- | --- | --- |
-| `schema_version` | constant "0.3.0" |  | yes | 3/3 | Version of the record format (MAJOR.MINOR.PATCH). A minor version adds fields; a major version removes or redefines fields. It describes the file layout, not the data, and changes only when the schema changes. |
-| `id` | string |  | yes | 3/3 | Registry identifier of the entry, minted once at registration and stored in pipeline/ids.json. It never changes: new revisions and changes to data or metadata keep it. Only a new experiment receives a new ID. |
-| `kind` | one of | hdx, structure | yes | 3/3 | hdx: an HDX-MS experiment. structure: a reference structure, kept as its own entry, linked from HDX entries and updated independently. An HDX entry does not require a structure; without one, values are drawn on the sequence. |
-| `state` | one of | new, active, deleted | yes | 3/3 | Lifecycle of the entry ID. new: registered, no active revision yet. active: has an active revision, shown on the site. deleted: withdrawn; the ID is kept and never reused. |
-| `revision` | object |  | yes | 3/3 | Version of the entry's content. A new revision is made when any stored value, condition, file or analysis parameter changes; changes to site wording do not make one. The active revision is shown by default; earlier revisions stay listed and viewable, marked superseded. |
-| `revision.revision_number` | integer |  | yes | 3/3 | Sequence number of the revision, starting at 1. |
-| `revision.parent_revision_id` | string or null |  | yes | 0/3 | The revision this one replaces; null for the first. |
-| `revision.state` | one of | pending, in_review, active, rejected, archived | yes | 3/3 | Review status of the revision. pending: drafted. in_review: under review. active: the revision shown on the site (one per entry). rejected: not accepted. archived: superseded by a later active revision; still viewable. |
-| `revision.published_at` | string or null |  |  | 3/3 | Date the revision was published (ISO 8601). |
-| `revision.change_summary` | string or null |  |  | 3/3 |  |
-| `revision.code_commit` | string or null |  |  | 3/3 | Git commit of this repository's code that built the revision (https://github.com/aburnim/prototype-hdx-data-repo). |
-| `revision.code_state` | one of | clean, uncommitted changes, not recorded |  | 3/3 | Whether the build ran on committed code. |
-| `title` | string |  | yes | 3/3 |  |
-| `method` | one of | HDX-MS (peptide level), HDX-MS (intact protein), X-RAY DIFFRACTION, ELECTRON MICROSCOPY, SOLUTION NMR | yes | 3/3 | Experimental technique. HDX entries: HDX-MS (peptide level) or HDX-MS (intact protein). Structure entries: the PDBx/mmCIF _exptl.method value. |
-| `method_source` | one of | archive record, paper, PDB, curator |  | 3/3 | Where the method was read: the archive record (PRIDE, MassIVE, Zenodo), the paper, the PDB entry (_exptl.method), or the curator. |
-| `polymer_entities` | array |  | yes | 3/3 |  |
-| `polymer_entities[]` | object |  |  | 3/3 |  |
-| `polymer_entities[].id` | string |  | yes | 3/3 |  |
-| `polymer_entities[].description` | string |  | yes | 3/3 |  |
-| `polymer_entities[].construct` | string or null |  |  | 3/3 | Curator's description of the measured construct and where each part was read (deposited FASTA, paper). The measured sequence is in sequence. |
-| `polymer_entities[].sequence` | string |  | yes | 3/3 |  |
-| `polymer_entities[].source_organisms` | array |  | yes | 3/3 |  |
-| `polymer_entities[].mutations` | array |  | yes | 1/3 | Substitutions relative to UniProt, written UniProt residue, UniProt position, measured residue (e.g. T165E); positions use UniProt numbering. |
-| `polymer_entities[].mutations[]` | string |  |  | 1/3 |  |
-| `polymer_entities[].uniprot_mappings` | array |  | yes | 3/3 | Construct-to-UniProt correspondence: accession, mapped ranges in both numberings, and substitutions. Computed by aligning the measured sequence to the pinned UniProt sequence (matching blocks longer than 5 residues). |
-| `hdx` | object |  |  | 3/3 | Extension: HDX experimental block, one record per sample (construct, replicate, labeling conditions), modeled on crystallography.crystals[]. |
-| `hdx.samples` | array |  |  | 3/3 |  |
-| `hdx.samples[]` | object |  |  | 3/3 |  |
-| `hdx.samples[].id` | string |  | yes | 3/3 |  |
-| `hdx.samples[].polymer_entity` | string |  | yes | 3/3 |  |
-| `hdx.samples[].measurement` | integer or string or null |  |  | 0/3 | index of the measurement within its construct, or 'mean' |
-| `hdx.samples[].mean_of_rows` | array |  |  | 0/3 | source rows a mean averages, identified by recomputation |
-| `hdx.samples[].mean_of_rows[]` | string |  |  | 0/3 |  |
-| `hdx.samples[].mean_check_max_abs_error` | number |  |  | 0/3 |  |
-| `hdx.samples[].conditions_differ` | boolean |  |  | 0/3 | the averaged measurements differ in pH, temperature or buffer |
-| `hdx.samples[].library` | string |  |  | 0/3 |  |
-| `hdx.samples[].pH` | number or null |  |  | 3/3 |  |
-| `hdx.samples[].pH_labels` | array |  |  | 0/3 |  |
-| `hdx.samples[].pH_labels[]` | string |  |  | 0/3 |  |
-| `hdx.samples[].merged_pH_series` | boolean |  |  | 0/3 |  |
-| `hdx.samples[].temperature_kelvin` | number or null |  |  | 2/3 |  |
-| `hdx.samples[].buffer` | string or null |  |  | 3/3 |  |
-| `hdx.samples[].labeling_times_s` | array |  |  | 3/3 |  |
-| `hdx.samples[].labeling_times_s[]` | number or null |  |  | 3/3 |  |
-| `hdx.samples[].source` | object |  | yes | 3/3 |  |
-| `hdx.peptide_map` | object |  |  | 0/3 | Extension: peptide count and coverage, with the identification run (L1a). |
-| `hdx.peptide_workflow` | object |  |  | 3/3 | Peptide HDX workflow. Every stage has an explicit reporting/performance status, including absent controls or analyses. Raw instrument files remain entry artifacts at L0. Not recorded does not mean not performed. |
-| `hdx.peptide_workflow.identification` | object |  | yes | 3/3 | L1a identification of peptides before deuterated uptake analysis. Recorded means some evidence is available, not that all metadata are known. Search settings are distinct from acceptance thresholds. |
-| `hdx.peptide_workflow.identification.status` | one of | recorded, not recorded, not performed, not applicable | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.reason` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.identification.runs` | array |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.runs[]` | string |  |  | 3/3 |  |
-| `hdx.peptide_workflow.identification.sources` | array |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.sources[]` | object |  |  | 3/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.identification.sources[].artifact` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.sources[].selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.identification.sources[].selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.sources[].selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.sources[].selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.sources[].selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details` | object or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.input_labeling` | one of | undeuterated, labeled, not recorded |  | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.software` | array |  |  | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.software[]` | object |  |  | 3/3 | One actual tool and its role. Version may be null when not recorded. A repository commit must not be assigned to other tools in the same workflow. |
-| `hdx.peptide_workflow.identification.details.software[].name` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.software[].version` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.software[].role` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.strategy` | string or null |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.sequence_database` | object |  |  | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.sequence_database.name` | string or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.sequence_database.version` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.sequence_database.source` | object or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.sequence_database.source.artifact` | string |  |  | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.sequence_database.source.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.identification.details.sequence_database.source.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.sequence_database.source.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.sequence_database.source.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.sequence_database.source.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.search_parameters` | object |  |  | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.acceptance_criteria` | array |  |  | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.acceptance_criteria[]` | object |  |  | 3/3 | Declared acceptance or statistical rule, not a schema-selected scientific threshold. Null means the threshold was not recorded. |
-| `hdx.peptide_workflow.identification.details.acceptance_criteria[].name` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.acceptance_criteria[].operator` | one of | <, <=, =, >=, >, in, custom, not recorded | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.acceptance_criteria[].value` | number or string or array or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.acceptance_criteria[].unit` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.acceptance_criteria[].scope` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.acceptance_criteria[].method` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.acceptance_criteria[].source` | object or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.acceptance_criteria[].source.artifact` | string |  |  | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.acceptance_criteria[].source.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.identification.details.acceptance_criteria[].source.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.acceptance_criteria[].source.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.acceptance_criteria[].source.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.acceptance_criteria[].source.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.acceptance_criteria_status` | one of | recorded, not recorded |  | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.curation` | object |  |  | 3/3 | Curation or envelope review history. A CLEANED filename alone does not establish the reviewer, criteria or individual decisions. |
-| `hdx.peptide_workflow.identification.details.curation.status` | one of | performed, not performed, not recorded | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.curation.method` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.curation.reviewer` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.curation.reviewed_at` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.curation.record` | object or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.curation.record.artifact` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.curation.record.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.identification.details.curation.record.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.curation.record.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.curation.record.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.curation.record.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.peptide_map` | object |  |  | 3/3 | Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition. |
-| `hdx.peptide_workflow.identification.details.peptide_map.source` | object |  |  | 3/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.identification.details.peptide_map.source.artifact` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.peptide_map.source.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.identification.details.peptide_map.source.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.peptide_map.source.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.peptide_map.source.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.peptide_map.source.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.peptide_map.records` | array |  |  | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.peptide_map.records[]` | object |  |  | 3/3 | L1a map row in one-based inclusive construct numbering. Preserve excluded candidates. Evidence can select MS/MS scans, scores and source identification rows. |
-| `hdx.peptide_workflow.identification.details.peptide_map.records[].id` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.peptide_map.records[].polymer_entity` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.peptide_map.records[].start` | integer |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.peptide_map.records[].end` | integer |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.peptide_map.records[].sequence` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.peptide_map.records[].evidence` | array |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.peptide_map.records[].evidence[]` | object |  |  | 0/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.identification.details.peptide_map.records[].evidence[].artifact` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.peptide_map.records[].evidence[].selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.identification.details.peptide_map.records[].evidence[].selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.peptide_map.records[].evidence[].selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.peptide_map.records[].evidence[].selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.peptide_map.records[].evidence[].selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.peptide_map.records[].flags` | array |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.peptide_map.records[].flags[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.identification.details.peptide_map.records[].decision` | one of | accepted, excluded, unresolved, not recorded | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.peptide_map.records[].reason` | string or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.identification.details.notes` | string or null |  |  | 3/3 |  |
-| `hdx.peptide_workflow.envelope_processing` | object |  | yes | 3/3 | L1b upstream extraction and evaluation of deuterated envelopes, before charge merging. Record software for each actual role and decisions for rejected envelopes. |
-| `hdx.peptide_workflow.envelope_processing.status` | one of | recorded, not recorded, not performed, not applicable | yes | 3/3 |  |
-| `hdx.peptide_workflow.envelope_processing.reason` | string or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.envelope_processing.runs` | array |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.runs[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.sources` | array |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.envelope_processing.sources[]` | object |  |  | 3/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.envelope_processing.sources[].artifact` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.envelope_processing.sources[].selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.envelope_processing.sources[].selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.sources[].selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.sources[].selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.sources[].selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details` | object or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.software` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.software[]` | object |  |  | 0/3 | One actual tool and its role. Version may be null when not recorded. A repository commit must not be assigned to other tools in the same workflow. |
-| `hdx.peptide_workflow.envelope_processing.details.software[].name` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.software[].version` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.software[].role` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.extraction_method` | string or null |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.uptake_method` | string or null |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.parameters` | object |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.quality_criteria` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[]` | object |  |  | 0/3 | Declared acceptance or statistical rule, not a schema-selected scientific threshold. Null means the threshold was not recorded. |
-| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].name` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].operator` | one of | <, <=, =, >=, >, in, custom, not recorded | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].value` | number or string or array or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].unit` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].scope` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].method` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].source` | object or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].source.artifact` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].source.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].source.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].source.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].source.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].source.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.quality_criteria_status` | one of | recorded, not recorded |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.manual_validation` | object |  |  | 0/3 | Curation or envelope review history. A CLEANED filename alone does not establish the reviewer, criteria or individual decisions. |
-| `hdx.peptide_workflow.envelope_processing.details.manual_validation.status` | one of | performed, not performed, not recorded | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.manual_validation.method` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.manual_validation.reviewer` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.manual_validation.reviewed_at` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.manual_validation.record` | object or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.manual_validation.record.artifact` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.manual_validation.record.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.envelope_processing.details.manual_validation.record.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.manual_validation.record.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.manual_validation.record.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.manual_validation.record.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes` | object |  |  | 0/3 | Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition. |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.source` | object |  |  | 0/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.source.artifact` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.source.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.source.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.source.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.source.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.source.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[]` | object |  |  | 0/3 | L1b per-charge envelope evidence. Null time with explicit control_type replaces infinite time. Preserve rejected envelopes and their evidence. |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].id` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].peptide` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].sample` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].state` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].replicate` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].time_s` | number or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].control_type` | one of | labeling, undeuterated, fully deuterated, internal reporter, other | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].charge` | integer |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].retention_time_s` | number or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].spectrum` | object |  | yes | 0/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].spectrum.artifact` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].spectrum.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].spectrum.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].spectrum.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].spectrum.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].spectrum.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].uptake_da` | number or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].scores` | array |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].scores[]` | object |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].scores[].name` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].scores[].value` | number or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].scores[].unit` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].flags` | array |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].flags[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].decision` | one of | accepted, excluded, unresolved, not recorded | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].reason` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.envelope_processing.details.notes` | string or null |  |  | 0/3 |  |
-| `hdx.peptide_workflow.uptake` | object |  | yes | 3/3 | L1b uptake by state, time, replicate and peptide after charge merging; retain per-charge evidence upstream. |
-| `hdx.peptide_workflow.uptake.status` | one of | recorded, not recorded, not performed, not applicable | yes | 3/3 |  |
-| `hdx.peptide_workflow.uptake.reason` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.uptake.runs` | array |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.uptake.runs[]` | string |  |  | 3/3 |  |
-| `hdx.peptide_workflow.uptake.sources` | array |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.uptake.sources[]` | object |  |  | 3/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.uptake.sources[].artifact` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.uptake.sources[].selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.uptake.sources[].selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.uptake.sources[].selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.uptake.sources[].selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.uptake.sources[].selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.uptake.details` | object or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.uptake.details.identification_runs` | array |  |  | 3/3 |  |
-| `hdx.peptide_workflow.uptake.details.identification_runs[]` | string |  |  | 3/3 |  |
-| `hdx.peptide_workflow.uptake.details.envelope_processing_runs` | array |  |  | 3/3 |  |
-| `hdx.peptide_workflow.uptake.details.envelope_processing_runs[]` | string |  |  | 3/3 |  |
-| `hdx.peptide_workflow.uptake.details.charge_merge_method` | string or null |  |  | 3/3 |  |
-| `hdx.peptide_workflow.uptake.details.time_grouping_method` | string or null |  |  | 3/3 |  |
-| `hdx.peptide_workflow.uptake.details.parameters` | object |  |  | 0/3 |  |
-| `hdx.peptide_workflow.uptake.details.measurements` | object |  |  | 3/3 | Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition. |
-| `hdx.peptide_workflow.uptake.details.measurements.source` | object |  |  | 3/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.uptake.details.measurements.source.artifact` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.uptake.details.measurements.source.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.uptake.details.measurements.source.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.uptake.details.measurements.source.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.uptake.details.measurements.source.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.uptake.details.measurements.source.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.uptake.details.measurements.records` | array |  |  | 3/3 |  |
-| `hdx.peptide_workflow.uptake.details.measurements.records[]` | object |  |  | 3/3 | L1b charges-merged observation. State, actual time, replicate and peptide remain explicit. Null uptake is missing, never replaced by zero. |
-| `hdx.peptide_workflow.uptake.details.measurements.records[].id` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.uptake.details.measurements.records[].peptide` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.uptake.details.measurements.records[].sample` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.uptake.details.measurements.records[].state` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.uptake.details.measurements.records[].replicate` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.uptake.details.measurements.records[].time_s` | number |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.uptake.details.measurements.records[].time_bin` | string or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.uptake.details.measurements.records[].charges` | array |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.uptake.details.measurements.records[].charges[]` | integer |  |  | 0/3 |  |
-| `hdx.peptide_workflow.uptake.details.measurements.records[].envelope_ids` | array |  | yes | 3/3 | Envelope rows merged into this value; empty when per-charge envelope rows are not normalized (envelope processing not recorded). |
-| `hdx.peptide_workflow.uptake.details.measurements.records[].envelope_ids[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.uptake.details.measurements.records[].uptake_da` | number or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.uptake.details.measurements.records[].value_status` | one of | reported, no value reported, excluded | yes | 3/3 |  |
-| `hdx.peptide_workflow.uptake.details.measurements.records[].reason` | string or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.controls` | object |  | yes | 3/3 | L1c optional maximally labeled controls, alternative maximum-uptake estimates or internal reporter metadata. If absent, explicitly report not performed or not recorded. |
-| `hdx.peptide_workflow.controls.status` | one of | recorded, not recorded, not performed, not applicable | yes | 3/3 |  |
-| `hdx.peptide_workflow.controls.reason` | string or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.controls.runs` | array |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.controls.runs[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.sources` | array |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.controls.sources[]` | object |  |  | 0/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.controls.sources[].artifact` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.controls.sources[].selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.controls.sources[].selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.sources[].selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.sources[].selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.sources[].selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.details` | object or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.method` | one of | fully deuterated, estimated maximum, internal reporters, combined, other |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.preparation` | string or null |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.d2o_fraction` | number or null |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.saturation_evidence` | string or null |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.baseline_method` | string or null |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.pooling_method` | string or null |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.alternative_estimation_method` | string or null |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements` | object |  |  | 0/3 | Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition. |
-| `hdx.peptide_workflow.controls.details.measurements.source` | object |  |  | 0/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.controls.details.measurements.source.artifact` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.source.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.controls.details.measurements.source.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.source.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.source.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.source.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.records` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.records[]` | object |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.records[].id` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.records[].peptide` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.records[].sample` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.records[].state` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.records[].replicates` | array |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.records[].replicates[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.records[].kind` | one of | fully deuterated, estimated maximum, internal reporter, other | yes | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.records[].uptake_da` | number or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.records[].uncertainty_da` | number or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.records[].evidence` | array |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.records[].evidence[]` | object |  |  | 0/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.controls.details.measurements.records[].evidence[].artifact` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.records[].evidence[].selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.controls.details.measurements.records[].evidence[].selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.records[].evidence[].selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.records[].evidence[].selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.records[].evidence[].selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.records[].flags` | array |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.measurements.records[].flags[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.controls.details.limitations` | string or null |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration` | object |  | yes | 3/3 | L1d calibration branches. Each correction has a separate run and parameters. Corrections never overwrite inputs. |
-| `hdx.peptide_workflow.calibration.status` | one of | recorded, not recorded, not performed, not applicable | yes | 3/3 |  |
-| `hdx.peptide_workflow.calibration.reason` | string or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.calibration.runs` | array |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.runs[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.sources` | array |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.sources[]` | object |  |  | 0/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.calibration.sources[].artifact` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.sources[].selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.calibration.sources[].selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.sources[].selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.sources[].selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.sources[].selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details` | object or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[]` | object |  |  | 0/3 | L1d separate correction execution. Distinct input/output selectors are required even within one file. Original uncorrected measurements remain addressable. Reanalysis uses retained inputs; an algebraic inverse is not promised. |
-| `hdx.peptide_workflow.calibration.details.corrections[].id` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].run` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].method` | one of | FD normalization, internal exchange reporter, other | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].formula` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].parameters` | object |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].input_measurements` | object |  | yes | 0/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.calibration.details.corrections[].input_measurements.artifact` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].input_measurements.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.calibration.details.corrections[].input_measurements.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].input_measurements.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].input_measurements.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].input_measurements.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].uncorrected_measurements` | object |  | yes | 0/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.calibration.details.corrections[].uncorrected_measurements.artifact` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].uncorrected_measurements.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.calibration.details.corrections[].uncorrected_measurements.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].uncorrected_measurements.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].uncorrected_measurements.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].uncorrected_measurements.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].controls` | array |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].controls[]` | object |  |  | 0/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.calibration.details.corrections[].controls[].artifact` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].controls[].selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.calibration.details.corrections[].controls[].selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].controls[].selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].controls[].selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].controls[].selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].output_measurements` | object |  | yes | 0/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.calibration.details.corrections[].output_measurements.artifact` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].output_measurements.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.calibration.details.corrections[].output_measurements.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].output_measurements.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].output_measurements.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].output_measurements.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].preserves_inputs` | constant true |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].missing_control_policy` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].zero_time_policy` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].uncertainty_method` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].limitations` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements` | object |  | yes | 0/3 | Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition. |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements.source` | object |  |  | 0/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements.source.artifact` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements.source.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements.source.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements.source.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements.source.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements.source.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[]` | object |  |  | 0/3 | A separate L1d observation with explicit L1b parent. Unit and calibration scale must be stated. |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].id` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].input_observation` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].peptide` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].sample` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].state` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].replicate` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].time_s` | number |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].value` | number or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].unit` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].correction_run` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].control_ids` | array |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].control_ids[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].reason` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.reproducibility` | object |  | yes | 3/3 | L1 technical reproducibility of measurements, separate from L2 validity and differential inference. |
-| `hdx.peptide_workflow.reproducibility.status` | one of | recorded, not recorded, not performed, not applicable | yes | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.reason` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.reproducibility.runs` | array |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.runs[]` | string |  |  | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.sources` | array |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.sources[]` | object |  |  | 3/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.reproducibility.sources[].artifact` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.sources[].selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.reproducibility.sources[].selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.reproducibility.sources[].selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.reproducibility.sources[].selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.reproducibility.sources[].selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.reproducibility.details` | object or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.level` | constant "L1" |  |  | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.replicate_type` | one of | technical, biological, mixed, not recorded |  | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.experimental_unit` | string or null |  |  | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.grouping` | string or null |  |  | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.method` | string or null |  |  | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.input_measurements` | object |  |  | 3/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.reproducibility.details.input_measurements.artifact` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.input_measurements.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.reproducibility.details.input_measurements.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.input_measurements.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.input_measurements.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.input_measurements.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.summary` | object |  |  | 3/3 | Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition. |
-| `hdx.peptide_workflow.reproducibility.details.summary.source` | object |  |  | 3/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.reproducibility.details.summary.source.artifact` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.summary.source.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.reproducibility.details.summary.source.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.summary.source.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.summary.source.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.summary.source.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.summary.records` | array |  |  | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.summary.records[]` | object |  |  | 3/3 | L1 technical reproducibility cell. Replicate counts must describe independent experimental units, not charge states. |
-| `hdx.peptide_workflow.reproducibility.details.summary.records[].peptide` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.summary.records[].sample` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.summary.records[].state` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.summary.records[].time_s` | number |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.summary.records[].replicate_ids` | array |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.summary.records[].replicate_ids[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.summary.records[].n` | integer |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.summary.records[].mean` | number or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.summary.records[].sd` | number or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.summary.records[].unit` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.summary.records[].input_observations` | array |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.reproducibility.details.summary.records[].input_observations[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity` | object |  | yes | 3/3 | L2 valid/excluded/not-tested decisions about L1 measurements. Significance is not a validity filter. |
-| `hdx.peptide_workflow.validity.status` | one of | recorded, not recorded, not performed, not applicable | yes | 3/3 |  |
-| `hdx.peptide_workflow.validity.reason` | string or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.validity.runs` | array |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.validity.runs[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.sources` | array |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.validity.sources[]` | object |  |  | 0/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.validity.sources[].artifact` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.validity.sources[].selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.validity.sources[].selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.sources[].selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.sources[].selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.sources[].selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.details` | object or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.criteria` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.criteria[]` | object |  |  | 0/3 | Declared acceptance or statistical rule, not a schema-selected scientific threshold. Null means the threshold was not recorded. |
-| `hdx.peptide_workflow.validity.details.criteria[].name` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.criteria[].operator` | one of | <, <=, =, >=, >, in, custom, not recorded | yes | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.criteria[].value` | number or string or array or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.criteria[].unit` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.criteria[].scope` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.criteria[].method` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.criteria[].source` | object or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.criteria[].source.artifact` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.criteria[].source.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.validity.details.criteria[].source.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.criteria[].source.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.criteria[].source.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.criteria[].source.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.criteria_status` | one of | recorded, not recorded |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.input_measurements` | object |  |  | 0/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.validity.details.input_measurements.artifact` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.input_measurements.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.validity.details.input_measurements.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.input_measurements.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.input_measurements.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.input_measurements.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.decisions` | object |  |  | 0/3 | Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition. |
-| `hdx.peptide_workflow.validity.details.decisions.source` | object |  |  | 0/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.validity.details.decisions.source.artifact` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.decisions.source.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.validity.details.decisions.source.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.decisions.source.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.decisions.source.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.decisions.source.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.decisions.records` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.decisions.records[]` | object |  |  | 0/3 | L2 validity decision about an L1 observation. An accepted observation may still have no significant differential result. |
-| `hdx.peptide_workflow.validity.details.decisions.records[].observation` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.decisions.records[].decision` | one of | accepted, excluded, not tested | yes | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.decisions.records[].criteria` | array |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.decisions.records[].criteria[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.decisions.records[].reason` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.decisions.records[].flags` | array |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.decisions.records[].flags[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.validity.details.notes` | string or null |  |  | 0/3 |  |
-| `hdx.peptide_workflow.differential` | object |  | yes | 3/3 | L2 differential testing and peptide classification from stated input validity decisions and uptake version. Does not claim mechanical rigidity or validated error control. |
-| `hdx.peptide_workflow.differential.status` | one of | recorded, not recorded, not performed, not applicable | yes | 3/3 |  |
-| `hdx.peptide_workflow.differential.reason` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.differential.runs` | array |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.differential.runs[]` | string |  |  | 3/3 |  |
-| `hdx.peptide_workflow.differential.sources` | array |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.differential.sources[]` | object |  |  | 3/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.differential.sources[].artifact` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.differential.sources[].selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.differential.sources[].selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.differential.sources[].selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.differential.sources[].selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.differential.sources[].selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.differential.details` | object or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.analysis_status` | one of | exploratory, source reported |  | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.test` | string or null |  |  | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.alpha` | number or null |  |  | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.effect_threshold` | string or null |  |  | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.replicate_selection` | string or null |  |  | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.pairing` | one of | paired, unpaired, not recorded |  | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.multiple_testing` | string or null |  |  | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.sign_convention` | string |  |  | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.classification_rule` | string |  |  | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.validity_runs` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.differential.details.validity_runs[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.differential.details.input_measurements` | object |  |  | 3/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.differential.details.input_measurements.artifact` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.input_measurements.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.differential.details.input_measurements.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.differential.details.input_measurements.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.differential.details.input_measurements.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.differential.details.input_measurements.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.differential.details.results` | object |  |  | 3/3 | Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition. |
-| `hdx.peptide_workflow.differential.details.results.source` | object |  |  | 3/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.differential.details.results.source.artifact` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.results.source.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.differential.details.results.source.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.differential.details.results.source.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.differential.details.results.source.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.differential.details.results.source.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.differential.details.results.records` | array |  |  | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.results.records[]` | object |  |  | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.results.records[].peptide` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.results.records[].state_a` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.results.records[].state_b` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.results.records[].time_s` | number or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.results.records[].time_bin` | string or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.results.records[].delta` | number or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.results.records[].unit` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.results.records[].n_a` | integer or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.results.records[].n_b` | integer or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.results.records[].p_value` | number or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.results.records[].significant` | boolean or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.results.records[].class` | one of | protected, deprotected, mixed, no significant difference, not tested | yes | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.results.records[].input_observations` | array |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.results.records[].input_observations[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.differential.details.results.records[].reason` | string or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.differential.details.limitations` | string or null |  |  | 3/3 |  |
-| `hdx.peptide_workflow.projection` | object |  | yes | 3/3 | L2 residue projection from overlapping peptides in construct coordinates, independent of any structure. Resolution remains limited by peptides and the projection model. |
-| `hdx.peptide_workflow.projection.status` | one of | recorded, not recorded, not performed, not applicable | yes | 3/3 |  |
-| `hdx.peptide_workflow.projection.reason` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.projection.runs` | array |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.projection.runs[]` | string |  |  | 3/3 |  |
-| `hdx.peptide_workflow.projection.sources` | array |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.projection.sources[]` | object |  |  | 3/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.projection.sources[].artifact` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.projection.sources[].selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.projection.sources[].selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.projection.sources[].selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.projection.sources[].selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.projection.sources[].selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.projection.details` | object or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.projection.details.analysis_status` | one of | exploratory, source reported |  | 3/3 |  |
-| `hdx.peptide_workflow.projection.details.method` | string |  |  | 3/3 |  |
-| `hdx.peptide_workflow.projection.details.exchangeable_span` | string |  |  | 3/3 |  |
-| `hdx.peptide_workflow.projection.details.overlap_rule` | string |  |  | 3/3 |  |
-| `hdx.peptide_workflow.projection.details.weighting` | string or null |  |  | 3/3 |  |
-| `hdx.peptide_workflow.projection.details.time_aggregation` | string or null |  |  | 3/3 |  |
-| `hdx.peptide_workflow.projection.details.differential_runs` | array |  |  | 3/3 |  |
-| `hdx.peptide_workflow.projection.details.differential_runs[]` | string |  |  | 3/3 |  |
-| `hdx.peptide_workflow.projection.details.results` | object |  |  | 3/3 | Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition. |
-| `hdx.peptide_workflow.projection.details.results.source` | object |  |  | 3/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.projection.details.results.source.artifact` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.projection.details.results.source.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.projection.details.results.source.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.projection.details.results.source.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.projection.details.results.source.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.projection.details.results.source.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.projection.details.results.records` | array |  |  | 3/3 |  |
-| `hdx.peptide_workflow.projection.details.results.records[]` | object |  |  | 3/3 | L2 projection from overlapping peptides. A numeric summary need not represent a single time or individual-amide measurement. |
-| `hdx.peptide_workflow.projection.details.results.records[].polymer_entity` | string |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.projection.details.results.records[].construct_position` | integer |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.projection.details.results.records[].class` | one of | protected, deprotected, mixed, no significant difference, not tested | yes | 3/3 |  |
-| `hdx.peptide_workflow.projection.details.results.records[].value` | number or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.projection.details.results.records[].unit` | string or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.projection.details.results.records[].peptides` | array |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.projection.details.results.records[].peptides[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.projection.details.results.records[].time_scope` | string or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.projection.details.limitations` | string or null |  |  | 3/3 |  |
-| `hdx.peptide_workflow.structural_mapping` | object |  | yes | 3/3 | L3 mapping to structural models, not agreement or validation. Residue projection is L2 and does not require a coordinate model. |
-| `hdx.peptide_workflow.structural_mapping.status` | one of | recorded, not recorded, not performed, not applicable | yes | 3/3 |  |
-| `hdx.peptide_workflow.structural_mapping.reason` | string or null |  | yes | 3/3 |  |
-| `hdx.peptide_workflow.structural_mapping.runs` | array |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.runs[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.sources` | array |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.sources[]` | object |  |  | 0/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.structural_mapping.sources[].artifact` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.sources[].selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.structural_mapping.sources[].selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.sources[].selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.sources[].selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.sources[].selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details` | object or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.level` | constant "L3" |  |  | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.purpose` | constant "mapping to structural models" |  |  | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.method` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.projection_runs` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.projection_runs[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.mappings` | object |  |  | 0/3 | Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition. |
-| `hdx.peptide_workflow.structural_mapping.details.mappings.source` | object |  |  | 0/3 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
-| `hdx.peptide_workflow.structural_mapping.details.mappings.source.artifact` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.mappings.source.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `hdx.peptide_workflow.structural_mapping.details.mappings.source.selector.fields` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.mappings.source.selector.fields[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.mappings.source.selector.rows` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.mappings.source.selector.rows[]` | string |  |  | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.mappings.records` | array |  |  | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.mappings.records[]` | object |  |  | 0/3 | L3 mapping to a structural model. Mapping establishes neither identity of experimental conditions nor structural validation. |
-| `hdx.peptide_workflow.structural_mapping.details.mappings.records[].polymer_entity` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.mappings.records[].construct_position` | integer |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.mappings.records[].reference_entry` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.mappings.records[].reference_model` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.mappings.records[].label_asym_id` | string |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.mappings.records[].label_seq_id` | integer or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.mappings.records[].auth_asym_id` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.mappings.records[].auth_seq_id` | integer or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.mappings.records[].insertion_code` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.mappings.records[].status` | one of | matched, mismatch, unmapped | yes | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.mappings.records[].reason` | string or null |  | yes | 0/3 |  |
-| `hdx.peptide_workflow.structural_mapping.details.limitations` | string or null |  |  | 0/3 |  |
-| `artifacts` | array |  | yes | 3/3 |  |
-| `artifacts[]` | object |  |  | 3/3 |  |
-| `artifacts[].id` | string |  | yes | 3/3 |  |
-| `artifacts[].name` | string |  | yes | 3/3 |  |
-| `artifacts[].level` | one of | L0, L1, L2, L3 | yes | 3/3 |  |
-| `artifacts[].type` | one of | model, structure_factors, fasta, other | yes | 3/3 |  |
-| `artifacts[].format` | string |  |  | 3/3 |  |
-| `artifacts[].uri` | string |  | yes | 3/3 |  |
-| `artifacts[].size_bytes` | integer |  |  | 3/3 |  |
-| `artifacts[].sha256` | string or null |  | yes | 3/3 |  |
-| `artifacts[].license` | string |  |  | 3/3 | License of the file, as an SPDX identifier: the archive's license for deposited files, CC0-1.0 for files written by this registry. |
-| `artifacts[].stored` | boolean |  |  | 3/3 |  |
-| `artifacts[].processing_roles` | array |  |  | 0/3 | Optional roles for multi-level files; broad artifact.level remains L0-L3. Selectors separate the content used by runs. |
-| `artifacts[].processing_roles[]` | one of | L0, L1a, L1b, L1c, L1d, L1 technical reproducibility, L2, L3 |  | 0/3 |  |
-| `runs` | array |  | yes | 3/3 |  |
-| `runs[]` | object |  |  | 3/3 |  |
-| `runs[].id` | string |  | yes | 3/3 |  |
-| `runs[].software_name` | string |  | yes | 3/3 |  |
-| `runs[].software_version` | string or null |  | yes | 3/3 |  |
-| `runs[].command` | string or null |  |  | 3/3 |  |
-| `runs[].parameters` | object or null |  |  | 3/3 | Generic legacy parameters. Structured peptide workflow details additionally document method-specific metadata and missing information. |
-| `runs[].inputs` | array |  | yes | 3/3 |  |
-| `runs[].inputs[]` | object |  |  | 3/3 |  |
-| `runs[].inputs[].artifact` | string |  |  | 3/3 |  |
-| `runs[].inputs[].selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `runs[].inputs[].selector.fields` | array |  |  | 0/3 |  |
-| `runs[].inputs[].selector.fields[]` | string |  |  | 0/3 |  |
-| `runs[].inputs[].selector.rows` | array |  |  | 0/3 |  |
-| `runs[].inputs[].selector.rows[]` | string |  |  | 0/3 |  |
-| `runs[].outputs` | array |  | yes | 3/3 |  |
-| `runs[].outputs[]` | object |  |  | 3/3 |  |
-| `runs[].outputs[].artifact` | string |  |  | 3/3 |  |
-| `runs[].outputs[].model` | string |  |  | 3/3 |  |
-| `runs[].outputs[].selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `runs[].outputs[].selector.fields` | array |  |  | 0/3 |  |
-| `runs[].outputs[].selector.fields[]` | string |  |  | 0/3 |  |
-| `runs[].outputs[].selector.rows` | array |  |  | 0/3 |  |
-| `runs[].outputs[].selector.rows[]` | string |  |  | 0/3 |  |
-| `runs[].stage` | one of | identification, envelope_processing, uptake, controls, calibration, reproducibility, validity, differential, projection, structural_mapping |  | 0/3 |  |
-| `undeclared_inputs` | array |  |  | 0/3 | Extension: sources a model depends on that cannot be registered as artifacts because no URI is known. |
-| `undeclared_inputs[]` | string |  |  | 0/3 |  |
-| `models` | array |  | yes | 3/3 |  |
-| `models[]` | object |  |  | 3/3 |  |
-| `models[].id` | string |  | yes | 3/3 |  |
-| `models[].revision_number` | integer |  | yes | 3/3 |  |
-| `models[].title` | string |  | yes | 3/3 |  |
-| `models[].model_type` | one of | Single Conformer, Multiconformer, Ensemble, Deposited, HDX ΔG set, HDX differential set | yes | 3/3 | 'HDX ΔG set' and 'HDX differential set' are extensions: L2 interpretations without coordinates. |
-| `models[].purpose` | one of | Model Building, Refinement, Reference | yes | 3/3 |  |
-| `models[].model_source` | one of | pdb, ext | yes | 3/3 |  |
-| `models[].authors` | array |  |  | 3/3 |  |
-| `models[].authors[]` | string |  |  | 3/3 |  |
-| `models[].run` | string |  |  | 3/3 |  |
-| `models[].primary_artifact` | string |  |  | 0/3 |  |
-| `models[].source` | object |  |  | 3/3 |  |
-| `models[].source.artifact` | string |  |  | 3/3 |  |
-| `models[].source.selector` | object |  |  | 0/3 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
-| `models[].source.selector.fields` | array |  |  | 0/3 |  |
-| `models[].source.selector.fields[]` | string |  |  | 0/3 |  |
-| `models[].source.selector.rows` | array |  |  | 0/3 |  |
-| `models[].source.selector.rows[]` | string |  |  | 0/3 |  |
-| `models[].residue_frame` | object |  |  | 0/3 | Extension: the reference model whose label_* numbering the residue data use. |
-| `models[].residue_data` | array or null |  |  | 0/3 |  |
-| `models[].residue_data[]` | object |  |  | 0/3 |  |
-| `models[].residue_data[].sample` | string |  |  | 0/3 |  |
-| `models[].residue_data[].label_asym_id` | string |  | yes | 0/3 |  |
-| `models[].residue_data[].label_seq_id` | integer |  | yes | 0/3 |  |
-| `models[].residue_data[].label_comp_id` | string |  | yes | 0/3 |  |
-| `models[].residue_data[].auth_asym_id` | string |  |  | 0/3 |  |
-| `models[].residue_data[].auth_seq_id` | integer |  |  | 0/3 |  |
-| `models[].residue_data[].pdbx_pdb_ins_code` | string or null |  |  | 0/3 |  |
-| `models[].residue_data[].dg` | number or null |  |  | 0/3 |  |
-| `models[].residue_data[].kobs` | number or null |  |  | 0/3 |  |
-| `models[].residue_data[].kint` | number or null |  |  | 0/3 |  |
-| `models[].residue_data[].logpf` | number or null |  |  | 0/3 |  |
-| `models[].residue_data[].too_slow` | boolean or null |  |  | 0/3 |  |
-| `models[].site_data` | object |  |  | 0/3 | Extension: values for sites not assigned to residues. |
-| `models[].ensemble_members` | integer |  |  | 0/3 |  |
-| `models[].atom_count` | integer |  |  | 0/3 |  |
-| `models[].modeled_residues` | integer |  |  | 0/3 |  |
-| `models[].unique_protein_chains` | integer |  |  | 0/3 |  |
-| `models[].metrics` | array |  | yes | 0/3 |  |
-| `models[].metrics[]` | object |  |  | 0/3 |  |
-| `models[].metrics[].key` | string |  | yes | 0/3 |  |
-| `models[].metrics[].value` | number |  | yes | 0/3 |  |
-| `models[].metrics[].unit` | string or null |  |  | 0/3 |  |
-| `models[].metrics[].software_name` | string |  | yes | 0/3 |  |
-| `models[].metrics[].software_version` | string or null |  |  | 0/3 |  |
-| `models[].metrics[].source_field` | string |  |  | 0/3 |  |
-| `external_refs` | object |  |  | 3/3 | Identifiers outside the registry. |
-| `external_refs.pride` | string |  |  | 2/3 | PRIDE project accession of the deposited data. |
-| `external_refs.massive` | string |  |  | 1/3 | MassIVE dataset accession of the deposited data. |
-| `external_refs.zenodo` | string |  |  | 0/3 | Zenodo record ID of the deposited data. |
-| `external_refs.data_doi` | string |  |  | 0/3 | DOI minted for the dataset itself, when the archive provides one. |
-| `external_refs.doi` | string |  |  | 3/3 | DOI of the associated publication. |
-| `external_refs.pmid` | string |  |  | 3/3 | PubMed ID of the associated publication. |
-| `external_refs.pdb` | string |  |  | 0/3 | PDB ID (structure entries). |
-| `view` | string |  | yes | 3/3 |  |
-| `linked_entries` | array |  |  | 0/3 |  |
-| `linked_entries[]` | object |  |  | 0/3 |  |
-| `linked_entries[].entry` | string |  | yes | 0/3 |  |
-| `linked_entries[].method` | string |  |  | 0/3 |  |
-| `linked_entries[].basis` | string |  | yes | 0/3 |  |
-| `extensions` | array |  | yes | 3/3 | Fields or values not defined in Dynamic PDB v0.2.0. |
-| `extensions[]` | string |  |  | 3/3 |  |
-| `citation` | string |  |  | 3/3 | Citation text of the associated publication. Its DOI and PubMed ID are in external_refs.doi and external_refs.pmid. |
-| `ligands` | array |  |  | 0/3 | CCD codes of small molecules in a reference structure entry (kind structure), water excluded. They need not occur in the HDX samples; a structure ligand absent from the HDX sample is flagged on the site. Ligands in HDX samples are in hdx.samples[].ligand. |
-| `ligands[]` | string |  |  | 0/3 |  |
-| `registration` | object |  |  | 3/3 | How the entry was registered: the archive link, when it was read, and the archive record's title, submitters and publication date as deposited. |
-| `registration.link` | string |  | yes | 3/3 |  |
-| `registration.archive` | one of | PRIDE, MassIVE, Zenodo | yes | 3/3 |  |
-| `registration.accession` | string |  | yes | 3/3 |  |
-| `registration.retrieved` | string |  | yes | 3/3 |  |
-| `registration.title` | string or null |  |  | 3/3 |  |
-| `registration.submitters` | array |  |  | 3/3 |  |
-| `registration.submitters[]` | string |  |  | 3/3 |  |
-| `registration.publication_date` | string or null |  |  | 2/3 |  |
-| `registration.dataset_file` | string |  |  | 3/3 |  |
-| `registration.template_file` | string |  |  | 3/3 |  |
-| `registration.sequence_checks` | array |  |  | 3/3 |  |
-| `registration.sequence_checks[]` | string |  |  | 3/3 |  |
-| `experiment_conditions` | object |  |  | 3/3 | Labeling, quench, digestion, chromatography and instrument conditions, each with its source. The core conditions are required at registration: each holds a value, or null with a reason and an author query. |
-| `experiment_conditions.times_s` | object |  | yes | 3/3 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
-| `experiment_conditions.times_s.value` | string or number or array or null |  | yes | 3/3 |  |
-| `experiment_conditions.times_s.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/3 |  |
-| `experiment_conditions.times_s.kind` | string |  |  | 0/3 | Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH. |
-| `experiment_conditions.times_s.note` | string |  |  | 1/3 |  |
-| `experiment_conditions.times_s.conflict` | string |  |  | 0/3 | The other source's value when the archive record and the paper disagree; both are shown. |
-| `experiment_conditions.times_s.inferred` | string |  |  | 0/3 | Why the curator inferred the value; awaits confirmation by the authors. |
-| `experiment_conditions.times_s.reason` | string |  |  | 0/3 | Why the value is null. |
-| `experiment_conditions.times_s.author_query` | string |  |  | 0/3 | The question put to the authors for a null value. |
-| `experiment_conditions.temperature_C` | object |  | yes | 3/3 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
-| `experiment_conditions.temperature_C.value` | string or number or array or null |  | yes | 2/3 |  |
-| `experiment_conditions.temperature_C.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/3 |  |
-| `experiment_conditions.temperature_C.kind` | string |  |  | 0/3 | Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH. |
-| `experiment_conditions.temperature_C.note` | string |  |  | 0/3 |  |
-| `experiment_conditions.temperature_C.conflict` | string |  |  | 0/3 | The other source's value when the archive record and the paper disagree; both are shown. |
-| `experiment_conditions.temperature_C.inferred` | string |  |  | 0/3 | Why the curator inferred the value; awaits confirmation by the authors. |
-| `experiment_conditions.temperature_C.reason` | string |  |  | 1/3 | Why the value is null. |
-| `experiment_conditions.temperature_C.author_query` | string |  |  | 1/3 | The question put to the authors for a null value. |
-| `experiment_conditions.replicates` | object |  | yes | 3/3 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
-| `experiment_conditions.replicates.value` | string or number or array or null |  | yes | 3/3 |  |
-| `experiment_conditions.replicates.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/3 |  |
-| `experiment_conditions.replicates.kind` | string |  |  | 0/3 | Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH. |
-| `experiment_conditions.replicates.note` | string |  |  | 0/3 |  |
-| `experiment_conditions.replicates.conflict` | string |  |  | 0/3 | The other source's value when the archive record and the paper disagree; both are shown. |
-| `experiment_conditions.replicates.inferred` | string |  |  | 0/3 | Why the curator inferred the value; awaits confirmation by the authors. |
-| `experiment_conditions.replicates.reason` | string |  |  | 0/3 | Why the value is null. |
-| `experiment_conditions.replicates.author_query` | string |  |  | 0/3 | The question put to the authors for a null value. |
-| `experiment_conditions.pH` | object |  | yes | 3/3 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
-| `experiment_conditions.pH.value` | string or number or array or null |  | yes | 3/3 |  |
-| `experiment_conditions.pH.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/3 |  |
-| `experiment_conditions.pH.kind` | string |  |  | 3/3 | Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH. |
-| `experiment_conditions.pH.note` | string |  |  | 0/3 |  |
-| `experiment_conditions.pH.conflict` | string |  |  | 0/3 | The other source's value when the archive record and the paper disagree; both are shown. |
-| `experiment_conditions.pH.inferred` | string |  |  | 0/3 | Why the curator inferred the value; awaits confirmation by the authors. |
-| `experiment_conditions.pH.reason` | string |  |  | 0/3 | Why the value is null. |
-| `experiment_conditions.pH.author_query` | string |  |  | 0/3 | The question put to the authors for a null value. |
-| `experiment_conditions.quench` | object |  | yes | 3/3 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
-| `experiment_conditions.quench.value` | string or number or array or null |  | yes | 3/3 |  |
-| `experiment_conditions.quench.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/3 |  |
-| `experiment_conditions.quench.kind` | string |  |  | 0/3 | Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH. |
-| `experiment_conditions.quench.note` | string |  |  | 0/3 |  |
-| `experiment_conditions.quench.conflict` | string |  |  | 0/3 | The other source's value when the archive record and the paper disagree; both are shown. |
-| `experiment_conditions.quench.inferred` | string |  |  | 0/3 | Why the curator inferred the value; awaits confirmation by the authors. |
-| `experiment_conditions.quench.reason` | string |  |  | 0/3 | Why the value is null. |
-| `experiment_conditions.quench.author_query` | string |  |  | 0/3 | The question put to the authors for a null value. |
-| `experiment_conditions.d2o_percent` | object |  | yes | 3/3 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
-| `experiment_conditions.d2o_percent.value` | string or number or array or null |  | yes | 2/3 |  |
-| `experiment_conditions.d2o_percent.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/3 |  |
-| `experiment_conditions.d2o_percent.kind` | string |  |  | 0/3 | Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH. |
-| `experiment_conditions.d2o_percent.note` | string |  |  | 1/3 |  |
-| `experiment_conditions.d2o_percent.conflict` | string |  |  | 0/3 | The other source's value when the archive record and the paper disagree; both are shown. |
-| `experiment_conditions.d2o_percent.inferred` | string |  |  | 0/3 | Why the curator inferred the value; awaits confirmation by the authors. |
-| `experiment_conditions.d2o_percent.reason` | string |  |  | 1/3 | Why the value is null. |
-| `experiment_conditions.d2o_percent.author_query` | string |  |  | 1/3 | The question put to the authors for a null value. |
-| `checklist` | array |  |  | 3/3 | Reporting items after Masson et al. 2019 (Nat. Methods 16, 595), with value, status and source. |
-| `open_questions` | array |  |  | 3/3 | Questions for the authors about missing or conflicting information. |
-| `open_questions[]` | string |  |  | 3/3 |  |
-| `views` | array |  |  | 3/3 | One data view per protein of the entry (views/<view id>.json). |
-| `license` | string |  | yes | 3/3 | License of this record's metadata and the values computed here, as an SPDX identifier (CC0-1.0 in this registry). SPDX license identifier (https://spdx.org/licenses/), e.g. CC0-1.0 or CC-BY-4.0. |
-| `license_note` | string |  |  | 3/3 | Which license applies to which parts: registry metadata and computed values, deposited files, UniProt-derived fields. |
-| `revisions` | array |  |  | 3/3 | Every revision of the entry, newest last. Each is a fixed file that is never rewritten; the entry ID stays the same. |
-| `revisions[]` | object |  |  | 3/3 |  |
-| `revisions[].revision_number` | integer |  | yes | 3/3 |  |
-| `revisions[].state` | one of | active, archived | yes | 3/3 |  |
-| `revisions[].published_at` | string |  | yes | 3/3 |  |
-| `revisions[].change_summary` | string or null |  | yes | 3/3 |  |
-| `revisions[].file` | string |  | yes | 3/3 | Path of the fixed revision file, entries/<id>/r<N>.json. |
-| `contributors` | array |  |  | 3/3 | People who produced or curated the data. ORCID iDs are recorded when supplied; the archive records do not hold them. |
-| `contributors[]` | object |  |  | 3/3 |  |
-| `contributors[].name` | string |  | yes | 3/3 |  |
-| `contributors[].role` | one of | archive submitter, author, curator, data collector | yes | 3/3 | Role in this entry. 'archive submitter' is the person named on the archive record. |
-| `contributors[].orcid` | string or null |  | yes | 0/3 | ORCID iD as a URL; null when not supplied. |
-| `publisher` | object |  |  | 3/3 | Organization that publishes the registry entry. |
-| `publisher.name` | string |  | yes | 3/3 |  |
-| `publisher.ror` | string or null |  | yes | 0/3 | ROR iD as a URL; null when not supplied. |
+| `schema_version` | constant "0.3.0" |  | yes | 4/4 | Version of the record format (MAJOR.MINOR.PATCH). A minor version adds fields; a major version removes or redefines fields. It describes the file layout, not the data, and changes only when the schema changes. |
+| `id` | string |  | yes | 4/4 | Registry identifier of the entry, minted once at registration and stored in pipeline/ids.json. It never changes: new revisions and changes to data or metadata keep it. Only a new experiment receives a new ID. |
+| `kind` | one of | hdx, structure | yes | 4/4 | hdx: an HDX-MS experiment. structure: a reference structure, kept as its own entry, linked from HDX entries and updated independently. An HDX entry does not require a structure; without one, values are drawn on the sequence. |
+| `state` | one of | new, active, deleted | yes | 4/4 | Lifecycle of the entry ID. new: registered, no active revision yet. active: has an active revision, shown on the site. deleted: withdrawn; the ID is kept and never reused. |
+| `revision` | object |  | yes | 4/4 | Version of the entry's content. A new revision is made when any stored value, condition, file or analysis parameter changes; changes to site wording do not make one. The active revision is shown by default; earlier revisions stay listed and viewable, marked superseded. |
+| `revision.revision_number` | integer |  | yes | 4/4 | Sequence number of the revision, starting at 1. |
+| `revision.parent_revision_id` | string or null |  | yes | 2/4 | The revision this one replaces; null for the first. |
+| `revision.state` | one of | pending, in_review, active, rejected, archived | yes | 4/4 | Review status of the revision. pending: drafted. in_review: under review. active: the revision shown on the site (one per entry). rejected: not accepted. archived: superseded by a later active revision; still viewable. |
+| `revision.published_at` | string or null |  |  | 4/4 | Date the revision was published (ISO 8601). |
+| `revision.change_summary` | string or null |  |  | 4/4 |  |
+| `revision.code_commit` | string or null |  |  | 4/4 | Git commit of this repository's code that built the revision (https://github.com/aburnim/prototype-hdx-data-repo). |
+| `revision.code_state` | one of | clean, uncommitted changes, not recorded |  | 4/4 | Whether the build ran on committed code. |
+| `title` | string |  | yes | 4/4 |  |
+| `method` | one of | HDX-MS (peptide level), HDX-MS (intact protein), X-RAY DIFFRACTION, ELECTRON MICROSCOPY, SOLUTION NMR | yes | 4/4 | Experimental technique. HDX entries: HDX-MS (peptide level) or HDX-MS (intact protein). Structure entries: the PDBx/mmCIF _exptl.method value. |
+| `method_source` | one of | archive record, paper, PDB, curator |  | 4/4 | Where the method was read: the archive record (PRIDE, MassIVE, Zenodo), the paper, the PDB entry (_exptl.method), or the curator. |
+| `polymer_entities` | array |  | yes | 4/4 |  |
+| `polymer_entities[]` | object |  |  | 4/4 |  |
+| `polymer_entities[].id` | string |  | yes | 4/4 |  |
+| `polymer_entities[].description` | string |  | yes | 4/4 |  |
+| `polymer_entities[].construct` | string or null |  |  | 4/4 | Curator's description of the measured construct and where each part was read (deposited FASTA, paper). The measured sequence is in sequence. |
+| `polymer_entities[].sequence` | string |  | yes | 4/4 |  |
+| `polymer_entities[].source_organisms` | array |  | yes | 3/4 |  |
+| `polymer_entities[].mutations` | array |  | yes | 1/4 | Substitutions relative to UniProt, written UniProt residue, UniProt position, measured residue (e.g. T165E); positions use UniProt numbering. |
+| `polymer_entities[].mutations[]` | string |  |  | 1/4 |  |
+| `polymer_entities[].uniprot_mappings` | array |  | yes | 4/4 | Construct-to-UniProt correspondence: accession, mapped ranges in both numberings, and substitutions. Computed by aligning the measured sequence to the pinned UniProt sequence (matching blocks longer than 5 residues). |
+| `hdx` | object |  |  | 3/4 | Extension: HDX experimental block, one record per sample (construct, replicate, labeling conditions), modeled on crystallography.crystals[]. |
+| `hdx.samples` | array |  |  | 3/4 |  |
+| `hdx.samples[]` | object |  |  | 3/4 |  |
+| `hdx.samples[].id` | string |  | yes | 3/4 |  |
+| `hdx.samples[].polymer_entity` | string |  | yes | 3/4 |  |
+| `hdx.samples[].measurement` | integer or string or null |  |  | 0/4 | index of the measurement within its construct, or 'mean' |
+| `hdx.samples[].mean_of_rows` | array |  |  | 0/4 | source rows a mean averages, identified by recomputation |
+| `hdx.samples[].mean_of_rows[]` | string |  |  | 0/4 |  |
+| `hdx.samples[].mean_check_max_abs_error` | number |  |  | 0/4 |  |
+| `hdx.samples[].conditions_differ` | boolean |  |  | 0/4 | the averaged measurements differ in pH, temperature or buffer |
+| `hdx.samples[].library` | string |  |  | 0/4 |  |
+| `hdx.samples[].pH` | number or null |  |  | 3/4 |  |
+| `hdx.samples[].pH_labels` | array |  |  | 0/4 |  |
+| `hdx.samples[].pH_labels[]` | string |  |  | 0/4 |  |
+| `hdx.samples[].merged_pH_series` | boolean |  |  | 0/4 |  |
+| `hdx.samples[].temperature_kelvin` | number or null |  |  | 2/4 |  |
+| `hdx.samples[].buffer` | string or null |  |  | 3/4 |  |
+| `hdx.samples[].labeling_times_s` | array |  |  | 3/4 |  |
+| `hdx.samples[].labeling_times_s[]` | number or null |  |  | 3/4 |  |
+| `hdx.samples[].source` | object |  | yes | 3/4 |  |
+| `hdx.peptide_map` | object |  |  | 0/4 | Extension: peptide count and coverage, with the identification run (L1a). |
+| `hdx.peptide_workflow` | object |  |  | 3/4 | Peptide HDX workflow. Every stage has an explicit reporting/performance status, including absent controls or analyses. Raw instrument files remain entry artifacts at L0. Not recorded does not mean not performed. |
+| `hdx.peptide_workflow.identification` | object |  | yes | 3/4 | L1a identification of peptides before deuterated uptake analysis. Recorded means some evidence is available, not that all metadata are known. Search settings are distinct from acceptance thresholds. |
+| `hdx.peptide_workflow.identification.status` | one of | recorded, not recorded, not performed, not applicable | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.reason` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.identification.runs` | array |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.runs[]` | string |  |  | 3/4 |  |
+| `hdx.peptide_workflow.identification.sources` | array |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.sources[]` | object |  |  | 3/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.identification.sources[].artifact` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.sources[].selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.identification.sources[].selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.sources[].selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.sources[].selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.sources[].selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details` | object or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.input_labeling` | one of | undeuterated, labeled, not recorded |  | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.software` | array |  |  | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.software[]` | object |  |  | 3/4 | One actual tool and its role. Version may be null when not recorded. A repository commit must not be assigned to other tools in the same workflow. |
+| `hdx.peptide_workflow.identification.details.software[].name` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.software[].version` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.software[].role` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.strategy` | string or null |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.sequence_database` | object |  |  | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.sequence_database.name` | string or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.sequence_database.version` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.sequence_database.source` | object or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.sequence_database.source.artifact` | string |  |  | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.sequence_database.source.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.identification.details.sequence_database.source.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.sequence_database.source.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.sequence_database.source.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.sequence_database.source.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.search_parameters` | object |  |  | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.acceptance_criteria` | array |  |  | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.acceptance_criteria[]` | object |  |  | 3/4 | Declared acceptance or statistical rule, not a schema-selected scientific threshold. Null means the threshold was not recorded. |
+| `hdx.peptide_workflow.identification.details.acceptance_criteria[].name` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.acceptance_criteria[].operator` | one of | <, <=, =, >=, >, in, custom, not recorded | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.acceptance_criteria[].value` | number or string or array or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.acceptance_criteria[].unit` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.acceptance_criteria[].scope` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.acceptance_criteria[].method` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.acceptance_criteria[].source` | object or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.acceptance_criteria[].source.artifact` | string |  |  | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.acceptance_criteria[].source.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.identification.details.acceptance_criteria[].source.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.acceptance_criteria[].source.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.acceptance_criteria[].source.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.acceptance_criteria[].source.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.acceptance_criteria_status` | one of | recorded, not recorded |  | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.curation` | object |  |  | 3/4 | Curation or envelope review history. A CLEANED filename alone does not establish the reviewer, criteria or individual decisions. |
+| `hdx.peptide_workflow.identification.details.curation.status` | one of | performed, not performed, not recorded | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.curation.method` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.curation.reviewer` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.curation.reviewed_at` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.curation.record` | object or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.curation.record.artifact` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.curation.record.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.identification.details.curation.record.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.curation.record.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.curation.record.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.curation.record.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.peptide_map` | object |  |  | 3/4 | Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition. |
+| `hdx.peptide_workflow.identification.details.peptide_map.source` | object |  |  | 3/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.identification.details.peptide_map.source.artifact` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.peptide_map.source.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.identification.details.peptide_map.source.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.peptide_map.source.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.peptide_map.source.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.peptide_map.source.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.peptide_map.records` | array |  |  | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.peptide_map.records[]` | object |  |  | 3/4 | L1a map row in one-based inclusive construct numbering. Preserve excluded candidates. Evidence can select MS/MS scans, scores and source identification rows. |
+| `hdx.peptide_workflow.identification.details.peptide_map.records[].id` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.peptide_map.records[].polymer_entity` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.peptide_map.records[].start` | integer |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.peptide_map.records[].end` | integer |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.peptide_map.records[].sequence` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.peptide_map.records[].evidence` | array |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.peptide_map.records[].evidence[]` | object |  |  | 0/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.identification.details.peptide_map.records[].evidence[].artifact` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.peptide_map.records[].evidence[].selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.identification.details.peptide_map.records[].evidence[].selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.peptide_map.records[].evidence[].selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.peptide_map.records[].evidence[].selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.peptide_map.records[].evidence[].selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.peptide_map.records[].flags` | array |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.peptide_map.records[].flags[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.identification.details.peptide_map.records[].decision` | one of | accepted, excluded, unresolved, not recorded | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.peptide_map.records[].reason` | string or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.identification.details.notes` | string or null |  |  | 3/4 |  |
+| `hdx.peptide_workflow.envelope_processing` | object |  | yes | 3/4 | L1b upstream extraction and evaluation of deuterated envelopes, before charge merging. Record software for each actual role and decisions for rejected envelopes. |
+| `hdx.peptide_workflow.envelope_processing.status` | one of | recorded, not recorded, not performed, not applicable | yes | 3/4 |  |
+| `hdx.peptide_workflow.envelope_processing.reason` | string or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.envelope_processing.runs` | array |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.runs[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.sources` | array |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.envelope_processing.sources[]` | object |  |  | 3/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.envelope_processing.sources[].artifact` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.envelope_processing.sources[].selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.envelope_processing.sources[].selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.sources[].selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.sources[].selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.sources[].selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details` | object or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.software` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.software[]` | object |  |  | 0/4 | One actual tool and its role. Version may be null when not recorded. A repository commit must not be assigned to other tools in the same workflow. |
+| `hdx.peptide_workflow.envelope_processing.details.software[].name` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.software[].version` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.software[].role` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.extraction_method` | string or null |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.uptake_method` | string or null |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.parameters` | object |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.quality_criteria` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[]` | object |  |  | 0/4 | Declared acceptance or statistical rule, not a schema-selected scientific threshold. Null means the threshold was not recorded. |
+| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].name` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].operator` | one of | <, <=, =, >=, >, in, custom, not recorded | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].value` | number or string or array or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].unit` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].scope` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].method` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].source` | object or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].source.artifact` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].source.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].source.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].source.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].source.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.quality_criteria[].source.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.quality_criteria_status` | one of | recorded, not recorded |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.manual_validation` | object |  |  | 0/4 | Curation or envelope review history. A CLEANED filename alone does not establish the reviewer, criteria or individual decisions. |
+| `hdx.peptide_workflow.envelope_processing.details.manual_validation.status` | one of | performed, not performed, not recorded | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.manual_validation.method` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.manual_validation.reviewer` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.manual_validation.reviewed_at` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.manual_validation.record` | object or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.manual_validation.record.artifact` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.manual_validation.record.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.envelope_processing.details.manual_validation.record.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.manual_validation.record.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.manual_validation.record.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.manual_validation.record.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes` | object |  |  | 0/4 | Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition. |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.source` | object |  |  | 0/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.source.artifact` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.source.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.source.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.source.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.source.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.source.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[]` | object |  |  | 0/4 | L1b per-charge envelope evidence. Null time with explicit control_type replaces infinite time. Preserve rejected envelopes and their evidence. |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].id` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].peptide` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].sample` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].state` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].replicate` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].time_s` | number or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].control_type` | one of | labeling, undeuterated, fully deuterated, internal reporter, other | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].charge` | integer |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].retention_time_s` | number or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].spectrum` | object |  | yes | 0/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].spectrum.artifact` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].spectrum.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].spectrum.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].spectrum.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].spectrum.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].spectrum.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].uptake_da` | number or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].scores` | array |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].scores[]` | object |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].scores[].name` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].scores[].value` | number or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].scores[].unit` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].flags` | array |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].flags[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].decision` | one of | accepted, excluded, unresolved, not recorded | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.envelopes.records[].reason` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.envelope_processing.details.notes` | string or null |  |  | 0/4 |  |
+| `hdx.peptide_workflow.uptake` | object |  | yes | 3/4 | L1b uptake by state, time, replicate and peptide after charge merging; retain per-charge evidence upstream. |
+| `hdx.peptide_workflow.uptake.status` | one of | recorded, not recorded, not performed, not applicable | yes | 3/4 |  |
+| `hdx.peptide_workflow.uptake.reason` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.uptake.runs` | array |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.uptake.runs[]` | string |  |  | 3/4 |  |
+| `hdx.peptide_workflow.uptake.sources` | array |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.uptake.sources[]` | object |  |  | 3/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.uptake.sources[].artifact` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.uptake.sources[].selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.uptake.sources[].selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.uptake.sources[].selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.uptake.sources[].selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.uptake.sources[].selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.uptake.details` | object or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.uptake.details.identification_runs` | array |  |  | 3/4 |  |
+| `hdx.peptide_workflow.uptake.details.identification_runs[]` | string |  |  | 3/4 |  |
+| `hdx.peptide_workflow.uptake.details.envelope_processing_runs` | array |  |  | 3/4 |  |
+| `hdx.peptide_workflow.uptake.details.envelope_processing_runs[]` | string |  |  | 3/4 |  |
+| `hdx.peptide_workflow.uptake.details.charge_merge_method` | string or null |  |  | 3/4 |  |
+| `hdx.peptide_workflow.uptake.details.time_grouping_method` | string or null |  |  | 3/4 |  |
+| `hdx.peptide_workflow.uptake.details.parameters` | object |  |  | 0/4 |  |
+| `hdx.peptide_workflow.uptake.details.measurements` | object |  |  | 3/4 | Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition. |
+| `hdx.peptide_workflow.uptake.details.measurements.source` | object |  |  | 3/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.uptake.details.measurements.source.artifact` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.uptake.details.measurements.source.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.uptake.details.measurements.source.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.uptake.details.measurements.source.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.uptake.details.measurements.source.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.uptake.details.measurements.source.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.uptake.details.measurements.records` | array |  |  | 3/4 |  |
+| `hdx.peptide_workflow.uptake.details.measurements.records[]` | object |  |  | 3/4 | L1b charges-merged observation. State, actual time, replicate and peptide remain explicit. Null uptake is missing, never replaced by zero. |
+| `hdx.peptide_workflow.uptake.details.measurements.records[].id` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.uptake.details.measurements.records[].peptide` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.uptake.details.measurements.records[].sample` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.uptake.details.measurements.records[].state` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.uptake.details.measurements.records[].replicate` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.uptake.details.measurements.records[].time_s` | number |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.uptake.details.measurements.records[].time_bin` | string or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.uptake.details.measurements.records[].charges` | array |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.uptake.details.measurements.records[].charges[]` | integer |  |  | 0/4 |  |
+| `hdx.peptide_workflow.uptake.details.measurements.records[].envelope_ids` | array |  | yes | 3/4 | Envelope rows merged into this value; empty when per-charge envelope rows are not normalized (envelope processing not recorded). |
+| `hdx.peptide_workflow.uptake.details.measurements.records[].envelope_ids[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.uptake.details.measurements.records[].uptake_da` | number or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.uptake.details.measurements.records[].value_status` | one of | reported, no value reported, excluded | yes | 3/4 |  |
+| `hdx.peptide_workflow.uptake.details.measurements.records[].reason` | string or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.controls` | object |  | yes | 3/4 | L1c optional maximally labeled controls, alternative maximum-uptake estimates or internal reporter metadata. If absent, explicitly report not performed or not recorded. |
+| `hdx.peptide_workflow.controls.status` | one of | recorded, not recorded, not performed, not applicable | yes | 3/4 |  |
+| `hdx.peptide_workflow.controls.reason` | string or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.controls.runs` | array |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.controls.runs[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.sources` | array |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.controls.sources[]` | object |  |  | 0/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.controls.sources[].artifact` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.controls.sources[].selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.controls.sources[].selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.sources[].selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.sources[].selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.sources[].selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.details` | object or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.method` | one of | fully deuterated, estimated maximum, internal reporters, combined, other |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.preparation` | string or null |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.d2o_fraction` | number or null |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.saturation_evidence` | string or null |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.baseline_method` | string or null |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.pooling_method` | string or null |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.alternative_estimation_method` | string or null |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements` | object |  |  | 0/4 | Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition. |
+| `hdx.peptide_workflow.controls.details.measurements.source` | object |  |  | 0/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.controls.details.measurements.source.artifact` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.source.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.controls.details.measurements.source.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.source.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.source.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.source.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.records` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.records[]` | object |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.records[].id` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.records[].peptide` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.records[].sample` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.records[].state` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.records[].replicates` | array |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.records[].replicates[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.records[].kind` | one of | fully deuterated, estimated maximum, internal reporter, other | yes | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.records[].uptake_da` | number or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.records[].uncertainty_da` | number or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.records[].evidence` | array |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.records[].evidence[]` | object |  |  | 0/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.controls.details.measurements.records[].evidence[].artifact` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.records[].evidence[].selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.controls.details.measurements.records[].evidence[].selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.records[].evidence[].selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.records[].evidence[].selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.records[].evidence[].selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.records[].flags` | array |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.measurements.records[].flags[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.controls.details.limitations` | string or null |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration` | object |  | yes | 3/4 | L1d calibration branches. Each correction has a separate run and parameters. Corrections never overwrite inputs. |
+| `hdx.peptide_workflow.calibration.status` | one of | recorded, not recorded, not performed, not applicable | yes | 3/4 |  |
+| `hdx.peptide_workflow.calibration.reason` | string or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.calibration.runs` | array |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.runs[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.sources` | array |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.sources[]` | object |  |  | 0/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.calibration.sources[].artifact` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.sources[].selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.calibration.sources[].selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.sources[].selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.sources[].selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.sources[].selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details` | object or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[]` | object |  |  | 0/4 | L1d separate correction execution. Distinct input/output selectors are required even within one file. Original uncorrected measurements remain addressable. Reanalysis uses retained inputs; an algebraic inverse is not promised. |
+| `hdx.peptide_workflow.calibration.details.corrections[].id` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].run` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].method` | one of | FD normalization, internal exchange reporter, other | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].formula` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].parameters` | object |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].input_measurements` | object |  | yes | 0/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.calibration.details.corrections[].input_measurements.artifact` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].input_measurements.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.calibration.details.corrections[].input_measurements.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].input_measurements.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].input_measurements.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].input_measurements.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].uncorrected_measurements` | object |  | yes | 0/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.calibration.details.corrections[].uncorrected_measurements.artifact` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].uncorrected_measurements.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.calibration.details.corrections[].uncorrected_measurements.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].uncorrected_measurements.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].uncorrected_measurements.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].uncorrected_measurements.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].controls` | array |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].controls[]` | object |  |  | 0/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.calibration.details.corrections[].controls[].artifact` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].controls[].selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.calibration.details.corrections[].controls[].selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].controls[].selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].controls[].selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].controls[].selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].output_measurements` | object |  | yes | 0/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.calibration.details.corrections[].output_measurements.artifact` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].output_measurements.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.calibration.details.corrections[].output_measurements.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].output_measurements.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].output_measurements.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].output_measurements.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].preserves_inputs` | constant true |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].missing_control_policy` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].zero_time_policy` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].uncertainty_method` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].limitations` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements` | object |  | yes | 0/4 | Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition. |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements.source` | object |  |  | 0/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements.source.artifact` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements.source.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements.source.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements.source.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements.source.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements.source.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[]` | object |  |  | 0/4 | A separate L1d observation with explicit L1b parent. Unit and calibration scale must be stated. |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].id` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].input_observation` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].peptide` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].sample` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].state` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].replicate` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].time_s` | number |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].value` | number or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].unit` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].correction_run` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].control_ids` | array |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].control_ids[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.calibration.details.corrections[].measurements.records[].reason` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.reproducibility` | object |  | yes | 3/4 | L1 technical reproducibility of measurements, separate from L2 validity and differential inference. |
+| `hdx.peptide_workflow.reproducibility.status` | one of | recorded, not recorded, not performed, not applicable | yes | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.reason` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.reproducibility.runs` | array |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.runs[]` | string |  |  | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.sources` | array |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.sources[]` | object |  |  | 3/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.reproducibility.sources[].artifact` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.sources[].selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.reproducibility.sources[].selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.reproducibility.sources[].selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.reproducibility.sources[].selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.reproducibility.sources[].selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.reproducibility.details` | object or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.level` | constant "L1" |  |  | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.replicate_type` | one of | technical, biological, mixed, not recorded |  | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.experimental_unit` | string or null |  |  | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.grouping` | string or null |  |  | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.method` | string or null |  |  | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.input_measurements` | object |  |  | 3/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.reproducibility.details.input_measurements.artifact` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.input_measurements.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.reproducibility.details.input_measurements.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.input_measurements.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.input_measurements.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.input_measurements.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.summary` | object |  |  | 3/4 | Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition. |
+| `hdx.peptide_workflow.reproducibility.details.summary.source` | object |  |  | 3/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.reproducibility.details.summary.source.artifact` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.summary.source.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.reproducibility.details.summary.source.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.summary.source.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.summary.source.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.summary.source.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.summary.records` | array |  |  | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.summary.records[]` | object |  |  | 3/4 | L1 technical reproducibility cell. Replicate counts must describe independent experimental units, not charge states. |
+| `hdx.peptide_workflow.reproducibility.details.summary.records[].peptide` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.summary.records[].sample` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.summary.records[].state` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.summary.records[].time_s` | number |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.summary.records[].replicate_ids` | array |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.summary.records[].replicate_ids[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.summary.records[].n` | integer |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.summary.records[].mean` | number or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.summary.records[].sd` | number or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.summary.records[].unit` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.summary.records[].input_observations` | array |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.reproducibility.details.summary.records[].input_observations[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity` | object |  | yes | 3/4 | L2 valid/excluded/not-tested decisions about L1 measurements. Significance is not a validity filter. |
+| `hdx.peptide_workflow.validity.status` | one of | recorded, not recorded, not performed, not applicable | yes | 3/4 |  |
+| `hdx.peptide_workflow.validity.reason` | string or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.validity.runs` | array |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.validity.runs[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.sources` | array |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.validity.sources[]` | object |  |  | 0/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.validity.sources[].artifact` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.validity.sources[].selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.validity.sources[].selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.sources[].selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.sources[].selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.sources[].selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.details` | object or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.criteria` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.criteria[]` | object |  |  | 0/4 | Declared acceptance or statistical rule, not a schema-selected scientific threshold. Null means the threshold was not recorded. |
+| `hdx.peptide_workflow.validity.details.criteria[].name` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.criteria[].operator` | one of | <, <=, =, >=, >, in, custom, not recorded | yes | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.criteria[].value` | number or string or array or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.criteria[].unit` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.criteria[].scope` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.criteria[].method` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.criteria[].source` | object or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.criteria[].source.artifact` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.criteria[].source.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.validity.details.criteria[].source.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.criteria[].source.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.criteria[].source.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.criteria[].source.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.criteria_status` | one of | recorded, not recorded |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.input_measurements` | object |  |  | 0/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.validity.details.input_measurements.artifact` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.input_measurements.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.validity.details.input_measurements.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.input_measurements.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.input_measurements.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.input_measurements.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.decisions` | object |  |  | 0/4 | Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition. |
+| `hdx.peptide_workflow.validity.details.decisions.source` | object |  |  | 0/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.validity.details.decisions.source.artifact` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.decisions.source.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.validity.details.decisions.source.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.decisions.source.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.decisions.source.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.decisions.source.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.decisions.records` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.decisions.records[]` | object |  |  | 0/4 | L2 validity decision about an L1 observation. An accepted observation may still have no significant differential result. |
+| `hdx.peptide_workflow.validity.details.decisions.records[].observation` | string |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.decisions.records[].decision` | one of | accepted, excluded, not tested | yes | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.decisions.records[].criteria` | array |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.decisions.records[].criteria[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.decisions.records[].reason` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.decisions.records[].flags` | array |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.decisions.records[].flags[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.validity.details.notes` | string or null |  |  | 0/4 |  |
+| `hdx.peptide_workflow.differential` | object |  | yes | 3/4 | L2 differential testing and peptide classification from stated input validity decisions and uptake version. Does not claim mechanical rigidity or validated error control. |
+| `hdx.peptide_workflow.differential.status` | one of | recorded, not recorded, not performed, not applicable | yes | 3/4 |  |
+| `hdx.peptide_workflow.differential.reason` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.differential.runs` | array |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.differential.runs[]` | string |  |  | 3/4 |  |
+| `hdx.peptide_workflow.differential.sources` | array |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.differential.sources[]` | object |  |  | 3/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.differential.sources[].artifact` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.differential.sources[].selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.differential.sources[].selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.differential.sources[].selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.differential.sources[].selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.differential.sources[].selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.differential.details` | object or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.analysis_status` | one of | exploratory, source reported |  | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.test` | string or null |  |  | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.alpha` | number or null |  |  | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.effect_threshold` | string or null |  |  | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.replicate_selection` | string or null |  |  | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.pairing` | one of | paired, unpaired, not recorded |  | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.multiple_testing` | string or null |  |  | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.sign_convention` | string |  |  | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.classification_rule` | string |  |  | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.validity_runs` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.differential.details.validity_runs[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.differential.details.input_measurements` | object |  |  | 3/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.differential.details.input_measurements.artifact` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.input_measurements.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.differential.details.input_measurements.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.differential.details.input_measurements.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.differential.details.input_measurements.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.differential.details.input_measurements.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.differential.details.results` | object |  |  | 3/4 | Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition. |
+| `hdx.peptide_workflow.differential.details.results.source` | object |  |  | 3/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.differential.details.results.source.artifact` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.results.source.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.differential.details.results.source.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.differential.details.results.source.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.differential.details.results.source.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.differential.details.results.source.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.differential.details.results.records` | array |  |  | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.results.records[]` | object |  |  | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.results.records[].peptide` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.results.records[].state_a` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.results.records[].state_b` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.results.records[].time_s` | number or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.results.records[].time_bin` | string or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.results.records[].delta` | number or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.results.records[].unit` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.results.records[].n_a` | integer or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.results.records[].n_b` | integer or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.results.records[].p_value` | number or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.results.records[].significant` | boolean or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.results.records[].class` | one of | protected, deprotected, mixed, no significant difference, not tested | yes | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.results.records[].input_observations` | array |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.results.records[].input_observations[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.differential.details.results.records[].reason` | string or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.differential.details.limitations` | string or null |  |  | 3/4 |  |
+| `hdx.peptide_workflow.projection` | object |  | yes | 3/4 | L2 residue projection from overlapping peptides in construct coordinates, independent of any structure. Resolution remains limited by peptides and the projection model. |
+| `hdx.peptide_workflow.projection.status` | one of | recorded, not recorded, not performed, not applicable | yes | 3/4 |  |
+| `hdx.peptide_workflow.projection.reason` | string or null |  | yes | 0/4 |  |
+| `hdx.peptide_workflow.projection.runs` | array |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.projection.runs[]` | string |  |  | 3/4 |  |
+| `hdx.peptide_workflow.projection.sources` | array |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.projection.sources[]` | object |  |  | 3/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.projection.sources[].artifact` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.projection.sources[].selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.projection.sources[].selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.projection.sources[].selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.projection.sources[].selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.projection.sources[].selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.projection.details` | object or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.projection.details.analysis_status` | one of | exploratory, source reported |  | 3/4 |  |
+| `hdx.peptide_workflow.projection.details.method` | string |  |  | 3/4 |  |
+| `hdx.peptide_workflow.projection.details.exchangeable_span` | string |  |  | 3/4 |  |
+| `hdx.peptide_workflow.projection.details.overlap_rule` | string |  |  | 3/4 |  |
+| `hdx.peptide_workflow.projection.details.weighting` | string or null |  |  | 3/4 |  |
+| `hdx.peptide_workflow.projection.details.time_aggregation` | string or null |  |  | 3/4 |  |
+| `hdx.peptide_workflow.projection.details.differential_runs` | array |  |  | 3/4 |  |
+| `hdx.peptide_workflow.projection.details.differential_runs[]` | string |  |  | 3/4 |  |
+| `hdx.peptide_workflow.projection.details.results` | object |  |  | 3/4 | Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition. |
+| `hdx.peptide_workflow.projection.details.results.source` | object |  |  | 3/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.projection.details.results.source.artifact` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.projection.details.results.source.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.projection.details.results.source.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.projection.details.results.source.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.projection.details.results.source.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.projection.details.results.source.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.projection.details.results.records` | array |  |  | 3/4 |  |
+| `hdx.peptide_workflow.projection.details.results.records[]` | object |  |  | 3/4 | L2 projection from overlapping peptides. A numeric summary need not represent a single time or individual-amide measurement. |
+| `hdx.peptide_workflow.projection.details.results.records[].polymer_entity` | string |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.projection.details.results.records[].construct_position` | integer |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.projection.details.results.records[].class` | one of | protected, deprotected, mixed, no significant difference, not tested | yes | 3/4 |  |
+| `hdx.peptide_workflow.projection.details.results.records[].value` | number or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.projection.details.results.records[].unit` | string or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.projection.details.results.records[].peptides` | array |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.projection.details.results.records[].peptides[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.projection.details.results.records[].time_scope` | string or null |  | yes | 3/4 |  |
+| `hdx.peptide_workflow.projection.details.limitations` | string or null |  |  | 3/4 |  |
+| `hdx.peptide_workflow.structural_mapping` | object |  | yes | 3/4 | L3 mapping to structural models, not agreement or validation. Residue projection is L2 and does not require a coordinate model. |
+| `hdx.peptide_workflow.structural_mapping.status` | one of | recorded, not recorded, not performed, not applicable | yes | 3/4 |  |
+| `hdx.peptide_workflow.structural_mapping.reason` | string or null |  | yes | 1/4 |  |
+| `hdx.peptide_workflow.structural_mapping.runs` | array |  | yes | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.runs[]` | string |  |  | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.sources` | array |  | yes | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.sources[]` | object |  |  | 2/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.structural_mapping.sources[].artifact` | string |  | yes | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.sources[].selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.structural_mapping.sources[].selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.structural_mapping.sources[].selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.structural_mapping.sources[].selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.structural_mapping.sources[].selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details` | object or null |  | yes | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.level` | constant "L3" |  |  | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.purpose` | constant "mapping to structural models" |  |  | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.method` | string |  |  | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.projection_runs` | array |  |  | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.projection_runs[]` | string |  |  | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.mappings` | object |  |  | 2/4 | Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition. |
+| `hdx.peptide_workflow.structural_mapping.details.mappings.source` | object |  |  | 2/4 | Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity. |
+| `hdx.peptide_workflow.structural_mapping.details.mappings.source.artifact` | string |  | yes | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.mappings.source.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `hdx.peptide_workflow.structural_mapping.details.mappings.source.selector.fields` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.mappings.source.selector.fields[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.mappings.source.selector.rows` | array |  |  | 0/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.mappings.source.selector.rows[]` | string |  |  | 0/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.mappings.records` | array |  |  | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.mappings.records[]` | object |  |  | 2/4 | L3 mapping to a structural model. Mapping establishes neither identity of experimental conditions nor structural validation. |
+| `hdx.peptide_workflow.structural_mapping.details.mappings.records[].polymer_entity` | string |  | yes | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.mappings.records[].construct_position` | integer |  | yes | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.mappings.records[].reference_entry` | string |  | yes | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.mappings.records[].reference_model` | string |  | yes | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.mappings.records[].label_asym_id` | string |  | yes | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.mappings.records[].label_seq_id` | integer or null |  | yes | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.mappings.records[].auth_asym_id` | string or null |  | yes | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.mappings.records[].auth_seq_id` | integer or null |  | yes | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.mappings.records[].insertion_code` | string or null |  | yes | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.mappings.records[].status` | one of | matched, mismatch, unmapped | yes | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.mappings.records[].reason` | string or null |  | yes | 2/4 |  |
+| `hdx.peptide_workflow.structural_mapping.details.limitations` | string or null |  |  | 2/4 |  |
+| `artifacts` | array |  | yes | 4/4 |  |
+| `artifacts[]` | object |  |  | 4/4 |  |
+| `artifacts[].id` | string |  | yes | 4/4 |  |
+| `artifacts[].name` | string |  | yes | 4/4 |  |
+| `artifacts[].level` | one of | L0, L1, L2, L3 | yes | 4/4 |  |
+| `artifacts[].type` | one of | model, structure_factors, fasta, other | yes | 4/4 |  |
+| `artifacts[].format` | string |  |  | 4/4 |  |
+| `artifacts[].uri` | string |  | yes | 4/4 |  |
+| `artifacts[].size_bytes` | integer |  |  | 4/4 |  |
+| `artifacts[].sha256` | string or null |  | yes | 4/4 |  |
+| `artifacts[].license` | string |  |  | 4/4 | License of the file, as an SPDX identifier: the archive's license for deposited files, CC0-1.0 for files written by this registry. |
+| `artifacts[].stored` | boolean |  |  | 4/4 |  |
+| `artifacts[].processing_roles` | array |  |  | 0/4 | Optional roles for multi-level files; broad artifact.level remains L0-L3. Selectors separate the content used by runs. |
+| `artifacts[].processing_roles[]` | one of | L0, L1a, L1b, L1c, L1d, L1 technical reproducibility, L2, L3 |  | 0/4 |  |
+| `runs` | array |  | yes | 3/4 |  |
+| `runs[]` | object |  |  | 3/4 |  |
+| `runs[].id` | string |  | yes | 3/4 |  |
+| `runs[].software_name` | string |  | yes | 3/4 |  |
+| `runs[].software_version` | string or null |  | yes | 3/4 |  |
+| `runs[].command` | string or null |  |  | 3/4 |  |
+| `runs[].parameters` | object or null |  |  | 3/4 | Generic legacy parameters. Structured peptide workflow details additionally document method-specific metadata and missing information. |
+| `runs[].inputs` | array |  | yes | 3/4 |  |
+| `runs[].inputs[]` | object |  |  | 3/4 |  |
+| `runs[].inputs[].artifact` | string |  |  | 3/4 |  |
+| `runs[].inputs[].selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `runs[].inputs[].selector.fields` | array |  |  | 0/4 |  |
+| `runs[].inputs[].selector.fields[]` | string |  |  | 0/4 |  |
+| `runs[].inputs[].selector.rows` | array |  |  | 0/4 |  |
+| `runs[].inputs[].selector.rows[]` | string |  |  | 0/4 |  |
+| `runs[].outputs` | array |  | yes | 3/4 |  |
+| `runs[].outputs[]` | object |  |  | 3/4 |  |
+| `runs[].outputs[].artifact` | string |  |  | 3/4 |  |
+| `runs[].outputs[].model` | string |  |  | 3/4 |  |
+| `runs[].outputs[].selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `runs[].outputs[].selector.fields` | array |  |  | 0/4 |  |
+| `runs[].outputs[].selector.fields[]` | string |  |  | 0/4 |  |
+| `runs[].outputs[].selector.rows` | array |  |  | 0/4 |  |
+| `runs[].outputs[].selector.rows[]` | string |  |  | 0/4 |  |
+| `runs[].stage` | one of | identification, envelope_processing, uptake, controls, calibration, reproducibility, validity, differential, projection, structural_mapping |  | 0/4 |  |
+| `undeclared_inputs` | array |  |  | 0/4 | Extension: sources a model depends on that cannot be registered as artifacts because no URI is known. |
+| `undeclared_inputs[]` | string |  |  | 0/4 |  |
+| `models` | array |  | yes | 4/4 |  |
+| `models[]` | object |  |  | 4/4 |  |
+| `models[].id` | string |  | yes | 4/4 |  |
+| `models[].revision_number` | integer |  | yes | 4/4 |  |
+| `models[].title` | string |  | yes | 4/4 |  |
+| `models[].model_type` | one of | Single Conformer, Multiconformer, Ensemble, Deposited, HDX ΔG set, HDX differential set | yes | 4/4 | 'HDX ΔG set' and 'HDX differential set' are extensions: L2 interpretations without coordinates. |
+| `models[].purpose` | one of | Model Building, Refinement, Reference | yes | 4/4 |  |
+| `models[].model_source` | one of | pdb, ext | yes | 4/4 |  |
+| `models[].authors` | array |  |  | 3/4 |  |
+| `models[].authors[]` | string |  |  | 3/4 |  |
+| `models[].run` | string |  |  | 3/4 |  |
+| `models[].primary_artifact` | string |  |  | 1/4 |  |
+| `models[].source` | object |  |  | 3/4 |  |
+| `models[].source.artifact` | string |  |  | 3/4 |  |
+| `models[].source.selector` | object |  |  | 0/4 | Extension: the fields and rows of a shared multi-row file that a link refers to. |
+| `models[].source.selector.fields` | array |  |  | 0/4 |  |
+| `models[].source.selector.fields[]` | string |  |  | 0/4 |  |
+| `models[].source.selector.rows` | array |  |  | 0/4 |  |
+| `models[].source.selector.rows[]` | string |  |  | 0/4 |  |
+| `models[].residue_frame` | object |  |  | 0/4 | Extension: the reference model whose label_* numbering the residue data use. |
+| `models[].residue_data` | array or null |  |  | 0/4 |  |
+| `models[].residue_data[]` | object |  |  | 0/4 |  |
+| `models[].residue_data[].sample` | string |  |  | 0/4 |  |
+| `models[].residue_data[].label_asym_id` | string |  | yes | 0/4 |  |
+| `models[].residue_data[].label_seq_id` | integer |  | yes | 0/4 |  |
+| `models[].residue_data[].label_comp_id` | string |  | yes | 0/4 |  |
+| `models[].residue_data[].auth_asym_id` | string |  |  | 0/4 |  |
+| `models[].residue_data[].auth_seq_id` | integer |  |  | 0/4 |  |
+| `models[].residue_data[].pdbx_pdb_ins_code` | string or null |  |  | 0/4 |  |
+| `models[].residue_data[].dg` | number or null |  |  | 0/4 |  |
+| `models[].residue_data[].kobs` | number or null |  |  | 0/4 |  |
+| `models[].residue_data[].kint` | number or null |  |  | 0/4 |  |
+| `models[].residue_data[].logpf` | number or null |  |  | 0/4 |  |
+| `models[].residue_data[].too_slow` | boolean or null |  |  | 0/4 |  |
+| `models[].site_data` | object |  |  | 0/4 | Extension: values for sites not assigned to residues. |
+| `models[].ensemble_members` | integer |  |  | 1/4 |  |
+| `models[].atom_count` | integer |  |  | 1/4 |  |
+| `models[].modeled_residues` | integer |  |  | 1/4 |  |
+| `models[].unique_protein_chains` | integer |  |  | 1/4 |  |
+| `models[].metrics` | array |  | yes | 0/4 |  |
+| `models[].metrics[]` | object |  |  | 0/4 |  |
+| `models[].metrics[].key` | string |  | yes | 0/4 |  |
+| `models[].metrics[].value` | number |  | yes | 0/4 |  |
+| `models[].metrics[].unit` | string or null |  |  | 0/4 |  |
+| `models[].metrics[].software_name` | string |  | yes | 0/4 |  |
+| `models[].metrics[].software_version` | string or null |  |  | 0/4 |  |
+| `models[].metrics[].source_field` | string |  |  | 0/4 |  |
+| `external_refs` | object |  |  | 4/4 | Identifiers outside the registry. |
+| `external_refs.pride` | string |  |  | 2/4 | PRIDE project accession of the deposited data. |
+| `external_refs.massive` | string |  |  | 1/4 | MassIVE dataset accession of the deposited data. |
+| `external_refs.zenodo` | string |  |  | 0/4 | Zenodo record ID of the deposited data. |
+| `external_refs.data_doi` | string |  |  | 0/4 | DOI minted for the dataset itself, when the archive provides one. |
+| `external_refs.doi` | string |  |  | 3/4 | DOI of the associated publication. |
+| `external_refs.pmid` | string |  |  | 3/4 | PubMed ID of the associated publication. |
+| `external_refs.pdb` | string |  |  | 1/4 | PDB ID (structure entries). |
+| `view` | string |  | yes | 4/4 |  |
+| `linked_entries` | array |  |  | 3/4 |  |
+| `linked_entries[]` | object |  |  | 3/4 |  |
+| `linked_entries[].entry` | string |  | yes | 3/4 |  |
+| `linked_entries[].method` | string |  |  | 3/4 |  |
+| `linked_entries[].basis` | string |  | yes | 3/4 |  |
+| `extensions` | array |  | yes | 3/4 | Fields or values not defined in Dynamic PDB v0.2.0. |
+| `extensions[]` | string |  |  | 3/4 |  |
+| `citation` | string |  |  | 4/4 | Citation text of the associated publication. Its DOI and PubMed ID are in external_refs.doi and external_refs.pmid. |
+| `ligands` | array |  |  | 0/4 | CCD codes of small molecules in a reference structure entry (kind structure), water excluded. They need not occur in the HDX samples; a structure ligand absent from the HDX sample is flagged on the site. Ligands in HDX samples are in hdx.samples[].ligand. |
+| `ligands[]` | string |  |  | 0/4 |  |
+| `registration` | object |  |  | 3/4 | How the entry was registered: the archive link, when it was read, and the archive record's title, submitters and publication date as deposited. |
+| `registration.link` | string |  | yes | 3/4 |  |
+| `registration.archive` | one of | PRIDE, MassIVE, Zenodo | yes | 3/4 |  |
+| `registration.accession` | string |  | yes | 3/4 |  |
+| `registration.retrieved` | string |  | yes | 3/4 |  |
+| `registration.title` | string or null |  |  | 3/4 |  |
+| `registration.submitters` | array |  |  | 3/4 |  |
+| `registration.submitters[]` | string |  |  | 3/4 |  |
+| `registration.publication_date` | string or null |  |  | 2/4 |  |
+| `registration.dataset_file` | string |  |  | 3/4 |  |
+| `registration.template_file` | string |  |  | 3/4 |  |
+| `registration.sequence_checks` | array |  |  | 3/4 |  |
+| `registration.sequence_checks[]` | string |  |  | 3/4 |  |
+| `experiment_conditions` | object |  |  | 3/4 | Labeling, quench, digestion, chromatography and instrument conditions, each with its source. The core conditions are required at registration: each holds a value, or null with a reason and an author query. |
+| `experiment_conditions.quench` | object |  | yes | 3/4 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
+| `experiment_conditions.quench.value` | string or number or array or null |  | yes | 3/4 |  |
+| `experiment_conditions.quench.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/4 |  |
+| `experiment_conditions.quench.kind` | string |  |  | 0/4 | Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH. |
+| `experiment_conditions.quench.note` | string |  |  | 0/4 |  |
+| `experiment_conditions.quench.conflict` | string |  |  | 0/4 | The other source's value when the archive record and the paper disagree; both are shown. |
+| `experiment_conditions.quench.inferred` | string |  |  | 0/4 | Why the curator inferred the value; awaits confirmation by the authors. |
+| `experiment_conditions.quench.reason` | string |  |  | 0/4 | Why the value is null. |
+| `experiment_conditions.quench.author_query` | string |  |  | 0/4 | The question put to the authors for a null value. |
+| `experiment_conditions.times_s` | object |  | yes | 3/4 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
+| `experiment_conditions.times_s.value` | string or number or array or null |  | yes | 3/4 |  |
+| `experiment_conditions.times_s.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/4 |  |
+| `experiment_conditions.times_s.kind` | string |  |  | 0/4 | Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH. |
+| `experiment_conditions.times_s.note` | string |  |  | 1/4 |  |
+| `experiment_conditions.times_s.conflict` | string |  |  | 0/4 | The other source's value when the archive record and the paper disagree; both are shown. |
+| `experiment_conditions.times_s.inferred` | string |  |  | 0/4 | Why the curator inferred the value; awaits confirmation by the authors. |
+| `experiment_conditions.times_s.reason` | string |  |  | 0/4 | Why the value is null. |
+| `experiment_conditions.times_s.author_query` | string |  |  | 0/4 | The question put to the authors for a null value. |
+| `experiment_conditions.d2o_percent` | object |  | yes | 3/4 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
+| `experiment_conditions.d2o_percent.value` | string or number or array or null |  | yes | 2/4 |  |
+| `experiment_conditions.d2o_percent.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/4 |  |
+| `experiment_conditions.d2o_percent.kind` | string |  |  | 0/4 | Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH. |
+| `experiment_conditions.d2o_percent.note` | string |  |  | 1/4 |  |
+| `experiment_conditions.d2o_percent.conflict` | string |  |  | 0/4 | The other source's value when the archive record and the paper disagree; both are shown. |
+| `experiment_conditions.d2o_percent.inferred` | string |  |  | 0/4 | Why the curator inferred the value; awaits confirmation by the authors. |
+| `experiment_conditions.d2o_percent.reason` | string |  |  | 1/4 | Why the value is null. |
+| `experiment_conditions.d2o_percent.author_query` | string |  |  | 1/4 | The question put to the authors for a null value. |
+| `experiment_conditions.replicates` | object |  | yes | 3/4 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
+| `experiment_conditions.replicates.value` | string or number or array or null |  | yes | 3/4 |  |
+| `experiment_conditions.replicates.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/4 |  |
+| `experiment_conditions.replicates.kind` | string |  |  | 0/4 | Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH. |
+| `experiment_conditions.replicates.note` | string |  |  | 0/4 |  |
+| `experiment_conditions.replicates.conflict` | string |  |  | 0/4 | The other source's value when the archive record and the paper disagree; both are shown. |
+| `experiment_conditions.replicates.inferred` | string |  |  | 0/4 | Why the curator inferred the value; awaits confirmation by the authors. |
+| `experiment_conditions.replicates.reason` | string |  |  | 0/4 | Why the value is null. |
+| `experiment_conditions.replicates.author_query` | string |  |  | 0/4 | The question put to the authors for a null value. |
+| `experiment_conditions.pH` | object |  | yes | 3/4 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
+| `experiment_conditions.pH.value` | string or number or array or null |  | yes | 3/4 |  |
+| `experiment_conditions.pH.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/4 |  |
+| `experiment_conditions.pH.kind` | string |  |  | 3/4 | Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH. |
+| `experiment_conditions.pH.note` | string |  |  | 0/4 |  |
+| `experiment_conditions.pH.conflict` | string |  |  | 0/4 | The other source's value when the archive record and the paper disagree; both are shown. |
+| `experiment_conditions.pH.inferred` | string |  |  | 0/4 | Why the curator inferred the value; awaits confirmation by the authors. |
+| `experiment_conditions.pH.reason` | string |  |  | 0/4 | Why the value is null. |
+| `experiment_conditions.pH.author_query` | string |  |  | 0/4 | The question put to the authors for a null value. |
+| `experiment_conditions.temperature_C` | object |  | yes | 3/4 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
+| `experiment_conditions.temperature_C.value` | string or number or array or null |  | yes | 2/4 |  |
+| `experiment_conditions.temperature_C.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/4 |  |
+| `experiment_conditions.temperature_C.kind` | string |  |  | 0/4 | Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH. |
+| `experiment_conditions.temperature_C.note` | string |  |  | 0/4 |  |
+| `experiment_conditions.temperature_C.conflict` | string |  |  | 0/4 | The other source's value when the archive record and the paper disagree; both are shown. |
+| `experiment_conditions.temperature_C.inferred` | string |  |  | 0/4 | Why the curator inferred the value; awaits confirmation by the authors. |
+| `experiment_conditions.temperature_C.reason` | string |  |  | 1/4 | Why the value is null. |
+| `experiment_conditions.temperature_C.author_query` | string |  |  | 1/4 | The question put to the authors for a null value. |
+| `checklist` | array |  |  | 3/4 | Reporting items after Masson et al. 2019 (Nat. Methods 16, 595), with value, status and source. |
+| `open_questions` | array |  |  | 3/4 | Questions for the authors about missing or conflicting information. |
+| `open_questions[]` | string |  |  | 3/4 |  |
+| `views` | array |  |  | 3/4 | One data view per protein of the entry (views/<view id>.json). |
+| `license` | string |  | yes | 4/4 | License of this record's metadata and the values computed here, as an SPDX identifier (CC0-1.0 in this registry). SPDX license identifier (https://spdx.org/licenses/), e.g. CC0-1.0 or CC-BY-4.0. |
+| `license_note` | string |  |  | 3/4 | Which license applies to which parts: registry metadata and computed values, deposited files, UniProt-derived fields. |
+| `revisions` | array |  |  | 4/4 | Every revision of the entry, newest last. Each is a fixed file that is never rewritten; the entry ID stays the same. |
+| `revisions[]` | object |  |  | 4/4 |  |
+| `revisions[].revision_number` | integer |  | yes | 4/4 |  |
+| `revisions[].state` | one of | active, archived | yes | 4/4 |  |
+| `revisions[].published_at` | string |  | yes | 4/4 |  |
+| `revisions[].change_summary` | string or null |  | yes | 4/4 |  |
+| `revisions[].file` | string |  | yes | 4/4 | Path of the fixed revision file, entries/<id>/r<N>.json. |
+| `contributors` | array |  |  | 3/4 | People who produced or curated the data. ORCID iDs are recorded when supplied; the archive records do not hold them. |
+| `contributors[]` | object |  |  | 3/4 |  |
+| `contributors[].name` | string |  | yes | 3/4 |  |
+| `contributors[].role` | one of | archive submitter, author, curator, data collector | yes | 3/4 | Role in this entry. 'archive submitter' is the person named on the archive record. |
+| `contributors[].orcid` | string or null |  | yes | 0/4 | ORCID iD as a URL; null when not supplied. |
+| `publisher` | object |  |  | 3/4 | Organization that publishes the registry entry. |
+| `publisher.name` | string |  | yes | 3/4 |  |
+| `publisher.ror` | string or null |  | yes | 0/4 | ROR iD as a URL; null when not supplied. |
 
 ### Data view
 
@@ -1746,8 +1746,8 @@ Every field of the entry and view schemas. Filled: number of current records tha
 | `derivations[].inputs[].artifact` | string |  | yes | 6/6 |  |
 | `derivations[].inputs[].fields` | array |  | yes | 6/6 |  |
 | `derivations[].inputs[].fields[]` | string |  |  | 6/6 |  |
-| `derivations[].inputs[].rows` | array |  | yes | 0/6 |  |
-| `derivations[].inputs[].rows[]` | string or null |  |  | 0/6 |  |
+| `derivations[].inputs[].rows` | array |  | yes | 5/6 |  |
+| `derivations[].inputs[].rows[]` | string or null |  |  | 5/6 |  |
 | `derivations[].runs` | array |  | yes | 6/6 | upstream run chain, raw data first |
 | `derivations[].runs[]` | string |  |  | 6/6 |  |
 | `derivations[].raw` | one of | pipelines, blocked, deposited | yes | 6/6 | regeneration from raw data: needs the upstream pipelines, is blocked because a raw input was not found (displayed as "raw input not found"), or does not apply (deposited file) |
@@ -1773,7 +1773,7 @@ Every field of the entry and view schemas. Filled: number of current records tha
 | `members[].method` | string |  | yes | 6/6 |  |
 | `members[].title` | string |  |  | 6/6 |  |
 | `kind` | one of | intact, peptide |  | 6/6 | intact-protein mHDX-MS view, or peptide-level HDX-MS view |
-| `structures` |  |  |  | 0/6 | peptide-level view field (kind 'peptide'); historical renderer payload. Use peptide_workflow for canonical workflow validation. |
+| `structures` |  |  |  | 5/6 | peptide-level view field (kind 'peptide'); historical renderer payload. Use peptide_workflow for canonical workflow validation. |
 | `time_bins` |  |  |  | 6/6 | peptide-level view field (kind 'peptide'); historical renderer payload. Use peptide_workflow for canonical workflow validation. |
 | `peptides` |  |  |  | 6/6 | peptide-level view field (kind 'peptide'); historical renderer payload. Use peptide_workflow for canonical workflow validation. |
 | `uptake` |  |  |  | 6/6 | peptide-level view field (kind 'peptide'); historical renderer payload. Use peptide_workflow for canonical workflow validation. |

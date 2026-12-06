@@ -283,8 +283,9 @@ export default function Browse() {
         <div className="grid gap-4 lg:grid-cols-2">
           <TypeCard
             title="Differential experiments"
-            available={["Deuterium uptake and peptide coverage", "The differential test, with adjustable criteria", "Projection of classes to residues"]}
-            planned={["Mapping to reference structures"]}
+            available={["Deuterium uptake and peptide coverage", "The differential test, with adjustable criteria", "Projection of classes to residues",
+              `Mapping to reference structures (${stats.structures} of ${stats.entries} entries)`]}
+            planned={["Reference structures for the remaining entries"]}
           >
             A differential experiment compares deuterium uptake of one protein in two states, for example with and without a binding
             partner. Each peptide is classed as <b>protected</b> (lower uptake in the second state), <b>deprotected</b> (higher uptake) or{" "}

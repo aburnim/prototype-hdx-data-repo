@@ -11,7 +11,7 @@ Reads data/raw/ (see fetch.py) and writes, under web/public/:
   entries/<id>.json              entry records (schema/hdx_entry.v0.3.json)
   views/<view>.json              cross-entry views (schema/hdx_view.v0.3.json)
   tables/<id>/*.csv              canonical workflow tables referenced by the records (workflow_v03.py)
-  structures/<pdb>.cif           reference coordinates (none in v0.3)
+  structures/<pdb>.cif           reference coordinates (copies of the pinned RCSB files)
 
     python pipeline/build_entries.py
 """
@@ -102,24 +102,47 @@ def lock_uri(key: str) -> str:
 # --- sources ---------------------------------------------------------------------------
 
 
-def read_structure(pdb: str) -> dict:
+def structure_entities(block) -> list[dict]:
+    """Polymer entities of a structure: id, description, UniProt accession (_struct_ref, UNP)
+    and author chain IDs in file order."""
+    desc = {r[0]: gemmi.cif.as_string(r[1]) for r in block.find("_entity.", ["id", "pdbx_description"])}
+    unp = {r[0]: gemmi.cif.as_string(r[2]) for r in block.find("_struct_ref.", ["entity_id", "db_name", "pdbx_db_accession"])
+           if gemmi.cif.as_string(r[1]) == "UNP"}
+    seq = {r[0]: gemmi.cif.as_string(r[1]).replace("\n", "") for r in block.find("_entity_poly.", ["entity_id", "pdbx_seq_one_letter_code_can"])}
+    chains: dict[str, list[str]] = {}
+    for r in block.find("_pdbx_poly_seq_scheme.", ["entity_id", "pdb_strand_id"]):
+        if r[1] not in chains.setdefault(r[0], []):
+            chains[r[0]].append(r[1])
+    return [{"id": e, "description": desc.get(e), "uniprot": unp.get(e), "sequence": seq.get(e, ""), "chains": c} for e, c in chains.items()]
+
+
+def read_structure(pdb: str, uniprot: str | None = None) -> dict:
+    """The chain of a structure that represents one protein: the first author chain of the
+    entity mapped to `uniprot` in _struct_ref (or the first chain when no accession is given).
+    Other chains of that entity are recorded as copies."""
     path = RAW / f"{pdb}.cif"
     block = gemmi.cif.read(str(path)).sole_block()
-    scheme = block.find("_pdbx_poly_seq_scheme.", ["asym_id", "seq_id", "mon_id", "pdb_seq_num", "pdb_strand_id"])
-    chain_id = scheme[0][4]
+    entities = structure_entities(block)
+    if uniprot is None:
+        entity = entities[0]
+    else:
+        entity = next((e for e in entities if e["uniprot"] == uniprot), None)
+        if entity is None:
+            raise SystemExit(f"{pdb}: no polymer entity maps to UniProt {uniprot} (_struct_ref)")
+    chain_id = entity["chains"][0]
+    scheme = block.find("_pdbx_poly_seq_scheme.", ["asym_id", "seq_id", "mon_id", "pdb_seq_num", "pdb_strand_id", "auth_seq_num"])
     positions = [
         {"pos": int(r[1]), "compId": r[2], "letter": gemmi.find_tabulated_residue(r[2]).one_letter_code.upper(),
-         "seq": int(r[3]), "label_asym_id": r[0]}
+         "seq": int(r[3]), "label_asym_id": r[0], "modeled": r[5] != "?"}
         for r in scheme
         if r[4] == chain_id
     ]
     pos_of = {p["seq"]: p["pos"] for p in positions}
     secondary = [
-        {"start": pos_of[int(r[0])], "end": pos_of[int(r[1])], "kind": "helix"}
-        for r in block.find("_struct_conf.", ["beg_auth_seq_id", "end_auth_seq_id"])
-    ] + [
-        {"start": pos_of[int(r[0])], "end": pos_of[int(r[1])], "kind": "strand"}
-        for r in block.find("_struct_sheet_range.", ["beg_auth_seq_id", "end_auth_seq_id"])
+        {"start": pos_of[int(r[1])], "end": pos_of[int(r[2])], "kind": kind}
+        for cat, kind in (("_struct_conf.", "helix"), ("_struct_sheet_range.", "strand"))
+        for r in block.find(cat, ["beg_auth_asym_id", "beg_auth_seq_id", "end_auth_seq_id"])
+        if r[0] == chain_id and int(r[1]) in pos_of and int(r[2]) in pos_of
     ]
     secondary.sort(key=lambda s: s["start"])
     st = gemmi.read_structure(str(path))
@@ -128,10 +151,14 @@ def read_structure(pdb: str) -> dict:
     return {
         "chain": {
             "id": chain_id,
-            "entity_description": gemmi.cif.as_string(block.find_value("_entity.pdbx_description") or "") or None,
+            "entity_description": entity["description"],
             "positions": [{k: p[k] for k in ("pos", "compId", "letter", "seq")} for p in positions],
             "secondary": secondary,
         },
+        "entity": entity["id"],
+        "copies": entity["chains"],
+        "entities": entities,
+        "unique_protein_chains": sum(len(e["chains"]) for e in entities),
         "label_asym_id": positions[0]["label_asym_id"],
         "title": gemmi.cif.as_string(block.find_value("_struct.title")),
         "method": gemmi.cif.as_string(block.find_value("_exptl.method")),
@@ -143,8 +170,74 @@ def read_structure(pdb: str) -> dict:
         "ligands": sorted({gemmi.cif.as_string(r[0]) for r in block.find("_pdbx_nonpoly_scheme.", ["mon_id"])} - {"HOH"}),
         "uniprot": sorted({gemmi.cif.as_string(r[1]) for r in block.find("_struct_ref.", ["db_name", "pdbx_db_accession"])
                            if gemmi.cif.as_string(r[0]) == "UNP"}),
-        "resolution": num(gemmi.cif.as_string(block.find_value("_refine.ls_d_res_high") or "")) if block.find_value("_refine.ls_d_res_high") else None,
+        "resolution": structure_resolution(block),
     }
+
+
+def structure_resolution(block) -> float | None:
+    """Resolution in Å: _refine.ls_d_res_high (X-ray) or _em_3d_reconstruction.resolution (EM)."""
+    for tag in ("_refine.ls_d_res_high", "_em_3d_reconstruction.resolution"):
+        v = block.find_value(tag)
+        if v and gemmi.cif.as_string(v) not in ("?", "."):
+            return num(gemmi.cif.as_string(v))
+    return None
+
+
+def contacts(pdb: str, chain_id: str, label_to_pos: dict[int, int], role_of, cutoff: float) -> list[dict]:
+    """Residues of one chain within `cutoff` Å (heavy atoms, same model, no symmetry mates) of
+    each other component of the structure: every non-polymer component (by CCD code) and every
+    other polymer chain, grouped by entity. Contacts are returned in construct positions via
+    `label_to_pos` (label_seq_id -> construct position). `role_of(kind, key, entity)` labels each
+    partner relative to the HDX sample. A contact marks proximity in the deposited model; it is
+    not an HDX observation."""
+    path = RAW / f"{pdb}.cif"
+    block = gemmi.cif.read(str(path)).sole_block()
+    names = dict(zip(block.find_values("_chem_comp.id"), block.find_values("_chem_comp.name")))
+    entities = {e["id"]: e for e in structure_entities(block)}
+    entity_of_chain = {c: e["id"] for e in entities.values() for c in e["chains"]}
+    st = gemmi.read_structure(str(path))
+    st.setup_entities()
+    model = st[0]
+    ns = gemmi.NeighborSearch(model, st.cell, 6).populate()
+    own = entity_of_chain[chain_id]
+    found: dict[tuple, dict] = {}
+    for ch in model:
+        for res in ch:
+            if res.entity_type == gemmi.EntityType.NonPolymer:
+                key = ("ligand", res.name)
+            elif res.entity_type == gemmi.EntityType.Polymer and ch.name != chain_id:
+                ent = entity_of_chain.get(ch.name)
+                key = ("copy", ent) if ent == own else ("polymer", ent)
+            else:
+                continue
+            hit = set()
+            for atom in res:
+                if atom.is_hydrogen():
+                    continue
+                for mark in ns.find_atoms(atom.pos, "\0", radius=cutoff):
+                    cra = mark.to_cra(model)
+                    if (cra.chain.name != chain_id or cra.residue.entity_type != gemmi.EntityType.Polymer
+                            or cra.atom.is_hydrogen() or cra.atom.pos.dist(atom.pos) > cutoff):
+                        continue
+                    hit.add(cra.residue.label_seq)
+            if hit:
+                f = found.setdefault(key, {"label_seq": set(), "instances": set()})
+                f["label_seq"] |= hit
+                f["instances"].add(ch.name if key[0] != "ligand" else (ch.name, res.seqid.num))
+    out = []
+    for (kind, k), f in sorted(found.items(), key=lambda kv: (kv[0][0] != "polymer", str(kv[0][1]))):
+        if kind == "ligand":
+            name, label, ent = gemmi.cif.as_string(names.get(k, "")).lower() or None, k, None
+        else:
+            ent = entities[k]
+            name = ent["description"] + (" (other copy in the structure)" if kind == "copy" else "")
+            label = ent["description"] if kind == "polymer" else f"{ent['description']} (copy)"
+        out.append({"ccd": k if kind == "ligand" else f"entity_{k}", "label": label, "kind": "ligand" if kind == "ligand" else "polymer",
+                    "name": name, "role": role_of(kind, k, ent), "chains": sorted(c for c in f["instances"] if isinstance(c, str)),
+                    "instances": len(f["instances"]),
+                    "contacts": sorted(label_to_pos[s] for s in f["label_seq"] if s in label_to_pos),
+                    "unmapped_label_seq_ids": sorted(s for s in f["label_seq"] if s not in label_to_pos)})
+    return out
 
 
 # --- sequences: alignment and UniProt --------------------------------------------------
@@ -219,10 +312,12 @@ def structure_record(pdb: str, struct: dict, entry_id: str, view_id: str, linked
         "schema_version": VERSION, "id": entry_id, "kind": "structure", "state": "active", "revision": revision,
         "title": struct["title"],
         "method": struct["method"],
-        "method_source": "mmCIF _exptl.method",
-        "polymer_entities": [{"id": "pe_1", "description": struct["chain"]["entity_description"] or "deposited construct",
-                              "construct": None, "sequence": struct["sequence"], "source_organisms": [], "mutations": [],
-                              "uniprot_mappings": []}],
+        "method_source": "PDB", "license": "CC0-1.0",
+        "polymer_entities": [{"id": f"pe_{e['id']}", "description": e["description"] or "deposited construct",
+                              "construct": f"PDB {pdb} entity {e['id']}, chains {', '.join(e['chains'])}", "sequence": e["sequence"],
+                              "source_organisms": [], "mutations": [],
+                              "uniprot_mappings": [{"accession": e["uniprot"], "source": "mmCIF _struct_ref"}] if e["uniprot"] else []}
+                             for e in struct["entities"]],
         "ligands": struct["ligands"],
         "resolution": struct["resolution"],
         "artifacts": [
@@ -235,7 +330,7 @@ def structure_record(pdb: str, struct: dict, entry_id: str, view_id: str, linked
             "id": f"{entry_id}_m_001", "revision_number": 1, "title": f"Deposited model (PDB {pdb})",
             "model_type": "Deposited", "purpose": "Reference", "model_source": "pdb", "authors": [],
             "primary_artifact": "a_pdb", "ensemble_members": struct["n_models"],
-            "atom_count": struct["atom_count"], "modeled_residues": struct["modeled_residues"], "unique_protein_chains": 1,
+            "atom_count": struct["atom_count"], "modeled_residues": struct["modeled_residues"], "unique_protein_chains": struct["unique_protein_chains"],
             "metrics": [],
         }],
         "external_refs": {"pdb": pdb},
@@ -306,6 +401,16 @@ def main() -> None:
                  for e in entry["polymer_entities"] if e.get("authors_agreement")]
         print(f"{entry['id']} {entry['title'][:60]:60s} views={len(views)} peptides={[v['summary']['n_peptides'] for v in views]}"
               + (f" authors' calls reproduced {agree}" if agree else ""))
+    # reference structures: one entry per PDB ID, linked from every HDX entry that maps to it
+    for pdb, reg in build_registered.STRUCTURES.items():
+        rec = structure_record(pdb, reg["struct"], reg["entry"], reg["view"], reg["linked"], reg["citation"], REVISION)
+        revisions.assign(rec, [], OUT)
+        errors = validate_hdx_v03.validate_record(rec)
+        if errors:
+            raise SystemExit(f"{rec['id']}: schema 0.3.0 validation failed:\n  " + "\n  ".join(errors[:20]))
+        (OUT / "entries" / f"{rec['id']}.json").write_text(json.dumps(rec, separators=(",", ":")))
+        shutil.copyfile(RAW / f"{pdb}.cif", OUT / "structures" / f"{pdb}.cif")
+        print(f"{rec['id']} PDB {pdb}: {rec['title'][:60]} linked={[l['entry'] for l in reg['linked']]}")
     build_registered.be.save_ledger()  # build_registered minted the IDs in its own import of this module
     revisions.save()
     for f in ("hdx_entry.v0.2.json", "hdx_view.v0.2.json", "hdx_entry.v0.3.json", "hdx_view.v0.3.json"):

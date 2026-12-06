@@ -1,6 +1,7 @@
 {
   "note": "Permanent entry and view IDs, minted once at registration (pipeline/build_entries.py: mint_id). Never edit an existing line: an ID does not change when an entry is revised. Remove nothing.",
   "ids": {
+    "9OT6|structure": "hdx_zopo1y6x",
     "MSV000094133|KD-FL|HDX-MS peptide": "hdx_02vo199i",
     "MSV000094133|KD-FL|Q92918|view": "view_b4phbzlp",
     "PXD066213|DAHDX1|HDX-MS peptide": "hdx_93bp9inz",

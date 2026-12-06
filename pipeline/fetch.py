@@ -42,6 +42,19 @@ SOURCES = [
         ("Q9BYI3", "HYCCI_HUMAN", "hyccin (FAM126A), human"),
         ("Q92918", "M4K1_HUMAN", "mitogen-activated protein kinase kinase kinase kinase 1 (HPK1), human"),
     ]
+] + [
+    # Reference structures (L3: mapping to structural models). wwPDB coordinates are CC0.
+    {
+        "id": f"pdb_{pdb.lower()}",
+        "file": f"{pdb}.cif",
+        "url": f"https://files.rcsb.org/download/{pdb}.cif",
+        "license": "CC0-1.0",
+        "level": "reference",
+        "title": f"PDB {pdb}, {desc}",
+    }
+    for pdb, desc in [
+        ("9OT6", "cryo-EM structure of the PI4KA complex (PI4KA, TTC7B, FAM126A) bound to the F3IN nanobody"),
+    ]
 ]
 
 # Code is pinned by commit, not downloaded: the lock records what was current when fetched.

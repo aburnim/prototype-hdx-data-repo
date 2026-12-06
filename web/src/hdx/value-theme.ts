@@ -14,9 +14,13 @@ import { MISSING_COLOR } from "./colors";
 // Residues missing from the table get MISSING_COLOR: no value is shown as no value.
 
 let table = new Map<string, number>();
+// fallback per chain: other chains of a complex are drawn in their own light color, so they
+// are not mistaken for residues of the mapped protein that have no value
+let chainColors = new Map<string, number>();
 
-export function setResidueColors(next: Map<string, number>): void {
+export function setResidueColors(next: Map<string, number>, perChain: Map<string, number> = new Map()): void {
   table = next;
+  chainColors = perChain;
 }
 
 function residueColor(unit: Unit, element: ElementIndex): Color {
@@ -26,7 +30,7 @@ function residueColor(unit: Unit, element: ElementIndex): Color {
   const seq = StructureProperties.residue.auth_seq_id(loc);
   const rawIns = StructureProperties.residue.pdbx_PDB_ins_code(loc);
   const ins = rawIns === "?" || rawIns === "." ? "" : (rawIns ?? "");
-  const c = table.get(`${chain}|${seq}|${ins}`);
+  const c = table.get(`${chain}|${seq}|${ins}`) ?? chainColors.get(chain);
   return Color(c ?? MISSING_COLOR);
 }
 

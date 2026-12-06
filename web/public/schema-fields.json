@@ -9,8 +9,8 @@
    "allowed": null,
    "required": true,
    "description": "Version of the record format (MAJOR.MINOR.PATCH). A minor version adds fields; a major version removes or redefines fields. It describes the file layout, not the data, and changes only when the schema changes.",
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -19,8 +19,8 @@
    "allowed": null,
    "required": true,
    "description": "Registry identifier of the entry, minted once at registration and stored in pipeline/ids.json. It never changes: new revisions and changes to data or metadata keep it. Only a new experiment receives a new ID.",
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -32,8 +32,8 @@
    ],
    "required": true,
    "description": "hdx: an HDX-MS experiment. structure: a reference structure, kept as its own entry, linked from HDX entries and updated independently. An HDX entry does not require a structure; without one, values are drawn on the sequence.",
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -46,8 +46,8 @@
    ],
    "required": true,
    "description": "Lifecycle of the entry ID. new: registered, no active revision yet. active: has an active revision, shown on the site. deleted: withdrawn; the ID is kept and never reused.",
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -56,8 +56,8 @@
    "allowed": null,
    "required": true,
    "description": "Version of the entry's content. A new revision is made when any stored value, condition, file or analysis parameter changes; changes to site wording do not make one. The active revision is shown by default; earlier revisions stay listed and viewable, marked superseded.",
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -66,8 +66,8 @@
    "allowed": null,
    "required": true,
    "description": "Sequence number of the revision, starting at 1.",
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -76,8 +76,8 @@
    "allowed": null,
    "required": true,
    "description": "The revision this one replaces; null for the first.",
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -92,8 +92,8 @@
    ],
    "required": true,
    "description": "Review status of the revision. pending: drafted. in_review: under review. active: the revision shown on the site (one per entry). rejected: not accepted. archived: superseded by a later active revision; still viewable.",
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -102,8 +102,8 @@
    "allowed": null,
    "required": false,
    "description": "Date the revision was published (ISO 8601).",
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -112,8 +112,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -122,8 +122,8 @@
    "allowed": null,
    "required": false,
    "description": "Git commit of this repository's code that built the revision (https://github.com/aburnim/prototype-hdx-data-repo).",
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -136,8 +136,8 @@
    ],
    "required": false,
    "description": "Whether the build ran on committed code.",
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -146,8 +146,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -162,8 +162,8 @@
    ],
    "required": true,
    "description": "Experimental technique. HDX entries: HDX-MS (peptide level) or HDX-MS (intact protein). Structure entries: the PDBx/mmCIF _exptl.method value.",
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -177,8 +177,8 @@
    ],
    "required": false,
    "description": "Where the method was read: the archive record (PRIDE, MassIVE, Zenodo), the paper, the PDB entry (_exptl.method), or the curator.",
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -187,8 +187,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -197,8 +197,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -207,8 +207,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -217,8 +217,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -227,8 +227,8 @@
    "allowed": null,
    "required": false,
    "description": "Curator's description of the measured construct and where each part was read (deposited FASTA, paper). The measured sequence is in sequence.",
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -237,8 +237,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -248,7 +248,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -258,7 +258,7 @@
    "required": true,
    "description": "Substitutions relative to UniProt, written UniProt residue, UniProt position, measured residue (e.g. T165E); positions use UniProt numbering.",
    "filled": 1,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -268,7 +268,7 @@
    "required": false,
    "description": null,
    "filled": 1,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -277,8 +277,8 @@
    "allowed": null,
    "required": true,
    "description": "Construct-to-UniProt correspondence: accession, mapped ranges in both numberings, and substitutions. Computed by aligning the measured sequence to the pinned UniProt sequence (matching blocks longer than 5 residues).",
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -288,7 +288,7 @@
    "required": false,
    "description": "Extension: HDX experimental block, one record per sample (construct, replicate, labeling conditions), modeled on crystallography.crystals[].",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -298,7 +298,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -308,7 +308,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -318,7 +318,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -328,7 +328,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -338,7 +338,7 @@
    "required": false,
    "description": "index of the measurement within its construct, or 'mean'",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -348,7 +348,7 @@
    "required": false,
    "description": "source rows a mean averages, identified by recomputation",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -358,7 +358,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -368,7 +368,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -378,7 +378,7 @@
    "required": false,
    "description": "the averaged measurements differ in pH, temperature or buffer",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -388,7 +388,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -398,7 +398,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -408,7 +408,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -418,7 +418,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -428,7 +428,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -438,7 +438,7 @@
    "required": false,
    "description": null,
    "filled": 2,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -448,7 +448,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -458,7 +458,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -468,7 +468,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -478,7 +478,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -488,7 +488,7 @@
    "required": false,
    "description": "Extension: peptide count and coverage, with the identification run (L1a).",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -498,7 +498,7 @@
    "required": false,
    "description": "Peptide HDX workflow. Every stage has an explicit reporting/performance status, including absent controls or analyses. Raw instrument files remain entry artifacts at L0. Not recorded does not mean not performed.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -508,7 +508,7 @@
    "required": true,
    "description": "L1a identification of peptides before deuterated uptake analysis. Recorded means some evidence is available, not that all metadata are known. Search settings are distinct from acceptance thresholds.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -523,7 +523,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -533,7 +533,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -543,7 +543,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -553,7 +553,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -563,7 +563,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -573,7 +573,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -583,7 +583,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -593,7 +593,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -603,7 +603,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -613,7 +613,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -623,7 +623,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -633,7 +633,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -643,7 +643,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -657,7 +657,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -667,7 +667,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -677,7 +677,7 @@
    "required": false,
    "description": "One actual tool and its role. Version may be null when not recorded. A repository commit must not be assigned to other tools in the same workflow.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -687,7 +687,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -697,7 +697,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -707,7 +707,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -717,7 +717,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -727,7 +727,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -737,7 +737,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -747,7 +747,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -757,7 +757,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -767,7 +767,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -777,7 +777,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -787,7 +787,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -797,7 +797,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -807,7 +807,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -817,7 +817,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -827,7 +827,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -837,7 +837,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -847,7 +847,7 @@
    "required": false,
    "description": "Declared acceptance or statistical rule, not a schema-selected scientific threshold. Null means the threshold was not recorded.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -857,7 +857,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -876,7 +876,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -886,7 +886,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -896,7 +896,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -906,7 +906,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -916,7 +916,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -926,7 +926,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -936,7 +936,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -946,7 +946,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -956,7 +956,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -966,7 +966,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -976,7 +976,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -986,7 +986,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -999,7 +999,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1009,7 +1009,7 @@
    "required": false,
    "description": "Curation or envelope review history. A CLEANED filename alone does not establish the reviewer, criteria or individual decisions.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1023,7 +1023,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1033,7 +1033,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1043,7 +1043,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1053,7 +1053,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1063,7 +1063,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1073,7 +1073,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1083,7 +1083,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1093,7 +1093,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1103,7 +1103,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1113,7 +1113,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1123,7 +1123,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1133,7 +1133,7 @@
    "required": false,
    "description": "Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1143,7 +1143,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1153,7 +1153,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1163,7 +1163,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1173,7 +1173,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1183,7 +1183,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1193,7 +1193,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1203,7 +1203,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1213,7 +1213,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1223,7 +1223,7 @@
    "required": false,
    "description": "L1a map row in one-based inclusive construct numbering. Preserve excluded candidates. Evidence can select MS/MS scans, scores and source identification rows.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1233,7 +1233,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1243,7 +1243,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1253,7 +1253,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1263,7 +1263,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1273,7 +1273,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1283,7 +1283,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1293,7 +1293,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1303,7 +1303,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1313,7 +1313,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1323,7 +1323,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1333,7 +1333,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1343,7 +1343,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1353,7 +1353,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1363,7 +1363,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1373,7 +1373,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1388,7 +1388,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1398,7 +1398,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1408,7 +1408,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1418,7 +1418,7 @@
    "required": true,
    "description": "L1b upstream extraction and evaluation of deuterated envelopes, before charge merging. Record software for each actual role and decisions for rejected envelopes.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1433,7 +1433,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1443,7 +1443,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1453,7 +1453,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1463,7 +1463,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1473,7 +1473,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1483,7 +1483,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1493,7 +1493,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1503,7 +1503,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1513,7 +1513,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1523,7 +1523,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1533,7 +1533,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1543,7 +1543,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1553,7 +1553,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1563,7 +1563,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1573,7 +1573,7 @@
    "required": false,
    "description": "One actual tool and its role. Version may be null when not recorded. A repository commit must not be assigned to other tools in the same workflow.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1583,7 +1583,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1593,7 +1593,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1603,7 +1603,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1613,7 +1613,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1623,7 +1623,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1633,7 +1633,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1643,7 +1643,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1653,7 +1653,7 @@
    "required": false,
    "description": "Declared acceptance or statistical rule, not a schema-selected scientific threshold. Null means the threshold was not recorded.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1663,7 +1663,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1682,7 +1682,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1692,7 +1692,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1702,7 +1702,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1712,7 +1712,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1722,7 +1722,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1732,7 +1732,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1742,7 +1742,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1752,7 +1752,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1762,7 +1762,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1772,7 +1772,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1782,7 +1782,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1792,7 +1792,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1805,7 +1805,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1815,7 +1815,7 @@
    "required": false,
    "description": "Curation or envelope review history. A CLEANED filename alone does not establish the reviewer, criteria or individual decisions.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1829,7 +1829,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1839,7 +1839,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1849,7 +1849,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1859,7 +1859,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1869,7 +1869,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1879,7 +1879,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1889,7 +1889,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1899,7 +1899,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1909,7 +1909,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1919,7 +1919,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1929,7 +1929,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1939,7 +1939,7 @@
    "required": false,
    "description": "Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1949,7 +1949,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1959,7 +1959,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1969,7 +1969,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1979,7 +1979,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1989,7 +1989,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -1999,7 +1999,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2009,7 +2009,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2019,7 +2019,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2029,7 +2029,7 @@
    "required": false,
    "description": "L1b per-charge envelope evidence. Null time with explicit control_type replaces infinite time. Preserve rejected envelopes and their evidence.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2039,7 +2039,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2049,7 +2049,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2059,7 +2059,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2069,7 +2069,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2079,7 +2079,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2089,7 +2089,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2105,7 +2105,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2115,7 +2115,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2125,7 +2125,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2135,7 +2135,7 @@
    "required": true,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2145,7 +2145,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2155,7 +2155,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2165,7 +2165,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2175,7 +2175,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2185,7 +2185,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2195,7 +2195,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2205,7 +2205,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2215,7 +2215,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2225,7 +2225,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2235,7 +2235,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2245,7 +2245,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2255,7 +2255,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2265,7 +2265,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2275,7 +2275,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2290,7 +2290,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2300,7 +2300,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2310,7 +2310,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2320,7 +2320,7 @@
    "required": true,
    "description": "L1b uptake by state, time, replicate and peptide after charge merging; retain per-charge evidence upstream.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2335,7 +2335,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2345,7 +2345,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2355,7 +2355,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2365,7 +2365,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2375,7 +2375,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2385,7 +2385,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2395,7 +2395,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2405,7 +2405,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2415,7 +2415,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2425,7 +2425,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2435,7 +2435,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2445,7 +2445,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2455,7 +2455,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2465,7 +2465,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2475,7 +2475,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2485,7 +2485,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2495,7 +2495,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2505,7 +2505,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2515,7 +2515,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2525,7 +2525,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2535,7 +2535,7 @@
    "required": false,
    "description": "Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2545,7 +2545,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2555,7 +2555,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2565,7 +2565,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2575,7 +2575,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2585,7 +2585,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2595,7 +2595,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2605,7 +2605,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2615,7 +2615,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2625,7 +2625,7 @@
    "required": false,
    "description": "L1b charges-merged observation. State, actual time, replicate and peptide remain explicit. Null uptake is missing, never replaced by zero.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2635,7 +2635,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2645,7 +2645,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2655,7 +2655,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2665,7 +2665,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2675,7 +2675,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2685,7 +2685,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2695,7 +2695,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2705,7 +2705,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2715,7 +2715,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2725,7 +2725,7 @@
    "required": true,
    "description": "Envelope rows merged into this value; empty when per-charge envelope rows are not normalized (envelope processing not recorded).",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2735,7 +2735,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2745,7 +2745,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2759,7 +2759,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2769,7 +2769,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2779,7 +2779,7 @@
    "required": true,
    "description": "L1c optional maximally labeled controls, alternative maximum-uptake estimates or internal reporter metadata. If absent, explicitly report not performed or not recorded.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2794,7 +2794,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2804,7 +2804,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2814,7 +2814,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2824,7 +2824,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2834,7 +2834,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2844,7 +2844,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2854,7 +2854,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2864,7 +2864,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2874,7 +2874,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2884,7 +2884,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2894,7 +2894,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2904,7 +2904,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2914,7 +2914,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2930,7 +2930,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2940,7 +2940,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2950,7 +2950,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2960,7 +2960,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2970,7 +2970,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2980,7 +2980,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -2990,7 +2990,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3000,7 +3000,7 @@
    "required": false,
    "description": "Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3010,7 +3010,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3020,7 +3020,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3030,7 +3030,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3040,7 +3040,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3050,7 +3050,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3060,7 +3060,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3070,7 +3070,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3080,7 +3080,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3090,7 +3090,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3100,7 +3100,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3110,7 +3110,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3120,7 +3120,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3130,7 +3130,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3140,7 +3140,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3150,7 +3150,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3165,7 +3165,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3175,7 +3175,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3185,7 +3185,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3195,7 +3195,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3205,7 +3205,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3215,7 +3215,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3225,7 +3225,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3235,7 +3235,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3245,7 +3245,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3255,7 +3255,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3265,7 +3265,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3275,7 +3275,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3285,7 +3285,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3295,7 +3295,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3305,7 +3305,7 @@
    "required": true,
    "description": "L1d calibration branches. Each correction has a separate run and parameters. Corrections never overwrite inputs.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3320,7 +3320,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3330,7 +3330,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3340,7 +3340,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3350,7 +3350,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3360,7 +3360,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3370,7 +3370,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3380,7 +3380,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3390,7 +3390,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3400,7 +3400,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3410,7 +3410,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3420,7 +3420,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3430,7 +3430,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3440,7 +3440,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3450,7 +3450,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3460,7 +3460,7 @@
    "required": false,
    "description": "L1d separate correction execution. Distinct input/output selectors are required even within one file. Original uncorrected measurements remain addressable. Reanalysis uses retained inputs; an algebraic inverse is not promised.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3470,7 +3470,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3480,7 +3480,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3494,7 +3494,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3504,7 +3504,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3514,7 +3514,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3524,7 +3524,7 @@
    "required": true,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3534,7 +3534,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3544,7 +3544,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3554,7 +3554,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3564,7 +3564,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3574,7 +3574,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3584,7 +3584,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3594,7 +3594,7 @@
    "required": true,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3604,7 +3604,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3614,7 +3614,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3624,7 +3624,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3634,7 +3634,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3644,7 +3644,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3654,7 +3654,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3664,7 +3664,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3674,7 +3674,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3684,7 +3684,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3694,7 +3694,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3704,7 +3704,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3714,7 +3714,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3724,7 +3724,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3734,7 +3734,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3744,7 +3744,7 @@
    "required": true,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3754,7 +3754,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3764,7 +3764,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3774,7 +3774,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3784,7 +3784,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3794,7 +3794,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3804,7 +3804,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3814,7 +3814,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3824,7 +3824,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3834,7 +3834,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3844,7 +3844,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3854,7 +3854,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3864,7 +3864,7 @@
    "required": true,
    "description": "Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3874,7 +3874,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3884,7 +3884,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3894,7 +3894,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3904,7 +3904,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3914,7 +3914,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3924,7 +3924,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3934,7 +3934,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3944,7 +3944,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3954,7 +3954,7 @@
    "required": false,
    "description": "A separate L1d observation with explicit L1b parent. Unit and calibration scale must be stated.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3964,7 +3964,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3974,7 +3974,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3984,7 +3984,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -3994,7 +3994,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4004,7 +4004,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4014,7 +4014,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4024,7 +4024,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4034,7 +4034,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4044,7 +4044,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4054,7 +4054,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4064,7 +4064,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4074,7 +4074,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4084,7 +4084,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4094,7 +4094,7 @@
    "required": true,
    "description": "L1 technical reproducibility of measurements, separate from L2 validity and differential inference.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4109,7 +4109,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4119,7 +4119,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4129,7 +4129,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4139,7 +4139,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4149,7 +4149,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4159,7 +4159,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4169,7 +4169,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4179,7 +4179,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4189,7 +4189,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4199,7 +4199,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4209,7 +4209,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4219,7 +4219,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4229,7 +4229,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4239,7 +4239,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4254,7 +4254,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4264,7 +4264,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4274,7 +4274,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4284,7 +4284,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4294,7 +4294,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4304,7 +4304,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4314,7 +4314,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4324,7 +4324,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4334,7 +4334,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4344,7 +4344,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4354,7 +4354,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4364,7 +4364,7 @@
    "required": false,
    "description": "Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4374,7 +4374,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4384,7 +4384,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4394,7 +4394,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4404,7 +4404,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4414,7 +4414,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4424,7 +4424,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4434,7 +4434,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4444,7 +4444,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4454,7 +4454,7 @@
    "required": false,
    "description": "L1 technical reproducibility cell. Replicate counts must describe independent experimental units, not charge states.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4464,7 +4464,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4474,7 +4474,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4484,7 +4484,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4494,7 +4494,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4504,7 +4504,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4514,7 +4514,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4524,7 +4524,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4534,7 +4534,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4544,7 +4544,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4554,7 +4554,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4564,7 +4564,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4574,7 +4574,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4584,7 +4584,7 @@
    "required": true,
    "description": "L2 valid/excluded/not-tested decisions about L1 measurements. Significance is not a validity filter.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4599,7 +4599,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4609,7 +4609,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4619,7 +4619,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4629,7 +4629,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4639,7 +4639,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4649,7 +4649,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4659,7 +4659,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4669,7 +4669,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4679,7 +4679,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4689,7 +4689,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4699,7 +4699,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4709,7 +4709,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4719,7 +4719,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4729,7 +4729,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4739,7 +4739,7 @@
    "required": false,
    "description": "Declared acceptance or statistical rule, not a schema-selected scientific threshold. Null means the threshold was not recorded.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4749,7 +4749,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4768,7 +4768,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4778,7 +4778,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4788,7 +4788,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4798,7 +4798,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4808,7 +4808,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4818,7 +4818,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4828,7 +4828,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4838,7 +4838,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4848,7 +4848,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4858,7 +4858,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4868,7 +4868,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4878,7 +4878,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4891,7 +4891,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4901,7 +4901,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4911,7 +4911,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4921,7 +4921,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4931,7 +4931,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4941,7 +4941,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4951,7 +4951,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4961,7 +4961,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4971,7 +4971,7 @@
    "required": false,
    "description": "Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4981,7 +4981,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -4991,7 +4991,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5001,7 +5001,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5011,7 +5011,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5021,7 +5021,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5031,7 +5031,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5041,7 +5041,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5051,7 +5051,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5061,7 +5061,7 @@
    "required": false,
    "description": "L2 validity decision about an L1 observation. An accepted observation may still have no significant differential result.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5071,7 +5071,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5085,7 +5085,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5095,7 +5095,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5105,7 +5105,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5115,7 +5115,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5125,7 +5125,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5135,7 +5135,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5145,7 +5145,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5155,7 +5155,7 @@
    "required": true,
    "description": "L2 differential testing and peptide classification from stated input validity decisions and uptake version. Does not claim mechanical rigidity or validated error control.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5170,7 +5170,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5180,7 +5180,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5190,7 +5190,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5200,7 +5200,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5210,7 +5210,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5220,7 +5220,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5230,7 +5230,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5240,7 +5240,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5250,7 +5250,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5260,7 +5260,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5270,7 +5270,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5280,7 +5280,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5290,7 +5290,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5303,7 +5303,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5313,7 +5313,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5323,7 +5323,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5333,7 +5333,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5343,7 +5343,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5357,7 +5357,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5367,7 +5367,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5377,7 +5377,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5387,7 +5387,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5397,7 +5397,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5407,7 +5407,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5417,7 +5417,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5427,7 +5427,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5437,7 +5437,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5447,7 +5447,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5457,7 +5457,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5467,7 +5467,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5477,7 +5477,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5487,7 +5487,7 @@
    "required": false,
    "description": "Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5497,7 +5497,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5507,7 +5507,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5517,7 +5517,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5527,7 +5527,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5537,7 +5537,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5547,7 +5547,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5557,7 +5557,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5567,7 +5567,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5577,7 +5577,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5587,7 +5587,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5597,7 +5597,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5607,7 +5607,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5617,7 +5617,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5627,7 +5627,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5637,7 +5637,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5647,7 +5647,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5657,7 +5657,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5667,7 +5667,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5677,7 +5677,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5687,7 +5687,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5703,7 +5703,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5713,7 +5713,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5723,7 +5723,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5733,7 +5733,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5743,7 +5743,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5753,7 +5753,7 @@
    "required": true,
    "description": "L2 residue projection from overlapping peptides in construct coordinates, independent of any structure. Resolution remains limited by peptides and the projection model.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5768,7 +5768,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5778,7 +5778,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5788,7 +5788,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5798,7 +5798,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5808,7 +5808,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5818,7 +5818,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5828,7 +5828,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5838,7 +5838,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5848,7 +5848,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5858,7 +5858,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5868,7 +5868,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5878,7 +5878,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5888,7 +5888,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5901,7 +5901,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5911,7 +5911,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5921,7 +5921,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5931,7 +5931,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5941,7 +5941,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5951,7 +5951,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5961,7 +5961,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5971,7 +5971,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5981,7 +5981,7 @@
    "required": false,
    "description": "Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -5991,7 +5991,7 @@
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6001,7 +6001,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6011,7 +6011,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6021,7 +6021,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6031,7 +6031,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6041,7 +6041,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6051,7 +6051,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6061,7 +6061,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6071,7 +6071,7 @@
    "required": false,
    "description": "L2 projection from overlapping peptides. A numeric summary need not represent a single time or individual-amide measurement.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6081,7 +6081,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6091,7 +6091,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6107,7 +6107,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6117,7 +6117,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6127,7 +6127,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6137,7 +6137,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6147,7 +6147,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6157,7 +6157,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6167,7 +6167,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6177,7 +6177,7 @@
    "required": true,
    "description": "L3 mapping to structural models, not agreement or validation. Residue projection is L2 and does not require a coordinate model.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6192,7 +6192,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6201,8 +6201,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 1,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6211,8 +6211,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6221,8 +6221,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6231,8 +6231,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6241,8 +6241,8 @@
    "allowed": null,
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6251,8 +6251,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6262,7 +6262,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6272,7 +6272,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6282,7 +6282,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6292,7 +6292,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6302,7 +6302,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6311,8 +6311,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6321,8 +6321,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6331,8 +6331,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6341,8 +6341,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6351,8 +6351,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6361,8 +6361,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6371,8 +6371,8 @@
    "allowed": null,
    "required": false,
    "description": "Inline records or an exact external table and a mapping of every canonical column to its source field. External bytes require separate validation against the row definition.",
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6381,8 +6381,8 @@
    "allowed": null,
    "required": false,
    "description": "Exact artifact and optional field/row selector. IDs resolve within the owning entry. A reference does not establish accessibility or byte integrity.",
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6391,8 +6391,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6402,7 +6402,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6412,7 +6412,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6422,7 +6422,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6432,7 +6432,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6442,7 +6442,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6451,8 +6451,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6461,8 +6461,8 @@
    "allowed": null,
    "required": false,
    "description": "L3 mapping to a structural model. Mapping establishes neither identity of experimental conditions nor structural validation.",
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6471,8 +6471,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6481,8 +6481,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6491,8 +6491,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6501,8 +6501,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6511,8 +6511,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6521,8 +6521,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6531,8 +6531,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6541,8 +6541,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6551,8 +6551,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6565,8 +6565,8 @@
    ],
    "required": true,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6575,8 +6575,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6585,8 +6585,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 2,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6595,8 +6595,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6605,8 +6605,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6615,8 +6615,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6625,8 +6625,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6640,8 +6640,8 @@
    ],
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6655,8 +6655,8 @@
    ],
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6665,8 +6665,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6675,8 +6675,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6685,8 +6685,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6695,8 +6695,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6705,8 +6705,8 @@
    "allowed": null,
    "required": false,
    "description": "License of the file, as an SPDX identifier: the archive's license for deposited files, CC0-1.0 for files written by this registry.",
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6715,8 +6715,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -6726,7 +6726,7 @@
    "required": false,
    "description": "Optional roles for multi-level files; broad artifact.level remains L0-L3. Selectors separate the content used by runs.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6745,7 +6745,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6755,7 +6755,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6765,7 +6765,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6775,7 +6775,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6785,7 +6785,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6795,7 +6795,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6805,7 +6805,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6815,7 +6815,7 @@
    "required": false,
    "description": "Generic legacy parameters. Structured peptide workflow details additionally document method-specific metadata and missing information.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6825,7 +6825,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6835,7 +6835,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6845,7 +6845,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6855,7 +6855,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6865,7 +6865,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6875,7 +6875,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6885,7 +6885,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6895,7 +6895,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6905,7 +6905,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6915,7 +6915,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6925,7 +6925,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6935,7 +6935,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6945,7 +6945,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6955,7 +6955,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6965,7 +6965,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6975,7 +6975,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -6985,7 +6985,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7006,7 +7006,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7016,7 +7016,7 @@
    "required": false,
    "description": "Extension: sources a model depends on that cannot be registered as artifacts because no URI is known.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7026,7 +7026,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7035,8 +7035,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -7045,8 +7045,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -7055,8 +7055,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -7065,8 +7065,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -7075,8 +7075,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -7092,8 +7092,8 @@
    ],
    "required": true,
    "description": "'HDX ΔG set' and 'HDX differential set' are extensions: L2 interpretations without coordinates.",
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -7106,8 +7106,8 @@
    ],
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -7119,8 +7119,8 @@
    ],
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -7130,7 +7130,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7140,7 +7140,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7150,7 +7150,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7159,8 +7159,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 1,
+   "of": 4
   },
   {
    "record": "entry",
@@ -7170,7 +7170,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7180,7 +7180,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7190,7 +7190,7 @@
    "required": false,
    "description": "Extension: the fields and rows of a shared multi-row file that a link refers to.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7200,7 +7200,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7210,7 +7210,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7220,7 +7220,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7230,7 +7230,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7240,7 +7240,7 @@
    "required": false,
    "description": "Extension: the reference model whose label_* numbering the residue data use.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7250,7 +7250,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7260,7 +7260,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7270,7 +7270,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7280,7 +7280,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7290,7 +7290,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7300,7 +7300,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7310,7 +7310,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7320,7 +7320,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7330,7 +7330,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7340,7 +7340,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7350,7 +7350,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7360,7 +7360,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7370,7 +7370,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7380,7 +7380,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7390,7 +7390,7 @@
    "required": false,
    "description": "Extension: values for sites not assigned to residues.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7399,8 +7399,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 1,
+   "of": 4
   },
   {
    "record": "entry",
@@ -7409,8 +7409,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 1,
+   "of": 4
   },
   {
    "record": "entry",
@@ -7419,8 +7419,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 1,
+   "of": 4
   },
   {
    "record": "entry",
@@ -7429,8 +7429,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 1,
+   "of": 4
   },
   {
    "record": "entry",
@@ -7440,7 +7440,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7450,7 +7450,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7460,7 +7460,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7470,7 +7470,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7480,7 +7480,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7490,7 +7490,7 @@
    "required": true,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7500,7 +7500,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7510,7 +7510,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7519,8 +7519,8 @@
    "allowed": null,
    "required": false,
    "description": "Identifiers outside the registry.",
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -7530,7 +7530,7 @@
    "required": false,
    "description": "PRIDE project accession of the deposited data.",
    "filled": 2,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7540,7 +7540,7 @@
    "required": false,
    "description": "MassIVE dataset accession of the deposited data.",
    "filled": 1,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7550,7 +7550,7 @@
    "required": false,
    "description": "Zenodo record ID of the deposited data.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7560,7 +7560,7 @@
    "required": false,
    "description": "DOI minted for the dataset itself, when the archive provides one.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7570,7 +7570,7 @@
    "required": false,
    "description": "DOI of the associated publication.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7580,7 +7580,7 @@
    "required": false,
    "description": "PubMed ID of the associated publication.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7589,8 +7589,8 @@
    "allowed": null,
    "required": false,
    "description": "PDB ID (structure entries).",
-   "filled": 0,
-   "of": 3
+   "filled": 1,
+   "of": 4
   },
   {
    "record": "entry",
@@ -7599,8 +7599,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -7609,8 +7609,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 3,
+   "of": 4
   },
   {
    "record": "entry",
@@ -7619,8 +7619,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 3,
+   "of": 4
   },
   {
    "record": "entry",
@@ -7629,8 +7629,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 3,
+   "of": 4
   },
   {
    "record": "entry",
@@ -7639,8 +7639,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 3,
+   "of": 4
   },
   {
    "record": "entry",
@@ -7649,8 +7649,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 0,
-   "of": 3
+   "filled": 3,
+   "of": 4
   },
   {
    "record": "entry",
@@ -7660,7 +7660,7 @@
    "required": true,
    "description": "Fields or values not defined in Dynamic PDB v0.2.0.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7670,7 +7670,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7679,8 +7679,8 @@
    "allowed": null,
    "required": false,
    "description": "Citation text of the associated publication. Its DOI and PubMed ID are in external_refs.doi and external_refs.pmid.",
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -7690,7 +7690,7 @@
    "required": false,
    "description": "CCD codes of small molecules in a reference structure entry (kind structure), water excluded. They need not occur in the HDX samples; a structure ligand absent from the HDX sample is flagged on the site. Ligands in HDX samples are in hdx.samples[].ligand.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7700,7 +7700,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7710,7 +7710,7 @@
    "required": false,
    "description": "How the entry was registered: the archive link, when it was read, and the archive record's title, submitters and publication date as deposited.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7720,7 +7720,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7734,7 +7734,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7744,7 +7744,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7754,7 +7754,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7764,7 +7764,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7774,7 +7774,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7784,7 +7784,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7794,7 +7794,7 @@
    "required": false,
    "description": null,
    "filled": 2,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7804,7 +7804,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7814,7 +7814,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7824,7 +7824,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7834,7 +7834,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -7844,391 +7844,7 @@
    "required": false,
    "description": "Labeling, quench, digestion, chromatography and instrument conditions, each with its source. The core conditions are required at registration: each holds a value, or null with a reason and an author query.",
    "filled": 3,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.times_s",
-   "type": "object",
-   "allowed": null,
-   "required": true,
-   "description": "One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls.",
-   "filled": 3,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.times_s.value",
-   "type": "string or number or array or null",
-   "allowed": null,
-   "required": true,
-   "description": null,
-   "filled": 3,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.times_s.source",
-   "type": "one of",
-   "allowed": [
-    "archive",
-    "paper",
-    "curator",
-    "computed here",
-    "not reported"
-   ],
-   "required": true,
-   "description": null,
-   "filled": 3,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.times_s.kind",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH.",
-   "filled": 0,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.times_s.note",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": null,
-   "filled": 1,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.times_s.conflict",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "The other source's value when the archive record and the paper disagree; both are shown.",
-   "filled": 0,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.times_s.inferred",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "Why the curator inferred the value; awaits confirmation by the authors.",
-   "filled": 0,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.times_s.reason",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "Why the value is null.",
-   "filled": 0,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.times_s.author_query",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "The question put to the authors for a null value.",
-   "filled": 0,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.temperature_C",
-   "type": "object",
-   "allowed": null,
-   "required": true,
-   "description": "One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls.",
-   "filled": 3,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.temperature_C.value",
-   "type": "string or number or array or null",
-   "allowed": null,
-   "required": true,
-   "description": null,
-   "filled": 2,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.temperature_C.source",
-   "type": "one of",
-   "allowed": [
-    "archive",
-    "paper",
-    "curator",
-    "computed here",
-    "not reported"
-   ],
-   "required": true,
-   "description": null,
-   "filled": 3,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.temperature_C.kind",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH.",
-   "filled": 0,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.temperature_C.note",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": null,
-   "filled": 0,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.temperature_C.conflict",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "The other source's value when the archive record and the paper disagree; both are shown.",
-   "filled": 0,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.temperature_C.inferred",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "Why the curator inferred the value; awaits confirmation by the authors.",
-   "filled": 0,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.temperature_C.reason",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "Why the value is null.",
-   "filled": 1,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.temperature_C.author_query",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "The question put to the authors for a null value.",
-   "filled": 1,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.replicates",
-   "type": "object",
-   "allowed": null,
-   "required": true,
-   "description": "One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls.",
-   "filled": 3,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.replicates.value",
-   "type": "string or number or array or null",
-   "allowed": null,
-   "required": true,
-   "description": null,
-   "filled": 3,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.replicates.source",
-   "type": "one of",
-   "allowed": [
-    "archive",
-    "paper",
-    "curator",
-    "computed here",
-    "not reported"
-   ],
-   "required": true,
-   "description": null,
-   "filled": 3,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.replicates.kind",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH.",
-   "filled": 0,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.replicates.note",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": null,
-   "filled": 0,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.replicates.conflict",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "The other source's value when the archive record and the paper disagree; both are shown.",
-   "filled": 0,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.replicates.inferred",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "Why the curator inferred the value; awaits confirmation by the authors.",
-   "filled": 0,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.replicates.reason",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "Why the value is null.",
-   "filled": 0,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.replicates.author_query",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "The question put to the authors for a null value.",
-   "filled": 0,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.pH",
-   "type": "object",
-   "allowed": null,
-   "required": true,
-   "description": "One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls.",
-   "filled": 3,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.pH.value",
-   "type": "string or number or array or null",
-   "allowed": null,
-   "required": true,
-   "description": null,
-   "filled": 3,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.pH.source",
-   "type": "one of",
-   "allowed": [
-    "archive",
-    "paper",
-    "curator",
-    "computed here",
-    "not reported"
-   ],
-   "required": true,
-   "description": null,
-   "filled": 3,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.pH.kind",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH.",
-   "filled": 3,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.pH.note",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": null,
-   "filled": 0,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.pH.conflict",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "The other source's value when the archive record and the paper disagree; both are shown.",
-   "filled": 0,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.pH.inferred",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "Why the curator inferred the value; awaits confirmation by the authors.",
-   "filled": 0,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.pH.reason",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "Why the value is null.",
-   "filled": 0,
-   "of": 3
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.pH.author_query",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "The question put to the authors for a null value.",
-   "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8238,7 +7854,7 @@
    "required": true,
    "description": "One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8248,7 +7864,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8264,7 +7880,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8274,7 +7890,7 @@
    "required": false,
    "description": "Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8284,7 +7900,7 @@
    "required": false,
    "description": null,
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8294,7 +7910,7 @@
    "required": false,
    "description": "The other source's value when the archive record and the paper disagree; both are shown.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8304,7 +7920,7 @@
    "required": false,
    "description": "Why the curator inferred the value; awaits confirmation by the authors.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8314,7 +7930,7 @@
    "required": false,
    "description": "Why the value is null.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8324,7 +7940,103 @@
    "required": false,
    "description": "The question put to the authors for a null value.",
    "filled": 0,
-   "of": 3
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.times_s",
+   "type": "object",
+   "allowed": null,
+   "required": true,
+   "description": "One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls.",
+   "filled": 3,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.times_s.value",
+   "type": "string or number or array or null",
+   "allowed": null,
+   "required": true,
+   "description": null,
+   "filled": 3,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.times_s.source",
+   "type": "one of",
+   "allowed": [
+    "archive",
+    "paper",
+    "curator",
+    "computed here",
+    "not reported"
+   ],
+   "required": true,
+   "description": null,
+   "filled": 3,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.times_s.kind",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.times_s.note",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": null,
+   "filled": 1,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.times_s.conflict",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "The other source's value when the archive record and the paper disagree; both are shown.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.times_s.inferred",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "Why the curator inferred the value; awaits confirmation by the authors.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.times_s.reason",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "Why the value is null.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.times_s.author_query",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "The question put to the authors for a null value.",
+   "filled": 0,
+   "of": 4
   },
   {
    "record": "entry",
@@ -8334,7 +8046,7 @@
    "required": true,
    "description": "One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8344,7 +8056,7 @@
    "required": true,
    "description": null,
    "filled": 2,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8360,7 +8072,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8370,7 +8082,7 @@
    "required": false,
    "description": "Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8380,7 +8092,7 @@
    "required": false,
    "description": null,
    "filled": 1,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8390,7 +8102,7 @@
    "required": false,
    "description": "The other source's value when the archive record and the paper disagree; both are shown.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8400,7 +8112,7 @@
    "required": false,
    "description": "Why the curator inferred the value; awaits confirmation by the authors.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8410,7 +8122,7 @@
    "required": false,
    "description": "Why the value is null.",
    "filled": 1,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8420,7 +8132,295 @@
    "required": false,
    "description": "The question put to the authors for a null value.",
    "filled": 1,
-   "of": 3
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.replicates",
+   "type": "object",
+   "allowed": null,
+   "required": true,
+   "description": "One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls.",
+   "filled": 3,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.replicates.value",
+   "type": "string or number or array or null",
+   "allowed": null,
+   "required": true,
+   "description": null,
+   "filled": 3,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.replicates.source",
+   "type": "one of",
+   "allowed": [
+    "archive",
+    "paper",
+    "curator",
+    "computed here",
+    "not reported"
+   ],
+   "required": true,
+   "description": null,
+   "filled": 3,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.replicates.kind",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.replicates.note",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": null,
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.replicates.conflict",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "The other source's value when the archive record and the paper disagree; both are shown.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.replicates.inferred",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "Why the curator inferred the value; awaits confirmation by the authors.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.replicates.reason",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "Why the value is null.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.replicates.author_query",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "The question put to the authors for a null value.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.pH",
+   "type": "object",
+   "allowed": null,
+   "required": true,
+   "description": "One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls.",
+   "filled": 3,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.pH.value",
+   "type": "string or number or array or null",
+   "allowed": null,
+   "required": true,
+   "description": null,
+   "filled": 3,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.pH.source",
+   "type": "one of",
+   "allowed": [
+    "archive",
+    "paper",
+    "curator",
+    "computed here",
+    "not reported"
+   ],
+   "required": true,
+   "description": null,
+   "filled": 3,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.pH.kind",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH.",
+   "filled": 3,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.pH.note",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": null,
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.pH.conflict",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "The other source's value when the archive record and the paper disagree; both are shown.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.pH.inferred",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "Why the curator inferred the value; awaits confirmation by the authors.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.pH.reason",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "Why the value is null.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.pH.author_query",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "The question put to the authors for a null value.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.temperature_C",
+   "type": "object",
+   "allowed": null,
+   "required": true,
+   "description": "One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls.",
+   "filled": 3,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.temperature_C.value",
+   "type": "string or number or array or null",
+   "allowed": null,
+   "required": true,
+   "description": null,
+   "filled": 2,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.temperature_C.source",
+   "type": "one of",
+   "allowed": [
+    "archive",
+    "paper",
+    "curator",
+    "computed here",
+    "not reported"
+   ],
+   "required": true,
+   "description": null,
+   "filled": 3,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.temperature_C.kind",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.temperature_C.note",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": null,
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.temperature_C.conflict",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "The other source's value when the archive record and the paper disagree; both are shown.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.temperature_C.inferred",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "Why the curator inferred the value; awaits confirmation by the authors.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.temperature_C.reason",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "Why the value is null.",
+   "filled": 1,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.temperature_C.author_query",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "The question put to the authors for a null value.",
+   "filled": 1,
+   "of": 4
   },
   {
    "record": "entry",
@@ -8430,7 +8430,7 @@
    "required": false,
    "description": "Reporting items after Masson et al. 2019 (Nat. Methods 16, 595), with value, status and source.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8440,7 +8440,7 @@
    "required": false,
    "description": "Questions for the authors about missing or conflicting information.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8450,7 +8450,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8460,7 +8460,7 @@
    "required": false,
    "description": "One data view per protein of the entry (views/<view id>.json).",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8469,8 +8469,8 @@
    "allowed": null,
    "required": true,
    "description": "License of this record's metadata and the values computed here, as an SPDX identifier (CC0-1.0 in this registry). SPDX license identifier (https://spdx.org/licenses/), e.g. CC0-1.0 or CC-BY-4.0.",
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -8480,7 +8480,7 @@
    "required": false,
    "description": "Which license applies to which parts: registry metadata and computed values, deposited files, UniProt-derived fields.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8489,8 +8489,8 @@
    "allowed": null,
    "required": false,
    "description": "Every revision of the entry, newest last. Each is a fixed file that is never rewritten; the entry ID stays the same.",
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -8499,8 +8499,8 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -8509,8 +8509,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -8522,8 +8522,8 @@
    ],
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -8532,8 +8532,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -8542,8 +8542,8 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -8552,8 +8552,8 @@
    "allowed": null,
    "required": true,
    "description": "Path of the fixed revision file, entries/<id>/r<N>.json.",
-   "filled": 3,
-   "of": 3
+   "filled": 4,
+   "of": 4
   },
   {
    "record": "entry",
@@ -8563,7 +8563,7 @@
    "required": false,
    "description": "People who produced or curated the data. ORCID iDs are recorded when supplied; the archive records do not hold them.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8573,7 +8573,7 @@
    "required": false,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8583,7 +8583,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8598,7 +8598,7 @@
    "required": true,
    "description": "Role in this entry. 'archive submitter' is the person named on the archive record.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8608,7 +8608,7 @@
    "required": true,
    "description": "ORCID iD as a URL; null when not supplied.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8618,7 +8618,7 @@
    "required": false,
    "description": "Organization that publishes the registry entry.",
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8628,7 +8628,7 @@
    "required": true,
    "description": null,
    "filled": 3,
-   "of": 3
+   "of": 4
   },
   {
    "record": "entry",
@@ -8638,7 +8638,7 @@
    "required": true,
    "description": "ROR iD as a URL; null when not supplied.",
    "filled": 0,
-   "of": 3
+   "of": 4
   },
   {
    "record": "view",
@@ -9470,7 +9470,7 @@
    "allowed": null,
    "required": true,
    "description": null,
-   "filled": 0,
+   "filled": 5,
    "of": 6
   },
   {
@@ -9480,7 +9480,7 @@
    "allowed": null,
    "required": false,
    "description": null,
-   "filled": 0,
+   "filled": 5,
    "of": 6
   },
   {
@@ -9754,7 +9754,7 @@
    "allowed": null,
    "required": false,
    "description": "peptide-level view field (kind 'peptide'); historical renderer payload. Use peptide_workflow for canonical workflow validation.",
-   "filled": 0,
+   "filled": 5,
    "of": 6
   },
   {
