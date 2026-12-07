@@ -4,6 +4,7 @@ import { labeling, useJSON } from "../hdx/data";
 import DataTable from "../hdx/DataTable";
 import { Info } from "../hdx/info";
 import { TIER_STYLE } from "../hdx/provenance-card";
+import { REPO_URL as REPO } from "../hdx/site";
 import type { EntryListRow, ProteinIndex, ProteinRow } from "../hdx/types";
 
 // The front page: what the registry holds, protein search, two representative entries,
@@ -12,7 +13,6 @@ import type { EntryListRow, ProteinIndex, ProteinRow } from "../hdx/types";
 // The class lane lives with the protein page; loading it lazily keeps Plotly off first paint.
 const ClassLane = lazy(() => import("./Protein").then((m) => ({ default: m.Compare })));
 
-const REPO = "https://github.com/aburnim/prototype-hdx-data-repo";
 const README = `${REPO}/blob/main/README.md`;
 const PRISM = "https://prismscience.org/";
 

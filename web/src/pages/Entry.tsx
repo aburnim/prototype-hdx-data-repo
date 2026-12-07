@@ -5,7 +5,7 @@ import { Fragment, type ReactNode, useEffect, useState } from "react";
 import { fmt, metricLabel, useJSON } from "../hdx/data";
 import DataTable from "../hdx/DataTable";
 import { Info } from "../hdx/info";
-import { entryUrl } from "../hdx/site";
+import { commitUrl, entryUrl } from "../hdx/site";
 import PeptideExplorer from "../hdx/PeptideExplorer";
 import Provenance from "../hdx/Provenance";
 import { CopyBlock, derivationLabel, inputSummary, ProvenanceProvider, RAW_STYLE, SourceLine, TIER_STYLE } from "../hdx/provenance-card";
@@ -321,7 +321,7 @@ function Overview({ rec, view }: { rec: EntryRecord; view: View }) {
                 </span>
               ))}
               {rec.revision.code_commit && (
-                <span className="text-ink-muted">Built from code commit <a className="font-mono text-accent underline" href={`https://github.com/aburnim/prototype-hdx-data-repo/tree/${rec.revision.code_commit}`} target="_blank" rel="noreferrer">{rec.revision.code_commit.slice(0, 7)}</a></span>
+                <span className="text-ink-muted">Built from code commit <a className="font-mono text-accent underline" href={commitUrl(rec.revision.code_commit)} target="_blank" rel="noreferrer">{rec.revision.code_commit.slice(0, 7)}</a></span>
               )}
             </span>
           )],

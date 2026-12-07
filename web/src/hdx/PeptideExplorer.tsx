@@ -13,12 +13,14 @@ import { type ChainJSON, sequenceModelFromJSON } from "../vendor/hetstar/sequenc
 import { makeTrack } from "../vendor/hetstar/tracks";
 import { rampColor } from "../vendor/hetstar/color";
 import { Card, CsvSettings } from "./card";
-import { CLASS_HEX, DEUTERATION_RAMP, NOT_TESTED_CSS, PF_RAMP, rampGradient, STABILITY_RAMP } from "./colors";
+import { CLASS_HEX, DEUTERATION_RAMP, MISSING_COLOR, NOT_TESTED_CSS, PF_RAMP, rampGradient, STABILITY_RAMP } from "./colors";
 import { fmt, fmtTime, useText } from "./data";
 import { type Cell, CLASSES, compute, type Computed, coverageAt, pick, project, type Projection, PROJECTIONS, sameCriteria } from "./diff";
 import { Info } from "./info";
 import Plot, { plotCsv } from "./Plot";
 import { SourceLine } from "./provenance-card";
+import { downloadText, pymolScript } from "./pymol";
+import { SITE_URL } from "./site";
 import type { Comparison, Criteria, DiffClass, LigandContact, Peptide, PeptideView } from "./types";
 import { setResidueColors } from "./value-theme";
 
@@ -79,7 +81,11 @@ interface Frame {
 export default function PeptideExplorer({ view }: { view: PeptideView }) {
   const initial = useRef(readSettings()).current;
   const [compId, setCompId] = useState(view.comparisons.some((c) => c.id === initial.comp) ? initial.comp! : view.comparisons[view.comparisons.length - 1].id);
-  const comp = view.comparisons.find((c) => c.id === compId)!;
+  const stored = view.comparisons.find((c) => c.id === compId)!;
+  // reference state: ΔD = other state minus reference; the stored comparison's first state by default
+  const [ref, setRef] = useState<string | undefined>(initial.ref);
+  const refId = ref === stored.a || ref === stored.b ? ref : stored.a;
+  const comp = useMemo(() => orient(stored, refId), [stored, refId]);
   const stateColor = useMemo(() => new Map(view.states.map((s, i) => [s.id, PALETTE[i % PALETTE.length]])), [view]);
   const label = useCallback((id: string) => view.states.find((s) => s.id === id)?.label ?? id, [view]);
   const offset = view.numbering.offset;
@@ -99,18 +105,32 @@ export default function PeptideExplorer({ view }: { view: PeptideView }) {
   const [mode, setMode] = useState<ColorMode>((["class", "value", "pct", "coverage"] as const).find((m) => m === initial.color) ?? "class");
   const [units, setUnits] = useState<Units>(initial.units === "pct" ? "pct" : "da");
   const [selected, setSelected] = useState<string | null>(null);
+  const [isolate, setIsolate] = useState(initial.chains === "only");
+  // classes hidden by the legend filter: peptide panels drop peptides of these classes, and residue
+  // displays draw residues of these classes in FILTERED_COLOR
+  const [hidden, setHidden] = useState<Set<DiffClass>>(() => new Set((initial.hide ?? "").split(",").filter((x): x is DiffClass => (CLASSES as string[]).includes(x))));
+  const toggleClass = useCallback((k: DiffClass) => setHidden((prev) => {
+    const next = new Set(prev);
+    if (next.has(k)) next.delete(k);
+    else next.add(k);
+    return next;
+  }), []);
+  const hideKey = CLASSES.filter((k) => hidden.has(k)).join(",");
   const isDefault = sameCriteria(crit, comp.criteria);
   // keep the settings in the link, so a shared link opens the same view
-  useEffect(() => writeSettings({ comp: compId, t: bin, test: crit.test, p: crit.alpha, da: crit.min_abs_da, pct: crit.min_abs_pct, proj: method, color: mode, units }),
-    [compId, bin, crit, method, mode, units]);
+  useEffect(() => writeSettings({ comp: compId, ref: refId, t: bin, test: crit.test, p: crit.alpha, da: crit.min_abs_da, pct: crit.min_abs_pct, proj: method, color: mode, units, chains: isolate ? "only" : "all", hide: hideKey }),
+    [compId, refId, bin, crit, method, mode, units, isolate, hideKey]);
   const computed = useMemo(() => compute(view, comp, crit), [view, comp, crit]);
-  // open with a peptide selected (lowest p of this comparison), so the uptake plot shows data
+  /** peptides shown in the peptide panels; null when no class is hidden */
+  const vis = useMemo(() => (hidden.size ? new Set(view.peptides.filter((p) => !hidden.has(computed.classes[p.id] ?? "not tested")).map((p) => p.id)) : null), [hidden, view, computed]);
+  // open with a peptide selected (lowest p of this comparison), so the uptake plot shows data;
+  // p values do not depend on the reference state, so the stored comparison is read
   useEffect(() => {
     let best: string | null = null;
     let bestP = Infinity;
-    for (const [pid, rs] of Object.entries(comp.results)) for (const r of rs) if (r[2] != null && r[2] < bestP) [best, bestP] = [pid, r[2]];
+    for (const [pid, rs] of Object.entries(stored.results)) for (const r of rs) if (r[2] != null && r[2] < bestP) [best, bestP] = [pid, r[2]];
     setSelected(best ?? view.peptides[0]?.id ?? null);
-  }, [view, comp]);
+  }, [view, stored]);
   const residues = useMemo(() => project(view, computed, bin, method), [view, computed, bin, method]);
   const coverage = useMemo(() => coverageAt(view, comp, bin), [view, comp, bin]);
   const maxCov = Math.max(1, ...coverage.values());
@@ -121,7 +141,7 @@ export default function PeptideExplorer({ view }: { view: PeptideView }) {
   const binLabel = bin === "max" ? "the time of largest |ΔD|" : bins.find((b) => b.id === bin)?.label ?? bin;
 
   // --- structure (optional) ---
-  const firstPdb = view.states.find((s) => s.id === comp.b)?.pdb ?? view.structures[0]?.pdb ?? null;
+  const firstPdb = view.states.find((s) => s.id === stored.b)?.pdb ?? view.structures[0]?.pdb ?? null;
   const [pdb, setPdb] = useState<string | null>(firstPdb);
   useEffect(() => setPdb(firstPdb), [firstPdb]);
   const structure = view.structures.find((s) => s.pdb === pdb) ?? null;
@@ -149,19 +169,55 @@ export default function PeptideExplorer({ view }: { view: PeptideView }) {
         if (n) c = toInt(rampColor(STABILITY_RAMP, n / maxCov));
       } else {
         const r = residues.get(pos);
-        if (r && mode === "class") c = CLASS_COLOR[r.class];
+        if (r && hidden.has(r.class)) c = FILTERED_COLOR;
+        else if (r && mode === "class") c = CLASS_COLOR[r.class];
         else if (r?.value != null) c = toInt(rampColor(DEUTERATION_RAMP, 0.5 + r.value / (2 * maxVal)));
       }
       if (c != null) for (const ch of copies) t.set(`${ch}|${a}|`, c);
     }
     return t;
-  }, [view, residues, mode, coverage, maxCov, maxVal, frame, copies]);
+  }, [view, residues, mode, coverage, maxCov, maxVal, frame, copies, hidden]);
   // other chains of a complex: light colors of their own, distinct from "no value"
   const chainColors = useMemo(() => new Map((structure?.chains ?? [])
     .filter((c) => c.role !== "mapped")
     .map((c) => [c.id, c.role === "HDX state ligand" ? PARTNER_LIGAND_COLOR : OTHER_CHAIN_COLOR] as [string, number])), [structure]);
 
-  const structView = useMemo<StructureView>(() => ({ representation: "cartoon", colorTheme: "hdx-value" }), []);
+  // a complex can be drawn as the mapped protein's chains only (the contact lanes still use the complex)
+  const canIsolate = !!structure?.chains && structure.chains.length > copies.length;
+  const shownKey = canIsolate && isolate ? copies.join(",") : "";
+  const structView = useMemo<StructureView>(() => ({ representation: "cartoon", colorTheme: "hdx-value", ...(shownKey ? { chains: shownKey.split(",") } : {}) }), [shownKey]);
+  const resetView = useCallback(() => {
+    setSelection([]);
+    viewer?.resetCamera();
+  }, [viewer]);
+  const downloadPymol = useCallback(() => {
+    if (!structure || !pdb) return;
+    const timeText = bin === "max" ? "largest |ΔD| per peptide" : binLabel;
+    const values = new Map<string, number>();
+    for (const [pos, r] of residues) {
+      const a = frame.auth_of[String(pos)];
+      if (a != null && r.value != null) for (const ch of copies) values.set(`${ch}|${a}|`, r.value);
+    }
+    const header = [
+      `HDX-MS registry, Explore tab: ${view.protein.name}${view.protein.uniprot ? ` (UniProt ${view.protein.uniprot})` : ""} mapped onto PDB ${pdb}`,
+      `Entry: ${view.members.filter((m) => m.kind === "hdx").map((m) => m.id).join(", ")} (view ${view.id})`,
+      `Comparison: ${label(comp.b)} vs reference state ${label(comp.a)} (ΔD = ${label(comp.b)} minus ${label(comp.a)})`,
+      `Labeling time: ${timeText}`,
+      `Test: ${TEST_LABEL[crit.test]}, p < ${crit.alpha}, |ΔD| ≥ ${crit.min_abs_da ?? "not applied"} Da, |Δ%D| ≥ ${crit.min_abs_pct ?? "not applied"}`,
+      `Peptides to residues: ${PROJECTIONS.find((p) => p.id === method)?.label}`,
+      `Colored by: ${{ class: "differential class", value: "ΔD per amide", pct: "Δ%D", coverage: "coverage (peptides)" }[mode]}; uptake not corrected for back-exchange`,
+      `Hidden classes: ${hideKey ? `${hideKey.replace(/,/g, ", ")} (residues colored white${mode === "coverage" ? "; not applied to coverage" : ""})` : "none"}`,
+      "Classes and residue values are computed here and are exploratory, not validated.",
+      `View with these settings: ${window.location.href}`,
+      `Generated: ${new Date().toISOString()}`,
+    ];
+    const text = pymolScript({
+      pdb, cifUrl: `${SITE_URL}structures/${pdb}.cif`, sha256: view.artifacts.find((a) => a.id === `a_pdb_${pdb.toLowerCase()}`)?.sha256 ?? null, header,
+      colors, chainColors, missingColor: MISSING_COLOR, values, shownChains: shownKey ? shownKey.split(",") : null,
+    });
+    const tag = (s: string) => s.replace(/[^A-Za-z0-9]+/g, "-");
+    downloadText(`${view.id}_${pdb}_${tag(comp.b)}-vs-${tag(comp.a)}_${tag(bin)}.pml`, text);
+  }, [structure, pdb, bin, binLabel, residues, frame, copies, view, label, comp, crit, method, mode, colors, chainColors, shownKey, hideKey]);
   useEffect(() => {
     setResidueColors(colors, chainColors);
     if (viewer && loaded) viewer.recolor();
@@ -216,7 +272,11 @@ export default function PeptideExplorer({ view }: { view: PeptideView }) {
       positions.push(pos);
     }
     const vCov = positions.map((pos) => coverage.get(pos) ?? NaN);
-    const vVal = positions.map((pos) => residues.get(pos)?.value ?? NaN);
+    // residues of hidden classes carry no ΔD in the lane
+    const vVal = positions.map((pos) => {
+      const r = residues.get(pos);
+      return r && !hidden.has(r.class) ? r.value ?? NaN : NaN;
+    });
     const m = new Map<string, LaneMetric | string>();
     m.set("coverage", { id: "coverage", name: "Coverage", unit: "peptides", colors: STABILITY_RAMP, domain: [0, maxCov], track: makeTrack("coverage", "residue", keys, Float32Array.from(vCov), { domainHint: [0, maxCov] }) });
     m.set("dd", { id: "dd", name: "ΔD/amide", unit: "Da", colors: DEUTERATION_RAMP, domain: [-maxVal, maxVal], track: makeTrack("dd", "residue", keys, Float32Array.from(vVal), { domainHint: [-maxVal, maxVal] }) });
@@ -226,19 +286,20 @@ export default function PeptideExplorer({ view }: { view: PeptideView }) {
       m.set(lane.id, { id: lane.id, name: lane.label, unit: lane.unit, colors: PF_RAMP, domain: [-lim, lim], track: makeTrack(lane.id, "residue", keys, Float32Array.from(v), { domainHint: [-lim, lim] }) });
     }
     return m;
-  }, [view, frame, chainId, coverage, residues, maxCov, maxVal]);
+  }, [view, frame, chainId, coverage, residues, maxCov, maxVal, hidden]);
   const metricLanes = useMemo(() => [
     makeMetricLane("coverage", "Coverage", `peptides with data in both states at ${binLabel}`, true),
     makeMetricLane("dd", "ΔD per amide", `ΔD / exchangeable amides, ${label(comp.b)} minus ${label(comp.a)}, at ${binLabel}`, true),
     ...(view.author_lanes ?? []).map((l) => makeMetricLane(l.id, l.label, `copied from ${l.source}. Own color scale (brown to teal), not ΔD. `
-      + "The authors do not state the sign convention; positive values go with lower uptake in the second state (r = −0.60 with ΔD per amide, computed here).", true)),
-  ], [view, comp, binLabel, label]);
+      + `The authors do not state the sign convention; positive values go with lower uptake in ${label(stored.b)} than in ${label(stored.a)} `
+      + `(r = −0.60 with ΔD per amide of ${label(stored.b)} minus ${label(stored.a)}, computed here).`, true)),
+  ], [view, comp, stored, binLabel, label]);
   const contactCutoff = (view.parameters.ligand_contacts as { cutoff_angstrom?: number } | undefined)?.cutoff_angstrom ?? 4;
   const excluded = (view.parameters.ligand_contacts as { excluded_components?: string[] } | undefined)?.excluded_components ?? [];
   const extraLanes = useMemo(() => [
-    classLane(residues, frame),
+    classLane(residues, frame, hidden),
     ...(structure ? view.structures.flatMap((s) => s.ligand_contacts.map((c) => contactLane(s, c, frame, structure.pdb, contactCutoff))) : []),
-  ], [residues, frame, structure, view, contactCutoff]);
+  ], [residues, frame, structure, view, contactCutoff, hidden]);
   const onLaneHover = useCallback((ref: ResidueRef | null) => setHover({ ref, from: "ui" }), []);
   const onLaneSelect = useCallback((r: ResidueRange) => setSelection([r]), []);
 
@@ -246,18 +307,34 @@ export default function PeptideExplorer({ view }: { view: PeptideView }) {
     ? { gradient: rampGradient(STABILITY_RAMP), lo: "0", hi: `${maxCov} peptides` }
     : { gradient: rampGradient(DEUTERATION_RAMP), lo: `−${mode === "pct" ? fmt(maxVal * 100, 1) + "%" : fmt(maxVal)} (lower in ${label(comp.b)})`, hi: `+${mode === "pct" ? fmt(maxVal * 100, 1) + "%" : fmt(maxVal) + " Da/amide"}` };
 
+  const timeOptions = (
+    <>
+      <option value="max">Largest |ΔD| over time</option>
+      {bins.map((b) => <option key={b.id} value={b.id}>{b.label}{b.n_times > 1 ? ` (${b.n_times} measured times)` : ""}</option>)}
+    </>
+  );
+
   const controls = (
     <aside className="grid gap-3 rounded-lg border border-line bg-white p-3 text-[13px] sm:grid-cols-2 xl:grid-cols-4">
-      <Field label="Comparison" htmlFor="pe-comparison" info="Two states measured in the same labeling experiment. ΔD is the second state minus the first.">
+      <Field label="Comparison" htmlFor="pe-comparison" info="Two states measured in the same labeling experiment. ΔD is the uptake of the compared state minus the uptake of the reference state.">
         <select id="pe-comparison" value={compId} onChange={(e) => setCompId(e.target.value)} className="w-full rounded border border-line-strong bg-white px-2 py-1">
-          {view.comparisons.map((c) => <option key={c.id} value={c.id}>{label(c.a)} vs {label(c.b)}</option>)}
+          {view.comparisons.map((c) => <option key={c.id} value={c.id}>{c.id === compId ? `${label(comp.a)} vs ${label(comp.b)}` : `${label(c.a)} vs ${label(c.b)}`}</option>)}
         </select>
+        <div className="flex items-center gap-1 text-[12.5px] text-ink-secondary">
+          <label htmlFor="pe-ref" className="shrink-0">Reference state</label>
+          <select id="pe-ref" value={refId} onChange={(e) => setRef(e.target.value)} className="min-w-0 flex-1 rounded border border-line-strong bg-white px-2 py-0.5">
+            {[stored.a, stored.b].map((s) => <option key={s} value={s}>{label(s)}{s === stored.a ? " (default)" : ""}</option>)}
+          </select>
+          <Info wide label="About the reference state">
+            ΔD is the uptake of the compared state minus the uptake of the reference state. Protected: lower uptake than in the reference state. Deprotected: higher uptake than in the reference state.
+            The default reference state is the first state of the stored comparison, assigned by the curator. A change of reference state reverses the sign of ΔD and exchanges the protected and deprotected classes; p values are unchanged.
+          </Info>
+        </div>
         {view.states.some((s) => s.inferred) && <Note>State meaning partly inferred <Info>{view.states.find((s) => s.inferred)?.inferred}</Info></Note>}
       </Field>
       <Field label="Labeling time" htmlFor="pe-time" info="One time for the structure, lanes, Woods plot and volcano plot. Only times measured in both states are offered. 'Largest |ΔD|' takes, for each peptide, the time with the largest difference.">
         <select id="pe-time" value={bin} onChange={(e) => setBin(e.target.value)} className="w-full rounded border border-line-strong bg-white px-2 py-1">
-          <option value="max">Largest |ΔD| over time</option>
-          {bins.map((b) => <option key={b.id} value={b.id}>{b.label}{b.n_times > 1 ? ` (${b.n_times} measured times)` : ""}</option>)}
+          {timeOptions}
         </select>
       </Field>
       <Field label="Significance test" htmlFor="pe-test" info={<>
@@ -295,17 +372,29 @@ export default function PeptideExplorer({ view }: { view: PeptideView }) {
         ))}
         <Info>Δ%D is ΔD as a percent of the peptide's theoretical maximum (exchangeable amides: length − 2 − prolines after position 2). It puts peptides of different lengths on one scale; it is not corrected for back-exchange.</Info>
       </div>
-      {mode === "class" ? (
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-ink-muted">
-          {CLASSES.map((c) => (
-            <span key={c} className="inline-flex items-center gap-1" title={CLASS_HINT[c]}>
-              <span className="inline-block h-3 w-3 rounded-sm border border-ink-muted/60" style={{ background: classBg(c) }} aria-hidden="true" />
-              {c} ({computed.counts[c] ?? 0})
-            </span>
-          ))}
-          <Info>Peptide classes for {label(comp.a)} vs {label(comp.b)}. Protected: lower uptake in {label(comp.b)}. Classes depend on the significance settings; they are exploratory, not validated results.</Info>
-        </div>
-      ) : legend && (
+      <div className="flex flex-wrap items-center gap-1">
+        <label htmlFor="pe-time-color" className="mr-1 text-[12px] font-semibold uppercase tracking-wide text-ink-muted">Labeling time</label>
+        <select id="pe-time-color" value={bin} onChange={(e) => setBin(e.target.value)} className="rounded border border-line-strong bg-white px-2 py-0.5 text-[12.5px]">
+          {timeOptions}
+        </select>
+        <Info>The same setting as "Labeling time" above. It applies to the {structure ? "structure colors, " : ""}sequence lanes, Woods plot and volcano plot. Only times measured in both states are offered.</Info>
+      </div>
+      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[12.5px] text-ink-muted" role="group" aria-label="Classes shown">
+        {CLASSES.map((c) => (
+          <button key={c} type="button" onClick={() => toggleClass(c)} aria-pressed={!hidden.has(c)} title={`${CLASS_HINT[c]} Select to ${hidden.has(c) ? "show" : "hide"}.`}
+            className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 ${hidden.has(c) ? "border-line text-ink-muted line-through opacity-60" : "border-line-strong text-ink-secondary hover:bg-surface-muted"}`}>
+            <span className="inline-block h-3 w-3 rounded-sm border border-ink-muted/60" style={{ background: hidden.has(c) ? hex(FILTERED_COLOR) : classBg(c) }} aria-hidden="true" />
+            {c} ({computed.counts[c] ?? 0})
+          </button>
+        ))}
+        {hidden.size > 0 && <button type="button" onClick={() => setHidden(new Set())} className="text-accent underline">Show all</button>}
+        <Info wide label="About the class filter">
+          Peptide classes for {label(comp.a)} vs {label(comp.b)}. Protected: lower uptake in {label(comp.b)}. Classes depend on the significance settings; they are exploratory, not validated results.
+          {" "}Selecting a class shows or hides it. Peptides of hidden classes are removed from the peptide map, Woods plot, volcano plot and ΔD chart; peptides are filtered by their class over all labeling times, as colored in the peptide map.
+          {" "}Residues of hidden classes are drawn in white on the class lane{structure ? " and the structure" : ""}, and their ΔD is omitted from the ΔD lane; residues are filtered by their projected class at the selected labeling time. "mixed" is a separate class. The selection is saved in the page link and in every CSV download.
+        </Info>
+      </div>
+      {mode !== "class" && legend && (
         <div className="flex flex-col gap-1">
           <div className="h-2.5 rounded" style={{ background: legend.gradient }} />
           <div className="flex justify-between font-mono text-[12px] text-ink-muted"><span>{legend.lo}</span><span>{legend.hi}</span></div>
@@ -316,9 +405,9 @@ export default function PeptideExplorer({ view }: { view: PeptideView }) {
 
   // every figure's CSV carries the settings it was drawn with
   const csvSettings = {
-    comparison: `${label(comp.a)} vs ${label(comp.b)}`, time_choice: bin === "max" ? "largest |ΔD| per peptide" : binLabel,
+    comparison: `${label(comp.a)} vs ${label(comp.b)}`, reference_state: label(comp.a), time_choice: bin === "max" ? "largest |ΔD| per peptide" : binLabel,
     test: crit.test, alpha: crit.alpha, min_abs_da: crit.min_abs_da, min_abs_pct: crit.min_abs_pct,
-    hybrid_limit_da: crit.test === "hybrid" ? computed.limit : null, projection: method,
+    hybrid_limit_da: crit.test === "hybrid" ? computed.limit : null, projection: method, hidden_classes: hideKey || "none",
     uptake_correction: "none (not corrected for back-exchange)",
   };
 
@@ -332,15 +421,28 @@ export default function PeptideExplorer({ view }: { view: PeptideView }) {
             <MolstarViewer data={cif} binary={false} view={structView} onReady={setViewer} onLoaded={onLoaded} />
             <div className="pointer-events-none absolute left-2 top-2 rounded bg-white/85 px-2 py-1 font-mono text-[12px] text-ink-secondary">
               {pdb} · {structure.chains ? `${view.protein.name} (chain${copies.length > 1 ? "s" : ""} ${copies.join(", ")})` : structure.ligands.filter((l) => !excluded.includes(l)).join(", ") || "no ligand"}
+              {" · "}{bin === "max" ? "largest |ΔD| per peptide" : binLabel}
               {hover.ref && <> · {hover.ref.chain}/{hover.ref.seq}</>}
             </div>
+            <button type="button" onClick={resetView} title="Clear the residue selection and return the camera to the whole structure."
+              className="absolute right-2 top-2 rounded border border-line-strong bg-white/90 px-2 py-0.5 text-[12.5px] text-ink-secondary hover:bg-surface-muted">Reset view</button>
           </div>
           <aside className="flex flex-col gap-3 rounded-lg border border-line bg-white p-3 text-[13px] lg:col-span-4">
             <Field label="Reference structure" htmlFor="pe-structure" info="A deposited model used for numbering and comparison; it is not treated as the true structure.">
               <select id="pe-structure" value={pdb ?? ""} onChange={(e) => setPdb(e.target.value)} className="w-full rounded border border-line-strong bg-white px-2 py-1">
                 {view.structures.map((s) => <option key={s.pdb} value={s.pdb}>{s.pdb} · {label(s.state)} · {s.method.toLowerCase()} {s.resolution ? `${s.resolution} Å` : ""}</option>)}
               </select>
-              {structure.chains && <ChainKey structure={structure} protein={view.protein.name} copies={copies}
+              {canIsolate && (
+                <div className="flex flex-wrap items-center gap-1" role="group" aria-labelledby="pe-chains">
+                  <span id="pe-chains" className="mr-1 text-[12px] font-semibold uppercase tracking-wide text-ink-muted">Show</span>
+                  {([[false, "Complex"], [true, `${view.protein.name} only`]] as [boolean, string][]).map(([v, l]) => (
+                    <button key={l} type="button" onClick={() => setIsolate(v)} aria-pressed={isolate === v}
+                      className={`rounded border px-2 py-0.5 text-[12.5px] ${isolate === v ? "border-accent bg-accent-soft text-accent" : "border-line-strong text-ink-secondary hover:bg-surface-muted"}`}>{l}</button>
+                  ))}
+                  <Info>"{view.protein.name} only" draws chain{copies.length > 1 ? "s" : ""} {copies.join(", ")} of {pdb} without the other chains of the complex. The contact lanes are still computed from the complex.</Info>
+                </div>
+              )}
+              {structure.chains && <ChainKey structure={structure} protein={view.protein.name} copies={copies} othersHidden={!!shownKey}
                 swatch={mode === "class" ? `linear-gradient(to right, ${CLASS_HEX.protected}, ${CLASS_HEX["no significant difference"]}, ${CLASS_HEX.deprotected})`
                   : rampGradient(mode === "coverage" ? STABILITY_RAMP : DEUTERATION_RAMP)} />}
               {structure.notes.map((n) => <Note key={n}>Note: {n}.</Note>)}
@@ -349,6 +451,14 @@ export default function PeptideExplorer({ view }: { view: PeptideView }) {
             <div className="flex flex-col gap-1 border-t border-line pt-2 text-[12.5px] text-ink-muted">
               <SourceLine id={`color:${mode === "pct" ? "value" : mode}`} label="Access the coloring data" />
               <SourceLine id={`structure:coords:${pdb}`} label="Access the structure" />
+              <span className="inline-flex items-center gap-1">
+                <button type="button" onClick={downloadPymol} className="text-accent underline">Download for PyMOL (.pml)</button>
+                <Info wide label="About the PyMOL download">
+                  A PyMOL script is generated from the current view. The script loads {pdb} from this site, applies the residue colors shown here and stores ΔD per amide in the B-factor column.
+                  The entry, comparison, reference state, labeling time, test, cutoffs and projection method are recorded in the script header. Residue values are computed here.
+                  A PyMOL session is produced with: pymol -cq &lt;file&gt;.pml -d "save &lt;file&gt;.pse"
+                </Info>
+              </span>
             </div>
           </aside>
         </div>
@@ -379,11 +489,11 @@ export default function PeptideExplorer({ view }: { view: PeptideView }) {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <PeptideMap view={view} comp={comp} c={computed} selected={selected} onSelect={selectPeptide} resNo={resNo} label={label} />
+        <PeptideMap view={view} comp={comp} c={computed} vis={vis} selected={selected} onSelect={selectPeptide} resNo={resNo} label={label} />
         <UptakePlot view={view} comp={comp} pep={selected ? pepById.get(selected)! : null} color={stateColor} label={label} resNo={resNo} />
-        <WoodsPlot view={view} comp={comp} c={computed} bin={bin} binLabel={binLabel} units={units} setUnits={setUnits} onSelect={selectPeptide} resNo={resNo} label={label} crit={crit} />
-        <VolcanoPlot view={view} comp={comp} c={computed} bin={bin} onSelect={selectPeptide} label={label} crit={crit} />
-        <DeltaChiclet view={view} comp={comp} c={computed} bins={bins} units={units} onSelect={selectPeptide} label={label} />
+        <WoodsPlot view={view} comp={comp} c={computed} vis={vis} bin={bin} binLabel={binLabel} units={units} setUnits={setUnits} onSelect={selectPeptide} resNo={resNo} label={label} crit={crit} />
+        <VolcanoPlot view={view} comp={comp} c={computed} vis={vis} bin={bin} onSelect={selectPeptide} label={label} crit={crit} />
+        <DeltaChiclet view={view} comp={comp} c={computed} vis={vis} bins={bins} units={units} onSelect={selectPeptide} label={label} />
         <ReproPlot view={view} color={stateColor} label={label} />
       </div>
       <PeptidePanel view={view} pep={selected ? pepById.get(selected)! : null} resNo={resNo} label={label} comp={comp} c={computed} />
@@ -392,8 +502,25 @@ export default function PeptideExplorer({ view }: { view: PeptideView }) {
   );
 }
 
-/** the explorer settings carried in the link: #/entry/<id>/explore?comp=…&t=…&test=…&p=…&da=…&pct=…&proj=…&color=…&units=… */
-interface Settings { comp?: string; t?: string; test?: string; p?: number | null; da?: number | null; pct?: number | null; proj?: string; color?: string; units?: string }
+/** the explorer settings carried in the link: #/entry/<id>/explore?comp=…&ref=…&t=…&test=…&p=…&da=…&pct=…&proj=…&color=…&units=…&chains=…&hide=… */
+interface Settings { comp?: string; ref?: string; t?: string; test?: string; p?: number | null; da?: number | null; pct?: number | null; proj?: string; color?: string; units?: string; chains?: string; hide?: string }
+
+/** the comparison seen from a reference state: ΔD = the other state minus the reference state.
+ *  Stored comparisons hold ΔD = b - a, so a reference of b negates ΔD and exchanges protected and
+ *  deprotected; p values and significance are symmetric and stay as stored. */
+function orient(c: Comparison, ref: string): Comparison {
+  if (ref !== c.b) return c;
+  const flip = (k: DiffClass): DiffClass => (k === "protected" ? "deprotected" : k === "deprotected" ? "protected" : k);
+  return {
+    ...c,
+    a: c.b,
+    b: c.a,
+    results: Object.fromEntries(Object.entries(c.results).map(([pid, rs]) => [pid, rs.map(([t, d, p, s]) => [t, -d, p, s] as Cell)])),
+    classes: Object.fromEntries(Object.entries(c.classes).map(([pid, k]) => [pid, flip(k)])),
+    counts: { ...c.counts, protected: c.counts.deprotected, deprotected: c.counts.protected },
+    residue: Object.fromEntries(Object.entries(c.residue).map(([pos, r]) => [pos, { ...r, class: flip(r.class), value: r.value == null ? null : -r.value }])),
+  };
+}
 
 function readSettings(): Settings & { crit: Partial<Criteria> } {
   const q = new URLSearchParams(window.location.hash.split("?")[1] ?? "");
@@ -405,7 +532,7 @@ function readSettings(): Settings & { crit: Partial<Criteria> } {
   if (p != null && p > 0 && p < 1) crit.alpha = p;
   if (num("da") !== undefined) crit.min_abs_da = num("da")!;
   if (num("pct") !== undefined) crit.min_abs_pct = num("pct")!;
-  return { comp: q.get("comp") ?? undefined, t: q.get("t") ?? undefined, proj: q.get("proj") ?? undefined, color: q.get("color") ?? undefined, units: q.get("units") ?? undefined, crit };
+  return { comp: q.get("comp") ?? undefined, ref: q.get("ref") ?? undefined, t: q.get("t") ?? undefined, proj: q.get("proj") ?? undefined, color: q.get("color") ?? undefined, units: q.get("units") ?? undefined, chains: q.get("chains") ?? undefined, hide: q.get("hide") ?? undefined, crit };
 }
 
 function writeSettings(s: Settings) {
@@ -417,7 +544,7 @@ function writeSettings(s: Settings) {
   if (next !== window.location.hash) window.history.replaceState(null, "", next);
 }
 
-function classLane(residues: Map<number, { class: DiffClass }>, frame: Frame): LaneModule {
+function classLane(residues: Map<number, { class: DiffClass }>, frame: Frame, hidden: Set<DiffClass>): LaneModule {
   const byAuth = new Map<number, DiffClass>();
   for (const [pos, r] of residues) {
     const a = frame.auth_of[String(pos)];
@@ -430,7 +557,7 @@ function classLane(residues: Map<number, { class: DiffClass }>, frame: Frame): L
         {ctx.chain.positions.map((p) => {
           const c = p.ref ? byAuth.get(p.ref.seq) : undefined;
           if (!c) return null;
-          return <span key={p.pos} className="absolute inset-y-0" style={{ left: `${((p.pos - 1) / n) * 100}%`, width: `${100 / n}%`, background: classBg(c) }} />;
+          return <span key={p.pos} className="absolute inset-y-0" style={{ left: `${((p.pos - 1) / n) * 100}%`, width: `${100 / n}%`, background: hidden.has(c) ? hex(FILTERED_COLOR) : classBg(c) }} />;
         })}
       </>
     );
@@ -440,17 +567,21 @@ function classLane(residues: Map<number, { class: DiffClass }>, frame: Frame): L
     unavailable: () => null, Component: View,
     readout: (ctx, pos) => {
       const p = ctx.chain.positions[pos - 1];
-      return p?.ref ? byAuth.get(p.ref.seq) ?? "not covered" : null;
+      const c = p?.ref ? byAuth.get(p.ref.seq) : undefined;
+      return p?.ref ? (c ? (hidden.has(c) ? `${c} (hidden by the class filter)` : c) : "not covered") : null;
     },
   };
 }
+
+// residues of classes hidden by the legend filter; distinct from "no value reported" (MISSING_COLOR)
+const FILTERED_COLOR = 0xffffff;
 
 // light colors for the chains of a complex that are not the mapped protein
 const PARTNER_LIGAND_COLOR = 0xe6cf9c; // the partner that differs between the HDX states (e.g. a nanobody)
 const OTHER_CHAIN_COLOR = 0xeeeeee;
 
 /** which chains of the reference structure are colored, and how the others are drawn */
-function ChainKey({ structure, protein, copies, swatch: mapped }: { structure: PeptideView["structures"][number]; protein: string; copies: string[]; swatch: string }) {
+function ChainKey({ structure, protein, copies, swatch: mapped, othersHidden }: { structure: PeptideView["structures"][number]; protein: string; copies: string[]; swatch: string; othersHidden: boolean }) {
   const groups = new Map<string, { name: string; role: string; ids: string[] }>();
   for (const c of structure.chains ?? []) {
     if (c.role === "mapped") continue;
@@ -463,7 +594,8 @@ function ChainKey({ structure, protein, copies, swatch: mapped }: { structure: P
   return (
     <ul className="mt-1 flex flex-col gap-0.5 text-[12.5px] text-ink-muted">
       <li className="flex items-center gap-1.5">{swatch(mapped)}{protein} (chain{copies.length > 1 ? "s" : ""} {copies.join(", ")}): colored by the setting below</li>
-      {[...groups.values()].map((g) => (
+      {othersHidden && <li>Other chains of the complex are hidden.</li>}
+      {!othersHidden && [...groups.values()].map((g) => (
         <li key={g.name + g.ids.join()} className="flex items-center gap-1.5">
           {swatch(hex(g.role === "HDX state ligand" ? PARTNER_LIGAND_COLOR : OTHER_CHAIN_COLOR))}
           {g.name} (chain{g.ids.length > 1 ? "s" : ""} {g.ids.join(", ")}): {g.role === "HDX state ligand" ? "present in one HDX state" : g.role}
@@ -515,10 +647,13 @@ interface PlotProps {
   comp: Comparison;
   c: Computed;
   label: (id: string) => string;
+  /** peptides left visible by the class filter; null shows all */
+  vis?: Set<string> | null;
 }
 
-function PeptideMap({ view, comp, c, selected, onSelect, resNo, label }: PlotProps & { selected: string | null; onSelect: (id: string) => void; resNo: (p: number) => number }) {
-  const peps = useMemo(() => view.peptides.filter((p) => p.states.includes(comp.a) || p.states.includes(comp.b)), [view, comp]);
+function PeptideMap({ view, comp, c, selected, onSelect, resNo, label, vis }: PlotProps & { selected: string | null; onSelect: (id: string) => void; resNo: (p: number) => number }) {
+  const all = useMemo(() => view.peptides.filter((p) => p.states.includes(comp.a) || p.states.includes(comp.b)), [view, comp]);
+  const peps = useMemo(() => (vis ? all.filter((p) => vis.has(p.id)) : all), [all, vis]);
   const rows = useMemo(() => packRows(peps), [peps]);
   const data = useMemo<Partial<Plotly.Data>[]>(() => {
     const byClass = new Map<DiffClass, Peptide[]>();
@@ -544,7 +679,7 @@ function PeptideMap({ view, comp, c, selected, onSelect, resNo, label }: PlotPro
     shapes: sel ? [{ type: "rect", xref: "x", yref: "paper", x0: resNo(sel.start) - 0.5, x1: resNo(sel.end) + 0.5, y0: 0, y1: 1, fillcolor: "rgba(102,59,228,0.12)", line: { width: 0 } }] : [],
   }), [sel, resNo, view]);
   return (
-    <Card title={`Peptides (${peps.length})`} prov="plot:peptide_map" hint="Click a bar to show that peptide's uptake. Dotted bars: not tested."
+    <Card title={`Peptides (${vis ? `${peps.length} of ${all.length} shown` : peps.length})`} prov="plot:peptide_map" hint="Click a bar to show that peptide's uptake. Dotted bars: not tested."
       csv={() => [["peptide", "sequence", "start", "end", "class"], ...peps.map((p) => [p.id, p.seq, resNo(p.start), resNo(p.end), c.classes[p.id] ?? "not tested"])]}
       caption={<>Each bar is a peptide measured in {label(comp.a)} or {label(comp.b)}, colored by its class. Click one to show its uptake and select it on the sequence. Residues at or below 0 belong to a tag.</>}>
       <Plot data={data} layout={layout} height={340} onClick={(e) => {
@@ -639,21 +774,23 @@ function scaled(cell: Cell, pep: Peptide | undefined, units: Units): number {
   return units === "da" ? cell[1] : pep && pep.n_ex > 0 ? (cell[1] / pep.n_ex) * 100 : NaN;
 }
 
-function WoodsPlot({ view, comp, c, bin, binLabel, units, setUnits, onSelect, resNo, label, crit }: PlotProps & {
+function WoodsPlot({ view, comp, c, bin, binLabel, units, setUnits, onSelect, resNo, label, crit, vis }: PlotProps & {
   bin: string; binLabel: string; units: Units; setUnits: (u: Units) => void; onSelect: (id: string) => void; resNo: (p: number) => number; crit: Criteria;
 }) {
   const tLabel = useCallback((b: string) => view.time_bins.find((x) => x.id === b)?.label ?? b, [view]);
   const csv = useCallback(() => {
     const rows: (string | number | null)[][] = [["peptide", "sequence", "start", "end", "labeling_time", "delta", "unit", "p_value", "significant", "class"]];
     for (const p of view.peptides) {
+      if (vis && !vis.has(p.id)) continue;
       const x = pick(c.results[p.id], bin);
       if (x) rows.push([p.id, p.seq, resNo(p.start), resNo(p.end), tLabel(x[0]), scaled(x, p, units), units === "da" ? "Da" : "% of N_ex", x[2], x[3] ? "true" : "false", c.classes[p.id] ?? "not tested"]);
     }
     return rows;
-  }, [view, c, bin, units, resNo, tLabel]);
+  }, [view, c, bin, units, resNo, tLabel, vis]);
   const data = useMemo<Partial<Plotly.Data>[]>(() => {
     const segs: { p: Peptide; d: number; sig: boolean; time: string }[] = [];
     for (const p of view.peptides) {
+      if (vis && !vis.has(p.id)) continue;
       const x = pick(c.results[p.id], bin);
       if (x) segs.push({ p, d: scaled(x, p, units), sig: x[3], time: tLabel(x[0]) });
     }
@@ -667,7 +804,7 @@ function WoodsPlot({ view, comp, c, bin, binLabel, units, setUnits, onSelect, re
         hovertemplate: `%{text}<br>ΔD %{y:.2f} ${units === "da" ? "Da" : "%"}<extra>${g.name}</extra>`,
       } as Partial<Plotly.Data>;
     });
-  }, [view, c, bin, units, resNo, tLabel]);
+  }, [view, c, bin, units, resNo, tLabel, vis]);
   const lines = useMemo(() => (units === "da"
     ? [crit.test === "hybrid" ? c.limit : null, crit.min_abs_da]
     : [crit.min_abs_pct]).filter((x): x is number => x != null), [units, crit, c]);
@@ -704,11 +841,11 @@ function UnitToggle({ units, setUnits }: { units: Units; setUnits: (u: Units) =>
   );
 }
 
-function VolcanoPlot({ view, comp, c, bin, onSelect, label, crit }: PlotProps & { bin: string; onSelect: (id: string) => void; crit: Criteria }) {
+function VolcanoPlot({ view, comp, c, bin, onSelect, label, crit, vis }: PlotProps & { bin: string; onSelect: (id: string) => void; crit: Criteria }) {
   const binLabel = useMemo(() => new Map(view.time_bins.map((b) => [b.id, b.label])), [view]);
   const pep = useMemo(() => new Map(view.peptides.map((p) => [p.id, p])), [view]);
   const data = useMemo<Partial<Plotly.Data>[]>(() => {
-    const pts = Object.entries(c.results).flatMap(([pid, rs]) => rs.filter((r) => r[2] != null && r[2] > 0 && (bin === "max" || r[0] === bin)).map((r) => ({ pid, r })));
+    const pts = Object.entries(c.results).filter(([pid]) => !vis || vis.has(pid)).flatMap(([pid, rs]) => rs.filter((r) => r[2] != null && r[2] > 0 && (bin === "max" || r[0] === bin)).map((r) => ({ pid, r })));
     return SIGN_GROUPS.map((g) => {
       const ps = pts.filter((x) => g.test(x.r[3], x.r[1]));
       return {
@@ -719,7 +856,7 @@ function VolcanoPlot({ view, comp, c, bin, onSelect, label, crit }: PlotProps & 
         hovertemplate: "%{text}<br>ΔD %{x:.2f} Da<br>−log10 p %{y:.1f}<extra></extra>",
       } as Partial<Plotly.Data>;
     });
-  }, [c, pep, binLabel, bin]);
+  }, [c, pep, binLabel, bin, vis]);
   const vlines = useMemo(() => [crit.test === "hybrid" ? c.limit : null, crit.min_abs_da].filter((x): x is number => x != null), [crit, c]);
   const [all, setAll] = useState(false);
   const robust = useMemo(() => robustRange(data.flatMap((t) => ((t as { x?: unknown }).x ?? []) as number[]), vlines), [data, vlines]);
@@ -744,9 +881,9 @@ function VolcanoPlot({ view, comp, c, bin, onSelect, label, crit }: PlotProps & 
   );
 }
 
-function DeltaChiclet({ view, c, bins, units, onSelect }: PlotProps & { bins: PeptideView["time_bins"]; units: Units; onSelect: (id: string) => void }) {
+function DeltaChiclet({ view, c, bins, units, onSelect, vis }: PlotProps & { bins: PeptideView["time_bins"]; units: Units; onSelect: (id: string) => void }) {
   const pepMap = useMemo(() => new Map(view.peptides.map((p) => [p.id, p])), [view]);
-  const peps = useMemo(() => view.peptides.filter((p) => c.results[p.id]).sort((a, b) => a.start - b.start || a.end - b.end), [view, c]);
+  const peps = useMemo(() => view.peptides.filter((p) => c.results[p.id] && (!vis || vis.has(p.id))).sort((a, b) => a.start - b.start || a.end - b.end), [view, c, vis]);
   const z = useMemo(() => peps.map((p) => bins.map((b) => {
     const x = c.results[p.id].find((r) => r[0] === b.id);
     return x ? scaled(x, pepMap.get(p.id), units) : null;

@@ -1,13 +1,15 @@
 // Copied from rtviii/hetstar @ fc08cdb, packages/hetstar/src/lib/molstar/viewer.ts.
 // Trimmed: secondary-structure loading, density pickability and the off-tree frame reader
 // are dropped. Changed: registers this repo's per-residue theme instead of the alt-loc
-// one, and adds recolor() so a slider can repaint without rebuilding the scene.
+// one, adds recolor() so a slider can repaint without rebuilding the scene, and builds the
+// polymer component from selected chains when the view lists them (StructureView.chains).
 
 import { Bond, type Structure, StructureElement, StructureProperties } from "molstar/lib/mol-model/structure";
 import { createPluginUI } from "molstar/lib/mol-plugin-ui";
 import type { PluginUIContext } from "molstar/lib/mol-plugin-ui/context";
 import { renderReact18 } from "molstar/lib/mol-plugin-ui/react18";
 import { PluginCommands } from "molstar/lib/mol-plugin/commands";
+import { MolScriptBuilder as MS } from "molstar/lib/mol-script/language/builder";
 import { Color } from "molstar/lib/mol-util/color";
 import { MarkerAction } from "molstar/lib/mol-util/marker-action";
 import type { ColorTheme } from "molstar/lib/mol-theme/color";
@@ -127,7 +129,15 @@ export class MolstarViewer {
       ? POLYMER_COMPONENTS
       : BALL_AND_STICK_COMPONENTS;
     for (const kind of components) {
-      const comp = await ctx.builders.structure.tryCreateComponentStatic(structure, kind);
+      // selected chains only: the polymer of those chains (other component kinds are skipped)
+      const comp = view.chains?.length
+        ? kind === "polymer"
+          ? await ctx.builders.structure.tryCreateComponentFromExpression(structure, MS.struct.generator.atomGroups({
+            "entity-test": MS.core.rel.eq([MS.ammp("entityType"), "polymer"]),
+            "chain-test": MS.core.set.has([MS.set(...view.chains), MS.ammp("auth_asym_id")]),
+          }), `chains-${view.chains.join("-")}`, { label: `Chains ${view.chains.join(", ")}` })
+          : null
+        : await ctx.builders.structure.tryCreateComponentStatic(structure, kind);
       if (!comp || !this.ctx) continue;
       await ctx.builders.structure.representation.addRepresentation(comp, {
         type: view.representation,
