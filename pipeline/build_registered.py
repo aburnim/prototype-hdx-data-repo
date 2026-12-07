@@ -636,6 +636,7 @@ def build_experiment(cfg: dict, exp: dict, intake: dict, revision: dict):
                          "authors_agreement": comparison["authors_agreement"]})
         index_rows.append((protein, {
             "id": entry_id, "name": exp["name"], "title": exp["title"], "method": "HDX-MS (peptide)",
+            "experiment_type": exp.get("experiment_type"),
             "samples": len(state_ids), "constructs": [exp["states"][s]["label"] for s in state_ids],
             "structures": [{"pdb": x["pdb"], "entry": x["entry"], "state": x["state"]} for x in structures], "raw": f"{archive} {acc}", "view": view_id,
             "conditions": {"d2o_percent": cond["d2o_percent"]["value"], "pH": cond["pH"]["value"], "pH_kind": cond["pH"].get("kind"),
