@@ -4097,7 +4097,7 @@
             "string",
             "null"
           ],
-          "description": "Git commit of this repository's code that built the revision (https://github.com/aburnim/prototype-hdx-data-repo)."
+          "description": "Git commit of this repository's code that built the revision."
         },
         "code_state": {
           "enum": [

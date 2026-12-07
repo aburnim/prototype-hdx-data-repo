@@ -1,6 +1,7 @@
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
 import { metricLabel } from "./data";
+import { commitUrl } from "./site";
 import type { AnyView as View, Artifact, Derivation, Run } from "./types";
 
 // Per-value provenance. Every displayed value or plot names a derivation (pipeline
@@ -131,7 +132,7 @@ function runLink(r: Run): ReactNode {
   const commit = r.version && /^[0-9a-f]{40}$/.test(r.version) ? r.version : null;
   const label = `${r.software}${r.version ? ` @ ${r.version.slice(0, 7)}` : ""}`;
   return commit ? (
-    <a className="text-accent underline" href={r.software.startsWith("hdx-data-repo") ? `https://github.com/aburnim/prototype-hdx-data-repo/tree/${commit}` : `https://github.com/Rocklin-Lab/${r.software}/tree/${commit}`} target="_blank" rel="noreferrer">
+    <a className="text-accent underline" href={r.software.startsWith("hdx-data-repo") ? commitUrl(commit) : `https://github.com/Rocklin-Lab/${r.software}/tree/${commit}`} target="_blank" rel="noreferrer">
       {label}
     </a>
   ) : (

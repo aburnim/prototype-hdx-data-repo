@@ -121,7 +121,7 @@
    "type": "string or null",
    "allowed": null,
    "required": false,
-   "description": "Git commit of this repository's code that built the revision (https://github.com/aburnim/prototype-hdx-data-repo).",
+   "description": "Git commit of this repository's code that built the revision.",
    "filled": 4,
    "of": 4
   },
@@ -7944,6 +7944,198 @@
   },
   {
    "record": "entry",
+   "path": "experiment_conditions.quench",
+   "type": "object",
+   "allowed": null,
+   "required": true,
+   "description": "One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls.",
+   "filled": 3,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.quench.value",
+   "type": "string or number or array or null",
+   "allowed": null,
+   "required": true,
+   "description": null,
+   "filled": 3,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.quench.source",
+   "type": "one of",
+   "allowed": [
+    "archive",
+    "paper",
+    "curator",
+    "computed here",
+    "not reported"
+   ],
+   "required": true,
+   "description": null,
+   "filled": 3,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.quench.kind",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.quench.note",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": null,
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.quench.conflict",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "The other source's value when the archive record and the paper disagree; both are shown.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.quench.inferred",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "Why the curator inferred the value; awaits confirmation by the authors.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.quench.reason",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "Why the value is null.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.quench.author_query",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "The question put to the authors for a null value.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.d2o_percent",
+   "type": "object",
+   "allowed": null,
+   "required": true,
+   "description": "One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls.",
+   "filled": 3,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.d2o_percent.value",
+   "type": "string or number or array or null",
+   "allowed": null,
+   "required": true,
+   "description": null,
+   "filled": 2,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.d2o_percent.source",
+   "type": "one of",
+   "allowed": [
+    "archive",
+    "paper",
+    "curator",
+    "computed here",
+    "not reported"
+   ],
+   "required": true,
+   "description": null,
+   "filled": 3,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.d2o_percent.kind",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.d2o_percent.note",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": null,
+   "filled": 1,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.d2o_percent.conflict",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "The other source's value when the archive record and the paper disagree; both are shown.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.d2o_percent.inferred",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "Why the curator inferred the value; awaits confirmation by the authors.",
+   "filled": 0,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.d2o_percent.reason",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "Why the value is null.",
+   "filled": 1,
+   "of": 4
+  },
+  {
+   "record": "entry",
+   "path": "experiment_conditions.d2o_percent.author_query",
+   "type": "string",
+   "allowed": null,
+   "required": false,
+   "description": "The question put to the authors for a null value.",
+   "filled": 1,
+   "of": 4
+  },
+  {
+   "record": "entry",
    "path": "experiment_conditions.pH",
    "type": "object",
    "allowed": null,
@@ -8136,102 +8328,6 @@
   },
   {
    "record": "entry",
-   "path": "experiment_conditions.d2o_percent",
-   "type": "object",
-   "allowed": null,
-   "required": true,
-   "description": "One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls.",
-   "filled": 3,
-   "of": 4
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.d2o_percent.value",
-   "type": "string or number or array or null",
-   "allowed": null,
-   "required": true,
-   "description": null,
-   "filled": 2,
-   "of": 4
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.d2o_percent.source",
-   "type": "one of",
-   "allowed": [
-    "archive",
-    "paper",
-    "curator",
-    "computed here",
-    "not reported"
-   ],
-   "required": true,
-   "description": null,
-   "filled": 3,
-   "of": 4
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.d2o_percent.kind",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH.",
-   "filled": 0,
-   "of": 4
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.d2o_percent.note",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": null,
-   "filled": 1,
-   "of": 4
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.d2o_percent.conflict",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "The other source's value when the archive record and the paper disagree; both are shown.",
-   "filled": 0,
-   "of": 4
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.d2o_percent.inferred",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "Why the curator inferred the value; awaits confirmation by the authors.",
-   "filled": 0,
-   "of": 4
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.d2o_percent.reason",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "Why the value is null.",
-   "filled": 1,
-   "of": 4
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.d2o_percent.author_query",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "The question put to the authors for a null value.",
-   "filled": 1,
-   "of": 4
-  },
-  {
-   "record": "entry",
    "path": "experiment_conditions.replicates",
    "type": "object",
    "allowed": null,
@@ -8319,102 +8415,6 @@
   {
    "record": "entry",
    "path": "experiment_conditions.replicates.author_query",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "The question put to the authors for a null value.",
-   "filled": 0,
-   "of": 4
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.quench",
-   "type": "object",
-   "allowed": null,
-   "required": true,
-   "description": "One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls.",
-   "filled": 3,
-   "of": 4
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.quench.value",
-   "type": "string or number or array or null",
-   "allowed": null,
-   "required": true,
-   "description": null,
-   "filled": 3,
-   "of": 4
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.quench.source",
-   "type": "one of",
-   "allowed": [
-    "archive",
-    "paper",
-    "curator",
-    "computed here",
-    "not reported"
-   ],
-   "required": true,
-   "description": null,
-   "filled": 3,
-   "of": 4
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.quench.kind",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH.",
-   "filled": 0,
-   "of": 4
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.quench.note",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": null,
-   "filled": 0,
-   "of": 4
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.quench.conflict",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "The other source's value when the archive record and the paper disagree; both are shown.",
-   "filled": 0,
-   "of": 4
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.quench.inferred",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "Why the curator inferred the value; awaits confirmation by the authors.",
-   "filled": 0,
-   "of": 4
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.quench.reason",
-   "type": "string",
-   "allowed": null,
-   "required": false,
-   "description": "Why the value is null.",
-   "filled": 0,
-   "of": 4
-  },
-  {
-   "record": "entry",
-   "path": "experiment_conditions.quench.author_query",
    "type": "string",
    "allowed": null,
    "required": false,

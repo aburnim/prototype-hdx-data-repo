@@ -1,6 +1,7 @@
 // Copied from rtviii/hetstar @ fc08cdb, packages/hetstar/src/lib/molstar/style.ts.
 // Trimmed: the qFit/deposited model colors are dropped; the color theme union names this
-// repo's custom per-residue theme ("hdx-value") instead of "alt-loc".
+// repo's custom per-residue theme ("hdx-value") instead of "alt-loc". Added: an optional
+// `chains` list on StructureView, so a view can draw selected chains only.
 
 import type { ColorTheme } from "molstar/lib/mol-theme/color";
 import { Color } from "molstar/lib/mol-util/color";
@@ -46,6 +47,8 @@ export interface StructureView {
   colorTheme: ColorTheme.BuiltIn | "hdx-value"; // "hdx-value" is registered at viewer init
   /** only read when colorTheme is "uniform" */
   uniformColor?: number;
+  /** author chain IDs to draw; absent or empty draws every chain */
+  chains?: string[];
 }
 
 export const DEFAULT_VIEW: StructureView = { representation: "ball-and-stick", colorTheme: "element-symbol" };

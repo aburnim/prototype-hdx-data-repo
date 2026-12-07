@@ -10,8 +10,10 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const SITE = "https://aburnim.github.io/prototype-hdx-data-repo/";
-const pub = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
+const here = dirname(fileURLToPath(import.meta.url));
+// the site address is set in one place, shared with the app (src/hdx/site.json)
+const SITE = JSON.parse(readFileSync(join(here, "..", "src", "hdx", "site.json"), "utf8")).site_url;
+const pub = join(here, "..", "public");
 const read = (p) => JSON.parse(readFileSync(join(pub, p), "utf8"));
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ARCHIVE_URL = {

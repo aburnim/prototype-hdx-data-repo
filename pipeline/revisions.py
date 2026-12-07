@@ -28,7 +28,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "pipeline" / "revisions.json"
-REPO = "https://github.com/aburnim/prototype-hdx-data-repo"
 
 _ledger: dict | None = None
 

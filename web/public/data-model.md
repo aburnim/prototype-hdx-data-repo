@@ -836,7 +836,7 @@ Every field of the entry and view schemas. Filled: number of current records tha
 | `revision.state` | one of | pending, in_review, active, rejected, archived | yes | 4/4 | Review status of the revision. pending: drafted. in_review: under review. active: the revision shown on the site (one per entry). rejected: not accepted. archived: superseded by a later active revision; still viewable. |
 | `revision.published_at` | string or null |  |  | 4/4 | Date the revision was published (ISO 8601). |
 | `revision.change_summary` | string or null |  |  | 4/4 |  |
-| `revision.code_commit` | string or null |  |  | 4/4 | Git commit of this repository's code that built the revision (https://github.com/aburnim/prototype-hdx-data-repo). |
+| `revision.code_commit` | string or null |  |  | 4/4 | Git commit of this repository's code that built the revision. |
 | `revision.code_state` | one of | clean, uncommitted changes, not recorded |  | 4/4 | Whether the build ran on committed code. |
 | `title` | string |  | yes | 4/4 |  |
 | `method` | one of | HDX-MS (peptide level), HDX-MS (intact protein), X-RAY DIFFRACTION, ELECTRON MICROSCOPY, SOLUTION NMR | yes | 4/4 | Experimental technique. HDX entries: HDX-MS (peptide level) or HDX-MS (intact protein). Structure entries: the PDBx/mmCIF _exptl.method value. |
@@ -1586,51 +1586,6 @@ Every field of the entry and view schemas. Filled: number of current records tha
 | `registration.sequence_checks` | array |  |  | 3/4 |  |
 | `registration.sequence_checks[]` | string |  |  | 3/4 |  |
 | `experiment_conditions` | object |  |  | 3/4 | Labeling, quench, digestion, chromatography and instrument conditions, each with its source. The core conditions are required at registration: each holds a value, or null with a reason and an author query. |
-| `experiment_conditions.quench` | object |  | yes | 3/4 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
-| `experiment_conditions.quench.value` | string or number or array or null |  | yes | 3/4 |  |
-| `experiment_conditions.quench.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/4 |  |
-| `experiment_conditions.quench.kind` | string |  |  | 0/4 | Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH. |
-| `experiment_conditions.quench.note` | string |  |  | 0/4 |  |
-| `experiment_conditions.quench.conflict` | string |  |  | 0/4 | The other source's value when the archive record and the paper disagree; both are shown. |
-| `experiment_conditions.quench.inferred` | string |  |  | 0/4 | Why the curator inferred the value; awaits confirmation by the authors. |
-| `experiment_conditions.quench.reason` | string |  |  | 0/4 | Why the value is null. |
-| `experiment_conditions.quench.author_query` | string |  |  | 0/4 | The question put to the authors for a null value. |
-| `experiment_conditions.times_s` | object |  | yes | 3/4 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
-| `experiment_conditions.times_s.value` | string or number or array or null |  | yes | 3/4 |  |
-| `experiment_conditions.times_s.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/4 |  |
-| `experiment_conditions.times_s.kind` | string |  |  | 0/4 | Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH. |
-| `experiment_conditions.times_s.note` | string |  |  | 1/4 |  |
-| `experiment_conditions.times_s.conflict` | string |  |  | 0/4 | The other source's value when the archive record and the paper disagree; both are shown. |
-| `experiment_conditions.times_s.inferred` | string |  |  | 0/4 | Why the curator inferred the value; awaits confirmation by the authors. |
-| `experiment_conditions.times_s.reason` | string |  |  | 0/4 | Why the value is null. |
-| `experiment_conditions.times_s.author_query` | string |  |  | 0/4 | The question put to the authors for a null value. |
-| `experiment_conditions.d2o_percent` | object |  | yes | 3/4 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
-| `experiment_conditions.d2o_percent.value` | string or number or array or null |  | yes | 2/4 |  |
-| `experiment_conditions.d2o_percent.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/4 |  |
-| `experiment_conditions.d2o_percent.kind` | string |  |  | 0/4 | Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH. |
-| `experiment_conditions.d2o_percent.note` | string |  |  | 1/4 |  |
-| `experiment_conditions.d2o_percent.conflict` | string |  |  | 0/4 | The other source's value when the archive record and the paper disagree; both are shown. |
-| `experiment_conditions.d2o_percent.inferred` | string |  |  | 0/4 | Why the curator inferred the value; awaits confirmation by the authors. |
-| `experiment_conditions.d2o_percent.reason` | string |  |  | 1/4 | Why the value is null. |
-| `experiment_conditions.d2o_percent.author_query` | string |  |  | 1/4 | The question put to the authors for a null value. |
-| `experiment_conditions.replicates` | object |  | yes | 3/4 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
-| `experiment_conditions.replicates.value` | string or number or array or null |  | yes | 3/4 |  |
-| `experiment_conditions.replicates.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/4 |  |
-| `experiment_conditions.replicates.kind` | string |  |  | 0/4 | Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH. |
-| `experiment_conditions.replicates.note` | string |  |  | 0/4 |  |
-| `experiment_conditions.replicates.conflict` | string |  |  | 0/4 | The other source's value when the archive record and the paper disagree; both are shown. |
-| `experiment_conditions.replicates.inferred` | string |  |  | 0/4 | Why the curator inferred the value; awaits confirmation by the authors. |
-| `experiment_conditions.replicates.reason` | string |  |  | 0/4 | Why the value is null. |
-| `experiment_conditions.replicates.author_query` | string |  |  | 0/4 | The question put to the authors for a null value. |
-| `experiment_conditions.pH` | object |  | yes | 3/4 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
-| `experiment_conditions.pH.value` | string or number or array or null |  | yes | 3/4 |  |
-| `experiment_conditions.pH.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/4 |  |
-| `experiment_conditions.pH.kind` | string |  |  | 3/4 | Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH. |
-| `experiment_conditions.pH.note` | string |  |  | 0/4 |  |
-| `experiment_conditions.pH.conflict` | string |  |  | 0/4 | The other source's value when the archive record and the paper disagree; both are shown. |
-| `experiment_conditions.pH.inferred` | string |  |  | 0/4 | Why the curator inferred the value; awaits confirmation by the authors. |
-| `experiment_conditions.pH.reason` | string |  |  | 0/4 | Why the value is null. |
-| `experiment_conditions.pH.author_query` | string |  |  | 0/4 | The question put to the authors for a null value. |
 | `experiment_conditions.temperature_C` | object |  | yes | 3/4 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
 | `experiment_conditions.temperature_C.value` | string or number or array or null |  | yes | 2/4 |  |
 | `experiment_conditions.temperature_C.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/4 |  |
@@ -1640,6 +1595,51 @@ Every field of the entry and view schemas. Filled: number of current records tha
 | `experiment_conditions.temperature_C.inferred` | string |  |  | 0/4 | Why the curator inferred the value; awaits confirmation by the authors. |
 | `experiment_conditions.temperature_C.reason` | string |  |  | 1/4 | Why the value is null. |
 | `experiment_conditions.temperature_C.author_query` | string |  |  | 1/4 | The question put to the authors for a null value. |
+| `experiment_conditions.quench` | object |  | yes | 3/4 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
+| `experiment_conditions.quench.value` | string or number or array or null |  | yes | 3/4 |  |
+| `experiment_conditions.quench.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/4 |  |
+| `experiment_conditions.quench.kind` | string |  |  | 0/4 | Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH. |
+| `experiment_conditions.quench.note` | string |  |  | 0/4 |  |
+| `experiment_conditions.quench.conflict` | string |  |  | 0/4 | The other source's value when the archive record and the paper disagree; both are shown. |
+| `experiment_conditions.quench.inferred` | string |  |  | 0/4 | Why the curator inferred the value; awaits confirmation by the authors. |
+| `experiment_conditions.quench.reason` | string |  |  | 0/4 | Why the value is null. |
+| `experiment_conditions.quench.author_query` | string |  |  | 0/4 | The question put to the authors for a null value. |
+| `experiment_conditions.d2o_percent` | object |  | yes | 3/4 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
+| `experiment_conditions.d2o_percent.value` | string or number or array or null |  | yes | 2/4 |  |
+| `experiment_conditions.d2o_percent.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/4 |  |
+| `experiment_conditions.d2o_percent.kind` | string |  |  | 0/4 | Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH. |
+| `experiment_conditions.d2o_percent.note` | string |  |  | 1/4 |  |
+| `experiment_conditions.d2o_percent.conflict` | string |  |  | 0/4 | The other source's value when the archive record and the paper disagree; both are shown. |
+| `experiment_conditions.d2o_percent.inferred` | string |  |  | 0/4 | Why the curator inferred the value; awaits confirmation by the authors. |
+| `experiment_conditions.d2o_percent.reason` | string |  |  | 1/4 | Why the value is null. |
+| `experiment_conditions.d2o_percent.author_query` | string |  |  | 1/4 | The question put to the authors for a null value. |
+| `experiment_conditions.pH` | object |  | yes | 3/4 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
+| `experiment_conditions.pH.value` | string or number or array or null |  | yes | 3/4 |  |
+| `experiment_conditions.pH.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/4 |  |
+| `experiment_conditions.pH.kind` | string |  |  | 3/4 | Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH. |
+| `experiment_conditions.pH.note` | string |  |  | 0/4 |  |
+| `experiment_conditions.pH.conflict` | string |  |  | 0/4 | The other source's value when the archive record and the paper disagree; both are shown. |
+| `experiment_conditions.pH.inferred` | string |  |  | 0/4 | Why the curator inferred the value; awaits confirmation by the authors. |
+| `experiment_conditions.pH.reason` | string |  |  | 0/4 | Why the value is null. |
+| `experiment_conditions.pH.author_query` | string |  |  | 0/4 | The question put to the authors for a null value. |
+| `experiment_conditions.times_s` | object |  | yes | 3/4 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
+| `experiment_conditions.times_s.value` | string or number or array or null |  | yes | 3/4 |  |
+| `experiment_conditions.times_s.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/4 |  |
+| `experiment_conditions.times_s.kind` | string |  |  | 0/4 | Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH. |
+| `experiment_conditions.times_s.note` | string |  |  | 1/4 |  |
+| `experiment_conditions.times_s.conflict` | string |  |  | 0/4 | The other source's value when the archive record and the paper disagree; both are shown. |
+| `experiment_conditions.times_s.inferred` | string |  |  | 0/4 | Why the curator inferred the value; awaits confirmation by the authors. |
+| `experiment_conditions.times_s.reason` | string |  |  | 0/4 | Why the value is null. |
+| `experiment_conditions.times_s.author_query` | string |  |  | 0/4 | The question put to the authors for a null value. |
+| `experiment_conditions.replicates` | object |  | yes | 3/4 | One stated condition and where it was read. A null value must say why (reason) and what the authors are asked (author_query); there are no silent nulls. |
+| `experiment_conditions.replicates.value` | string or number or array or null |  | yes | 3/4 |  |
+| `experiment_conditions.replicates.source` | one of | archive, paper, curator, computed here, not reported | yes | 3/4 |  |
+| `experiment_conditions.replicates.kind` | string |  |  | 0/4 | Qualifier of the value, e.g. pD(read) or pH(read) for labeling pH. |
+| `experiment_conditions.replicates.note` | string |  |  | 0/4 |  |
+| `experiment_conditions.replicates.conflict` | string |  |  | 0/4 | The other source's value when the archive record and the paper disagree; both are shown. |
+| `experiment_conditions.replicates.inferred` | string |  |  | 0/4 | Why the curator inferred the value; awaits confirmation by the authors. |
+| `experiment_conditions.replicates.reason` | string |  |  | 0/4 | Why the value is null. |
+| `experiment_conditions.replicates.author_query` | string |  |  | 0/4 | The question put to the authors for a null value. |
 | `checklist` | array |  |  | 3/4 | Reporting items after Masson et al. 2019 (Nat. Methods 16, 595), with value, status and source. |
 | `open_questions` | array |  |  | 3/4 | Questions for the authors about missing or conflicting information. |
 | `open_questions[]` | string |  |  | 3/4 |  |
