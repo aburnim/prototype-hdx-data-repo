@@ -22,6 +22,7 @@
           "name": "PI4KA complex \u00b1 F3IN",
           "title": "PI4KA\u2013TTC7B\u2013FAM126A complex with and without the F3IN nanobody",
           "method": "HDX-MS (peptide)",
+          "experiment_type": "Differential HDX",
           "samples": 2,
           "constructs": [
             "PI4KA complex",
@@ -83,6 +84,7 @@
           "name": "TTC7B\u2013FAM126A \u00b1 F3IN",
           "title": "TTC7B\u2013FAM126A(1\u2013308) with and without the F3IN nanobody",
           "method": "HDX-MS (peptide)",
+          "experiment_type": "Differential HDX",
           "samples": 2,
           "constructs": [
             "TTC7B\u2013FAM126A",
@@ -126,6 +128,7 @@
           "name": "PI4KA complex \u00b1 F3IN",
           "title": "PI4KA\u2013TTC7B\u2013FAM126A complex with and without the F3IN nanobody",
           "method": "HDX-MS (peptide)",
+          "experiment_type": "Differential HDX",
           "samples": 2,
           "constructs": [
             "PI4KA complex",
@@ -187,6 +190,7 @@
           "name": "HPK1 kinase domain vs full length",
           "title": "HPK1 kinase domain alone and in full-length HPK1",
           "method": "HDX-MS (peptide)",
+          "experiment_type": "Differential HDX",
           "samples": 2,
           "constructs": [
             "kinase domain (KD)",
@@ -241,6 +245,7 @@
           "name": "TTC7B\u2013FAM126A \u00b1 F3IN",
           "title": "TTC7B\u2013FAM126A(1\u2013308) with and without the F3IN nanobody",
           "method": "HDX-MS (peptide)",
+          "experiment_type": "Differential HDX",
           "samples": 2,
           "constructs": [
             "TTC7B\u2013FAM126A",
@@ -284,6 +289,7 @@
           "name": "PI4KA complex \u00b1 F3IN",
           "title": "PI4KA\u2013TTC7B\u2013FAM126A complex with and without the F3IN nanobody",
           "method": "HDX-MS (peptide)",
+          "experiment_type": "Differential HDX",
           "samples": 2,
           "constructs": [
             "PI4KA complex",

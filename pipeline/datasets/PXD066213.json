@@ -26,6 +26,7 @@
  "experiments": [
   {
    "key": "PXD066213|SSHDX27",
+   "experiment_type": "Differential HDX",
    "name": "TTC7B–FAM126A ± F3IN",
    "title": "TTC7B–FAM126A(1–308) with and without the F3IN nanobody",
    "files": ["SSHDX27_TTC7B_FAM126A_1-308_analysis.xlsx"],
@@ -74,6 +75,7 @@
   },
   {
    "key": "PXD066213|DAHDX1",
+   "experiment_type": "Differential HDX",
    "name": "PI4KA complex ± F3IN",
    "title": "PI4KA–TTC7B–FAM126A complex with and without the F3IN nanobody",
    "files": ["DAHDX1_PI4KA_analysis.xlsx", "DAHDX1_TTC7B_analysis.xlsx", "DAHDX1_FAM126A.xlsx"],

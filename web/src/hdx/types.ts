@@ -76,6 +76,8 @@ export interface EntryListRow {
   name: string;
   title: string;
   method: string;
+  /** e.g. "Differential HDX" (curated per experiment) */
+  experiment_type?: string;
   samples: number;
   constructs: string[];
   /** reference structures, one per state */

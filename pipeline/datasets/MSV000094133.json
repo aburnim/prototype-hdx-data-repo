@@ -50,6 +50,7 @@
  "experiments": [
   {
    "key": "MSV000094133|KD-FL",
+   "experiment_type": "Differential HDX",
    "name": "HPK1 kinase domain vs full length",
    "title": "HPK1 kinase domain alone and in full-length HPK1",
    "identification_file": "search/HPK_Kinasedomain_shapedGradient_TABdelimited.txt",

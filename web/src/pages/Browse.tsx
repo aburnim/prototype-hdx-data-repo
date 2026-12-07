@@ -35,7 +35,7 @@ const EXAMPLES: { entry: string; uniprot: string; kind: string; note: ReactNode 
     kind: "Differential, seconds to hours",
     note: (
       <>
-        The authors compared states by protection factors; their values are copied into a lane on the Explore tab. The classes shown
+        The authors compared states by differential HDX; their values are copied into a lane on the Explore tab. The classes shown
         here use this registry's hybrid test (computed here).
       </>
     ),
@@ -142,8 +142,8 @@ export default function Browse() {
           <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-accent">Prism · HDX-MS data</p>
           <h1 className="text-[32px] font-semibold leading-tight tracking-tight sm:text-[38px]">Prism HDX-MS registry</h1>
           <p className="text-[18px] leading-[1.65] text-ink-secondary">
-            Hydrogen-deuterium exchange mass spectrometry (HDX-MS) measures the exchange of backbone amide hydrogens with solvent
-            deuterium. Exchange depends on hydrogen bonding and solvent accessibility, so changes in deuterium uptake can reflect
+            Hydrogen-deuterium exchange mass spectrometry (HDX-MS) measures the exchange of backbone amide hydrogens with deuterated
+            buffer. Exchange depends on hydrogen bonding and solvent accessibility, so changes in deuterium uptake can reflect
             conformational change, ligand binding and allosteric effects.
           </p>
           <p className="text-ink-secondary">
@@ -259,6 +259,13 @@ export default function Browse() {
                   ))}
                 </ul>
               ) },
+              { label: "Experiment type", sort: (p) => p.entries[0]?.experiment_type ?? "",
+                facet: { label: "Experiment type", value: (p) => [...new Set(p.entries.map((e) => e.experiment_type ?? "not recorded"))].join(", ") },
+                className: "text-ink-secondary", cell: (p) => (
+                <ul className="flex flex-col gap-2">
+                  {[...new Set(p.entries.map((e) => e.experiment_type ?? "not recorded"))].map((t) => <li key={t}>{t}</li>)}
+                </ul>
+              ) },
               { label: "Archive", sort: (p) => p.entries[0]?.raw, className: "font-mono text-[13.5px]", cell: (p) => (
                 <ul className="flex flex-col gap-2">
                   {[...new Set(p.entries.map((e) => e.raw))].map((r) => <li key={r ?? "none"}><Archive raw={r} /></li>)}
@@ -274,31 +281,31 @@ export default function Browse() {
       {/* 5a. experiment types */}
       <Section id="explore" title="Explore HDX-MS data">
         <p className={PROSE}>
-          HDX-MS measures deuterium uptake of peptides (peptide-level) or of the intact protein. What an experiment can answer depends on
-          its design.{" "}
+          HDX-MS measures deuterium uptake of proteins at the intact or (more often) at the peptide-level. What an experiment can answer
+          depends on its design.{" "}
           {stats.intact === 0
-            ? `All ${stats.entries} current entries are peptide-level; intact-protein entries are not in this version.`
+            ? `All ${stats.entries} current entries are peptide-level differential HDX experiments; intact-protein HDX and other experiment modalities are not exemplified in this version.`
             : `${stats.peptide} entries are peptide-level and ${stats.intact} intact-protein.`}
         </p>
         <div className="grid gap-4 lg:grid-cols-2">
           <TypeCard
-            title="Differential experiments"
+            title="Differential HDX"
             available={["Deuterium uptake and peptide coverage", "The differential test, with adjustable criteria", "Projection of classes to residues",
               `Mapping to reference structures (${stats.structures} of ${stats.entries} entries)`]}
             planned={["Reference structures for the remaining entries"]}
           >
-            A differential experiment compares deuterium uptake of one protein in two states, for example with and without a binding
+            A differential experiment compares deuterium uptake of one or more proteins in two states, for example with and without a binding
             partner. Each peptide is classed as <b>protected</b> (lower uptake in the second state), <b>deprotected</b> (higher uptake) or{" "}
-            <b>no significant difference</b>, under declared statistical criteria. The comparison is semi-quantitative.
+            <b>no significant difference</b>, under declared statistical criteria.
           </TypeCard>
           <TypeCard
-            title="Quantitative experiments"
+            title="Thermodynamics experiments"
             available={["Uptake curves for every entry", "Authors' protection factor values for one entry (HPK1), copied from their table"]}
             notDone="This registry does not compute exchange rates, protection factors or ΔG."
           >
-            With labeling times that span the exchange time range and a back-exchange correction, uptake curves can be fitted to exchange
-            rates. Protection factors and ΔG values need further assumptions, such as the exchange regime and intrinsic rates.
-            Peptide-level data limit residue resolution.
+            With labeling times that span the necessary exchange time range and a back-exchange correction, exchange rates can be fitted
+            to uptake curves. Protection factors and ΔG values need further assumptions, such as the exchange regime and intrinsic rates.
+            Peptide-level data limits residue resolution.
           </TypeCard>
         </div>
       </Section>
