@@ -301,7 +301,6 @@ export default function Browse() {
           <TypeCard
             title="Thermodynamics experiments"
             available={["Uptake curves for every entry", "Authors' protection factor values for one entry (HPK1), copied from their table"]}
-            notDone="This registry does not compute exchange rates, protection factors or ΔG."
           >
             With labeling times that span the necessary exchange time range and a back-exchange correction, exchange rates can be fitted
             to uptake curves. Protection factors and ΔG values need further assumptions, such as the exchange regime and intrinsic rates.
