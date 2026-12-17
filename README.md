@@ -1,5 +1,10 @@
 # Prism HDX-MS registry (prototype)
 
+> [!IMPORTANT]
+> This repository is a small-scale prototype and is no longer under active development.
+> The next phase of the Prism HDX-MS registry pilot has moved to Hugging Face:
+> [PrismScienceOrg/hdx-sandbox](https://huggingface.co/datasets/PrismScienceOrg/hdx-sandbox).
+
 A prototype registry of hydrogen-deuterium exchange mass spectrometry (HDX-MS) experiments,
 organized by protein. A dataset is registered from its archive link (PRIDE, MassIVE or
 Zenodo). Raw files stay in the archive and are cited by URL. Every displayed value records
